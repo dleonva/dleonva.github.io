@@ -219,7 +219,7 @@
             /* Espacio entre bloques si se envuelven en móvil */
             gap: 1rem;
             /* Relleno vertical compacto para móviles */
-            padding: 0.75rem 0;
+            padding: 0.75rem;
         }
 
         /* Enlace de marca a la izquierda (único puente de retorno hacia hub/index.html) */
@@ -1048,26 +1048,94 @@
 
         /* Ajustes responsivos para pantallas menores a 640px */
         @media (max-width: 640px) {
-            /* Reduce el relleno de la tarjeta hero en teléfonos */
+            /* Reduce el margen lateral en teléfono para ganar ancho útil */
+            .contenedor {
+                /* Fija 16px de respiro limpio a izquierda y derecha */
+                padding: 0 1rem;
+            }
+            /* Compacta la altura y la separación entre filas de la cabecera móvil */
+            .barra-navegacion {
+                /* Relleno vertical compacto respetando los 16px laterales de .contenedor */
+                padding-block: 0.6rem;
+                /* Reduce el espacio entre la fila del logo y la fila de controles */
+                gap: 0.6rem;
+            }
+            /* Distribuye la segunda fila de borde a borde alineada con la tarjeta inferior */
+            .controles-cabecera {
+                /* Ocupa todo el ancho interior disponible */
+                width: 100%;
+                /* Deja las anclas a la izquierda y los interruptores a la derecha */
+                justify-content: space-between;
+                /* Separación mínima de seguridad entre ambos extremos */
+                gap: 0.45rem;
+            }
+            /* Compacta la separación entre "Manifiesto" y "Experimentos" */
+            .menu-enlaces {
+                /* Reduce el espacio horizontal a 12px */
+                gap: 0.75rem;
+            }
+            /* Ajusta el tamaño tipográfico de los enlaces internos en celular */
+            .menu-enlaces a {
+                /* Tamaño legible que evita saltos a una tercera línea */
+                font-size: 0.8rem;
+            }
+            /* Acerca ligeramente el selector de idioma y el botón de modo oscuro */
+            .grupo-utilidades {
+                /* Separación horizontal de 6.4px entre ambos controles */
+                gap: 0.4rem;
+            }
+            /* Compacta cada píldora de idioma para compensar el ancho de las banderas */
+            .opcion-idioma {
+                /* Espacio compacto entre bandera y letras ES/EN */
+                gap: 0.25rem;
+                /* Tamaño de código proporcional en pantalla angosta */
+                font-size: 0.7rem;
+                /* Relleno interno reducido */
+                padding: 0.2rem 0.45rem 0.2rem 0.35rem;
+            }
+            /* Escala suavemente el diámetro de las banderas en celular */
+            .bandera-circular {
+                /* Ancho de 13px */
+                width: 13px;
+                /* Alto de 13px */
+                height: 13px;
+            }
+            /* Compacta el botón de tema para equilibrar su altura con el selector de idioma */
+            .boton-tema {
+                /* Relleno interno contenido */
+                padding: 0.28rem 0.6rem;
+                /* Tamaño de fuente compacto */
+                font-size: 0.72rem;
+                /* Espacio entre el ícono y la palabra Oscuro/Claro */
+                gap: 0.3rem;
+            }
+            /* Reduce el vacío superior entre la cabecera y la tarjeta principal */
+            main {
+                /* 24px arriba y 72px abajo para despejar la barra flotante de Safari */
+                padding: 1.5rem 0 4.5rem;
+            }
+            /* Ajusta el relleno interior y margen inferior de la tarjeta hero */
             .hero-lab {
-                /* Relleno más compacto */
-                padding: 1.75rem 1.25rem;
+                /* Relleno cómodo para móvil */
+                padding: 1.5rem 1.25rem;
+                /* Acerca el índice de experimentos hacia arriba */
+                margin-bottom: 1.65rem;
+            }
+            /* Reduce el espacio vertical entre "HTML5 + CSS3" y "Laboratorio Vivo" al apilarse */
+            .metricas-lab {
+                /* Baja de 40px a 16px para compactar la tarjeta */
+                gap: 1rem;
             }
             /* Fuerza una sola columna en las tarjetas de experimentos */
             .rejilla-experimentos {
                 /* Una columna del 100% */
                 grid-template-columns: 1fr;
             }
-            /* Ajusta la separación de controles en la cabecera móvil */
-            .controles-cabecera {
-                /* Espacio reducido entre anclas e interruptores */
-                gap: 0.85rem;
-            }
-            /* Aumenta la reserva de anclaje cuando la cabecera ocupa dos filas en móvil */
+            /* Reserva espacio superior suficiente al saltar a anclas en móvil */
             .hero-lab,
             .barra-filtros {
-                /* Deja 140px libres para que el menú móvil no tape el título de destino */
-                scroll-margin-top: 140px;
+                /* Evita que la cabecera móvil de 2 filas tape el título de destino */
+                scroll-margin-top: 125px;
             }
         }
     </style>
