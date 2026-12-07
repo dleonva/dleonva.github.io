@@ -244,8 +244,12 @@ footer a {
 .enlace-capitulo {
     /* Aplica el azul lapislázuli de la paleta clásica */
     color: var(--lapis-blue);
+    /* Aplica cursiva para subordinar la referencia respecto al texto bíblico */
+    font-style:italic;
     /* Resalta el nombre del capítulo en seminegrita */
     font-weight: 600;
+    /* Aumenta ligeramente el tamaño para compensar la menor anchura de la cursiva */
+    font-size: 1.25rem;
     /* Retira el subrayado predeterminado para reducir ruido visual */
     text-decoration: none;
     /* Prepara una línea inferior invisible para la transición al pasar el cursor */
@@ -265,21 +269,23 @@ footer a {
 /* Sublista editorial con sangría y filete dorado para versículos clave */
 .lista-versiculos {
     /* Sobrescribe el margen de ol: 0.6rem arriba, 0 derecha, 0.75rem abajo, 0.25rem izquierda */
-    margin: 0.6rem 0 0.75rem 0.25rem;
+    margin: 0.6rem 0 0.9rem 0.25rem;
     /* Reserva espacio interno suficiente para que números de dos dígitos no toquen el borde */
-    padding-left: 2.2rem;
+    padding-left: 2.5rem;
     /* Dibuja una línea vertical dorada tipo anotación de libro antiguo */
-    border-left: 2px solid var(--medieval-gold);
+    border-left: 3px solid var(--medieval-gold);
 }
 
 /* Estilo tipográfico de cada versículo dentro de la glosa */
 .lista-versiculos li {
-    /* Texto en cursiva para diferenciar la cita del título del capítulo */
-    font-style: italic;
+    /* italic: Texto en cursiva para diferenciar la cita del título del capítulo */
+    /* normal: Letra recta (romana) para máxima claridad y velocidad de lectura */
+    font-style: normal;
     /* Tamaño ligeramente más contenido que el cuerpo principal */
-    font-size: 0.98rem;
+    /* 1.25rem: Tamaño superior al del enlace para que el versículo domine la jerarquía visual */
+    font-size: 1.25rem;
     /* Interlineado holgado para lectura pausada */
-    line-height: 1.5;
+    line-height: 1.6;
     /* Tono marrón carbón con alto contraste sobre el fondo pergamino */
     color: #3d352e;
     /* Separación sutil entre versículos */
