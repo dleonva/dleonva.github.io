@@ -417,6 +417,38 @@ section[id] {
     scroll-margin-top: 80px;
 }
 
+
+/* Contenedor semántico para emblemas vectoriales de cada sección bíblica */
+.emblema-escritura {
+    /* Centra la figura con respiro vertical respecto a los versículos y la siguiente sección */
+    margin: 2.5rem auto 1.5rem;
+    /* Alinea el gráfico y su pie de figura al centro */
+    text-align: center;
+}
+
+/* Dimensionamiento adaptable del SVG dentro del contenedor */
+.emblema-escritura svg {
+    /* Elimina el espacio inferior propio de los elementos inline */
+    display: block;
+    /* Centra horizontalmente el bloque vectorial */
+    margin: 0 auto 0.65rem;
+    /* Impide que supere su tamaño editorial y permite encoger en pantallas angostas */
+    max-width: 100%;
+    /* Mantiene intacta la proporción 3:2 del viewBox */
+    height: auto;
+}
+
+/* Estilo editorial para el pie explicativo debajo del emblema */
+.emblema-escritura figcaption {
+    /* Cursiva real de Crimson Text (cargada como 1,400) */
+    font-style: italic;
+    /* Tamaño discreto subordinado al texto bíblico */
+    font-size: 0.95rem;
+    /* Tono neutro cálido para no competir con los títulos carmesí */
+    color: #5c534a;
+}
+
+
 /* Ajustes exclusivos para pantallas de celular (ancho máximo de 640px) */
 @media (max-width: 640px) {
     /* Compacta ligeramente la separación horizontal de los enlaces en teléfono */
