@@ -3,6 +3,9 @@
 <!-- Define la raíz del árbol DOM con idioma base español -->
 <html lang="es">
 
+<!-- Alternar comentario de bloque (cualquier idioma) -->
+<!-- Shift + Option + A -->
+
 <!-- Cabecera técnica con metadatos, favicon y hoja de estilos interna -->
 <head>
     <!-- Define la codificación UTF-8 para soportar tildes, eñes y símbolos -->
@@ -462,6 +465,8 @@
         body:has(#modo-oscuro:checked) {
             /* Pinta el fondo base del navegador en azul noche profundo */
             background-color: #0b1120;
+            /* Adapta barras de desplazamiento y rebote de Safari al tema oscuro */
+            color-scheme: dark;
         }
 
         /* Redefine todas las variables de color cuando el checkbox #modo-oscuro está activo */
@@ -1145,7 +1150,10 @@
 <body>
 
     <!-- Interruptor CSS para Modo Oscuro (desmarcado = Claro, marcado = Oscuro) -->
-    <input type="checkbox" id="modo-oscuro" class="control-estado">
+    <!-- <input type="checkbox" id="modo-oscuro" class="control-estado"> -->
+
+    <!-- Interruptor CSS para Modo Oscuro (marcado por defecto = Oscuro, desmarcado = Claro) -->
+    <input type="checkbox" id="modo-oscuro" class="control-estado" checked>
 
     <!-- Controles CSS para Idioma (Español activo por defecto) -->
     <input type="radio" name="idioma-lab" id="idioma-es" class="control-estado" checked>
