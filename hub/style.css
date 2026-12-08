@@ -392,3 +392,48 @@ header nav a:hover {
     color:#000; /* Cambia a negro cuando pasas el mouse por encima */ 
     text-decoration: underline; /* Vuelve a poner el subrayado solo cuando el mouse está encima */
 }
+
+/* Ajustes responsivos para pantallas de celular menores a 640px */
+@media (max-width: 640px) {
+    /* Permite que la tarjeta de navegación crezca en altura y apile logo y menú */
+    header nav {
+        /* Libera cualquier altura fija que recorte el contenido */
+        height: auto;
+        /* Coloca el logotipo arriba y la lista de enlaces debajo */
+        flex-direction: column;
+        /* Centra horizontalmente ambos bloques dentro de la tarjeta */
+        align-items: flex-start;
+        /* Relleno interno equilibrado en los cuatro lados */
+        padding: 0.85rem 1rem; 
+        /* Separación limpia entre el logotipo y la fila de enlaces */
+        gap: 0.75rem;
+    }
+
+    /* Permite que los 5 enlaces salten ordenadamente a una segunda línea si no caben */
+    header nav ul {
+        /* Distribuye los elementos en fila flexible */
+        display: flex;
+        /* Habilita el salto automático de línea en pantallas angostas */
+        flex-wrap: wrap;
+        /* Centra los enlaces de cada renglón */
+        justify-content: flex-start;
+        /* Separación vertical (0.5rem) y horizontal (1rem) entre enlaces */
+        gap: 0.5rem 1rem;
+        /* Elimina márgenes o rellenos residuales de la lista */
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Reduce ligeramente el tamaño de letra de los enlaces en móvil */
+    header nav ul a {
+        /* Tamaño legible y compacto para que quepan mejor en 1 o 2 líneas */
+        font-size: 0.92rem;
+
+    }
+
+    /* Deja margen inferior extra para que la barra flotante de Safari no tape el footer */
+    footer {
+        /* Reserva 80px debajo de la firma en pantallas táctiles */
+        padding-bottom: 5rem;
+    }
+}
