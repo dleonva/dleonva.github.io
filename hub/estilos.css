@@ -79,6 +79,12 @@ header {
 
 }
 
+/* Garantiza que el logotipo de 32px y los enlaces de texto queden centrados en el mismo eje vertical */
+header nav ul {
+    /* Alinea verticalmente todos los elementos de la lista */
+    align-items: center;
+}
+
 
 h1 {
     /* Estilo del título principal de la página */
@@ -446,6 +452,31 @@ section[id] {
     font-size: 0.95rem;
     /* Tono neutro cálido para no competir con los títulos carmesí */
     color: #5c534a;
+}
+
+
+/* Enlace contenedor del logotipo de retorno al Hub */
+.enlace-inicio-logo {
+    /* Usa caja flexible en línea para centrar el SVG sin espacios inferiores residuales */
+    display: inline-flex;
+    /* Centrado vertical interno del ícono */
+    align-items: center;
+    /* Evita cualquier subrayado heredado sobre el logotipo */
+    text-decoration: none;
+}
+
+/* Comportamiento visual del logotipo SVG dentro de la cabecera */
+.enlace-inicio-logo svg {
+    /* Elimina el espacio inferior propio de los elementos inline */
+    display: block;
+    /* Suaviza el efecto de escala al pasar el cursor */
+    transition: transform 0.2s ease;
+}
+
+/* Efecto interactivo sutil al pasar el cursor sobre el logotipo */
+.enlace-inicio-logo:hover svg {
+    /* Amplía un 12% el ícono en coherencia con el resto del Hub */
+    transform: scale(1.34);
 }
 
 
