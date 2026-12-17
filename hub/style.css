@@ -167,11 +167,14 @@ hr{
     margin: 1.5rem 0;
 }
 
+/* Estilos estructurales del pie de página con espaciado superior contenido */
 footer {
     /* Margen superior amplio para separar del contenido */
-    margin-top: 5rem;
+    /* Reduce el margen superior de 5rem (80px) a 2rem (32px) */
+    margin-top: 2rem;
     /* Espacio interno inferior */
-    padding: 2rem;
+    /* Aplica relleno solo abajo (2rem) y a los lados (1rem), eliminando los 32px superiores */
+    padding: 0 1rem 2rem;
     /* Centra el texto */
     text-align: center;
     /* Gris más claro para restar importancia visual */
@@ -186,6 +189,12 @@ footer strong a {
 
 footer strong a:hover {
 text-decoration: underline;
+}
+
+/* Controla el margen de la línea divisoria exclusivamente dentro del pie de página */
+footer hr {
+    /* Elimina el margen superior extra de 24px y deja 1rem (16px) antes de la firma */
+    padding: 0;
 }
 
 /* ==========================================================================
