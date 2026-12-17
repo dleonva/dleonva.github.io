@@ -409,12 +409,17 @@ header nav a:hover {
         /* Libera cualquier altura fija que recorte el contenido */
         height: auto;
         /* Coloca el logotipo arriba y la lista de enlaces debajo */
-        flex-direction: column;
+        flex-direction: row;
+        /* Respaldo de seguridad para evitar desbordes en pantallas muy angostas */
+        flex-wrap: wrap;
+        /* Envía el logotipo al borde izquierdo y los enlaces al borde derecho */
+        justify-content: space-between;
         /* Centra horizontalmente ambos bloques dentro de la tarjeta */
-        align-items: flex-start;
+        align-items: center;
         /* Relleno interno equilibrado en los cuatro lados */
-        padding: 0.85rem 1rem; 
+        padding: 0.65rem 1rem; 
         /* Separación limpia entre el logotipo y la fila de enlaces */
+        /* Separación mínima de seguridad entre el logotipo y la lista */
         gap: 0.75rem;
     }
 
@@ -425,7 +430,8 @@ header nav a:hover {
         /* Habilita el salto automático de línea en pantallas angostas */
         flex-wrap: wrap;
         /* Centra los enlaces de cada renglón */
-        justify-content: flex-start;
+        /* Alinea los enlaces hacia la derecha en simetría con escritorio */
+        justify-content: flex-end;
         /* Separación vertical (0.5rem) y horizontal (1rem) entre enlaces */
         gap: 0.5rem 1rem;
         /* Elimina márgenes o rellenos residuales de la lista */
@@ -438,6 +444,12 @@ header nav a:hover {
         /* Tamaño legible y compacto para que quepan mejor en 1 o 2 líneas */
         font-size: 0.92rem;
 
+    }
+
+    /* Reduce levemente el logotipo en celular para dar mayor respiro horizontal */
+    header nav .logo {
+        /* Baja de 40px a 32px de alto manteniendo la proporción 1:1 */
+        height: 32px;
     }
 
     /* Deja margen inferior extra para que la barra flotante de Safari no tape el footer */
