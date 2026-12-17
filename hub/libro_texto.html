@@ -1,0 +1,1708 @@
+<!-- Declara el estándar HTML5 para activar el modo de renderizado moderno -->
+<!DOCTYPE html>
+<!-- Abre la raíz del documento definiendo el idioma español de Colombia -->
+<html lang="es-CO">
+<!-- Abre la cabecera técnica de metadatos, ícono y estilos internos -->
+<head>
+<!-- Define la codificación UTF-8 para tildes, eñes y símbolos técnicos -->
+<meta charset="UTF-8">
+<!-- Ajusta la escala visual al ancho real de pantallas móviles y de escritorio -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Define el título neutro que se muestra en la pestaña del navegador -->
+<title>Libro de Texto | Hub</title>
+<!-- Vincula el logotipo vectorial del Hub como ícono de pestaña -->
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<!-- Abre la hoja de estilos nativa CSS3 autocontenida sin dependencias externas -->
+<style>
+/* ========================================================================== */
+/* (1) SELECTOR UNIVERSAL (RESET)                                             */
+/* ========================================================================== */
+/* Normaliza el cálculo de cajas en todos los elementos y pseudoelementos */
+*, *::before, *::after {
+/* Incluye relleno y borde dentro del ancho y alto declarados */
+box-sizing: border-box;
+/* Cierra la regla de normalización universal */
+}
+/* ========================================================================== */
+/* (2) VARIABLES GLOBALES (:root)                                             */
+/* ========================================================================== */
+/* Declara las fichas de color, tipografía y dimensiones para el tema claro */
+:root {
+/* Indica a los controles nativos del navegador que operen en esquema claro */
+color-scheme: light;
+/* Define el fondo principal del lienzo editorial */
+--fondo-principal: #ffffff;
+/* Define el fondo secundario para barra de ruta, encabezados de tabla y pie */
+--fondo-secundario: #f9f9fb;
+/* Define el fondo neutro para fichas de código y bloques técnicos */
+--fondo-codigo: #f2f2f5;
+/* Define el fondo azulado suave para elementos activos y resaltados */
+--fondo-resaltado: #eef5ff;
+/* Define el fondo verde suave para el bloque opcional de estado */
+--fondo-estado: #e6f8ec;
+/* Define el fondo verde sólido para etiquetas de estado */
+--fondo-etiqueta-estado: #116634;
+/* Define el fondo ámbar suave para bloques de nota técnica */
+--fondo-nota: #fff9e6;
+/* Define el color principal de lectura de alto contraste */
+--texto-principal: #1b1b1b;
+/* Define el color secundario para metadatos, rutas y descripciones */
+--texto-secundario: #4e4e56;
+/* Define el color azul de enlaces de referencia */
+--texto-enlace: #0060df;
+/* Define el color verde oscuro de texto dentro de banners de estado */
+--texto-estado: #0f5a2d;
+/* Define el color blanco puro sobre fondos de acento oscuro */
+--texto-sobre-acento: #ffffff;
+/* Define el color de borde estructural para contenedores y tablas */
+--borde-principal: #cdcdcf;
+/* Define el color de borde sutil para divisores y columnas */
+--borde-suave: #e4e4e7;
+/* Define el color de borde verde para el banner de estado */
+--borde-estado: #a7dfb9;
+/* Define el color de borde ámbar para notas técnicas */
+--borde-nota: #e6c665;
+/* Define el azul primario de acento e interacción */
+--acento-primario: #0060df;
+/* Define el azul intenso para estado hover en enlaces */
+--acento-intenso: #0046a3;
+/* Define el radio de esquina pequeño para botones y fichas inline */
+--radio-pequeno: 4px;
+/* Define el radio de esquina mediano para bloques, tablas y tarjetas */
+--radio-medio: 8px;
+/* Define el radio circular completo para píldoras y filtros */
+--radio-pildora: 999px;
+/* Define la pila tipográfica nativa sans-serif sin descargas externas */
+--fuente-interfaz: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+/* Define la pila tipográfica monoespaciada nativa para tokens y código */
+--fuente-monoespaciada: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+/* Define el ancho máximo total de la rejilla de documentación */
+--ancho-maximo-pagina: 1440px;
+/* Define la altura mínima de la barra superior principal */
+--alto-cabecera: 60px;
+/* Cierra la declaración de variables globales */
+}
+/* ========================================================================== */
+/* (3) ELEMENTOS BASE (html, body)                                            */
+/* ========================================================================== */
+/* Configura el desplazamiento suave y la escala tipográfica base */
+html {
+/* Habilita desplazamiento suave al pulsar enlaces de ancla internos */
+scroll-behavior: smooth;
+/* Fija el tamaño base estándar en 16 píxeles */
+font-size: 16px;
+/* Cierra la regla de html */
+}
+/* Configura el cuerpo del documento eliminando márgenes nativos */
+body {
+/* Elimina el margen externo predeterminado */
+margin: 0;
+/* Elimina el relleno interno predeterminado */
+padding: 0;
+/* Aplica la pila tipográfica principal */
+font-family: var(--fuente-interfaz);
+/* Define un interlineado cómodo para lectura técnica */
+line-height: 1.65;
+/* Aplica el color principal de lectura */
+color: var(--texto-principal);
+/* Aplica el fondo base del tema activo */
+background-color: var(--fondo-principal);
+/* Evita barras de desplazamiento horizontales accidentales */
+overflow-x: hidden;
+/* Cierra la regla de body */
+}
+/* Oculta los controles nativos de estado fijándolos al viewport para evitar saltos de scroll */
+.estado-oculto {
+/* Fija los inputs a la ventana para no alterar el scroll al pulsar etiquetas desde el pie */
+position: fixed;
+/* Ubica el control en el borde superior del viewport */
+top: 0;
+/* Ubica el control en el borde izquierdo del viewport */
+left: 0;
+/* Reduce el ancho a un píxel accesible */
+width: 1px;
+/* Reduce el alto a un píxel accesible */
+height: 1px;
+/* Oculta cualquier desborde gráfico */
+overflow: hidden;
+/* Vuelve invisible el control sin deshabilitarlo */
+opacity: 0;
+/* Evita que intercepte clics del puntero */
+pointer-events: none;
+/* Cierra la clase de controles ocultos */
+}
+/* Configura el contenedor raíz visible controlado por el selector hermano (~) */
+.aplicacion-principal {
+/* Cubre como mínimo la altura completa de la ventana */
+min-height: 100vh;
+/* Apila cabecera, rejilla central y pie de página en columna */
+display: flex;
+/* Dirección vertical del flujo principal */
+flex-direction: column;
+/* Hereda el fondo dinámico del tema claro u oscuro */
+background-color: var(--fondo-principal);
+/* Hereda el color de texto dinámico del tema */
+color: var(--texto-principal);
+/* Suaviza la transición entre tema claro y oscuro */
+transition: background-color 0.2s ease, color 0.2s ease;
+/* Cierra el contenedor raíz visible */
+}
+/* ========================================================================== */
+/* (4) CONTENEDORES Y SISTEMA DE REJILLAS (FLEXBOX Y CSS GRID)                */
+/* ========================================================================== */
+/* Define la rejilla principal de tres columnas inspirada en documentación técnica */
+.rejilla-documentacion {
+/* Activa CSS Grid para barra izquierda, artículo central e índice derecho */
+display: grid;
+/* Define tres columnas: índice izquierdo, contenido fluido e índice derecho */
+grid-template-columns: 260px minmax(0, 1fr) 220px;
+/* Define separación uniforme entre las tres columnas */
+gap: 2.25rem;
+/* Limita el ancho máximo editorial */
+max-width: var(--ancho-maximo-pagina);
+/* Ocupa todo el ancho disponible hasta el límite máximo */
+width: 100%;
+/* Centra la rejilla horizontalmente */
+margin: 0 auto;
+/* Añade respiración entre cabecera, bordes y pie de página */
+padding: 1.75rem 1.5rem 3.5rem;
+/* Absorbe el espacio vertical sobrante para anclar el pie abajo */
+flex: 1;
+/* Alinea las columnas arriba para permitir fijación sticky independiente */
+align-items: start;
+/* Cierra la rejilla de documentación */
+}
+/* Configura la columna lateral izquierda como panel fijo al desplazarse */
+.barra-lateral-izquierda {
+/* Fija el índice lateral durante la lectura */
+position: sticky;
+/* Posiciona la barra debajo de la cabecera doble */
+top: 116px;
+/* Limita su altura al espacio visible restante */
+max-height: calc(100vh - 132px);
+/* Habilita scroll interno si la lista crece en el futuro */
+overflow-y: auto;
+/* Añade margen interior derecho para despejar la barra de desplazamiento */
+padding-right: 0.75rem;
+/* Cierra la barra lateral izquierda */
+}
+/* Configura la columna central de lectura del documento activo */
+.contenido-central {
+/* Impide que tablas o bloques anchos rompan la pista de CSS Grid */
+min-width: 0;
+/* Limita el ancho de renglón para lectura cómoda */
+max-width: 820px;
+/* Ocupa todo el ancho disponible de su pista */
+width: 100%;
+/* Cierra el área central */
+}
+/* Configura la columna derecha para el índice de secciones del artículo */
+.barra-lateral-derecha {
+/* Fija el índice interno durante el desplazamiento */
+position: sticky;
+/* Alinea su borde superior con el de la barra izquierda */
+top: 116px;
+/* Añade pequeño respiro superior */
+padding-top: 0.25rem;
+/* Cierra la barra lateral derecha */
+}
+/* ========================================================================== */
+/* (5) CABECERA Y NAVEGACIÓN                                                  */
+/* ========================================================================== */
+/* Fija la cabecera doble completa en la parte superior */
+.cabecera-sitio {
+/* Mantiene accesible la navegación durante toda la lectura */
+position: sticky;
+/* Ancla la cabecera al borde superior */
+top: 0;
+/* Coloca la cabecera por encima de los elementos del documento */
+z-index: 40;
+/* Aplica fondo sólido del tema activo */
+background-color: var(--fondo-principal);
+/* Cierra la cabecera del sitio */
+}
+/* Estiliza la franja superior principal con marca, secciones y retorno al laboratorio */
+.barra-navegacion-principal {
+/* Dibuja el divisor inferior hacia la barra secundaria */
+border-bottom: 1px solid var(--borde-suave);
+/* Aplica el fondo principal del tema */
+background-color: var(--fondo-principal);
+/* Cierra la barra superior principal */
+}
+/* Organiza horizontalmente los tres grupos de la barra superior */
+.contenedor-cabecera {
+/* Activa Flexbox en fila */
+display: flex;
+/* Centra verticalmente los elementos */
+align-items: center;
+/* Distribuye marca, navegación y enlace de retorno */
+justify-content: space-between;
+/* Define espacio mínimo entre bloques */
+gap: 1rem;
+/* Iguala el ancho máximo general */
+max-width: var(--ancho-maximo-pagina);
+/* Centra horizontalmente */
+margin: 0 auto;
+/* Fija la altura mínima estándar */
+min-height: var(--alto-cabecera);
+/* Añade relleno lateral consistente */
+padding: 0.5rem 1.5rem;
+/* Cierra el contenedor de cabecera */
+}
+/* Estiliza el enlace de marca situado a la izquierda */
+.enlace-marca {
+/* Alinea logotipo SVG y nombre en fila */
+display: inline-flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa símbolo y texto */
+gap: 0.55rem;
+/* Elimina subrayado */
+text-decoration: none;
+/* Aplica color de texto principal */
+color: var(--texto-principal);
+/* Define peso alto */
+font-weight: 800;
+/* Define tamaño sobrio */
+font-size: 1.08rem;
+/* Ajusta espaciado tipográfico */
+letter-spacing: -0.02em;
+/* Evita encogimiento en pantallas angostas */
+flex-shrink: 0;
+/* Cierra el enlace de marca */
+}
+/* Distribuye las pestañas directas de sección en el centro de la cabecera */
+.navegacion-primaria {
+/* Alinea las pestañas en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa cada selector */
+gap: 0.35rem;
+/* Permite envoltura limpia en pantallas intermedias */
+flex-wrap: wrap;
+/* Cierra la navegación primaria */
+}
+/* Estiliza cada selector directo de sección en la barra superior */
+.enlace-nav-superior {
+/* Muestra cada pestaña como bloque interactivo en línea */
+display: inline-flex;
+/* Centra verticalmente su etiqueta */
+align-items: center;
+/* Añade área táctil cómoda */
+padding: 0.42rem 0.78rem;
+/* Redondea suavemente las esquinas */
+border-radius: var(--radio-pequeno);
+/* Define tamaño tipográfico sobrio */
+font-size: 0.9rem;
+/* Aplica peso medio */
+font-weight: 500;
+/* Usa color principal */
+color: var(--texto-principal);
+/* Señala interactividad directa */
+cursor: pointer;
+/* Impide selección accidental al pulsar */
+user-select: none;
+/* Suaviza transiciones visuales */
+transition: background-color 0.15s ease, color 0.15s ease;
+/* Cierra el estilo de pestaña superior */
+}
+/* Resalta cada pestaña superior al pasar el puntero */
+.enlace-nav-superior:hover {
+/* Aplica tinte de resaltado azulado */
+background-color: var(--fondo-resaltado);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Cierra el hover de pestaña superior */
+}
+/* Agrupa el enlace obligatorio de retorno al laboratorio en el extremo derecho */
+.zona-utilidades-superior {
+/* Alinea utilidades derechas en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Evita compresión del botón de retorno */
+flex-shrink: 0;
+/* Cierra el grupo de utilidades */
+}
+/* Estiliza el botón de retorno limpio hacia lab.html */
+.enlace-retorno-laboratorio {
+/* Alinea flecha y texto en fila */
+display: inline-flex;
+/* Centra verticalmente */
+align-items: center;
+/* Otorga espacio interior equilibrado */
+padding: 0.4rem 0.85rem;
+/* Aplica forma de píldora */
+border-radius: var(--radio-pildora);
+/* Dibuja contorno azul del sistema */
+border: 1px solid var(--acento-primario);
+/* Aplica relleno azulado suave */
+background-color: var(--fondo-resaltado);
+/* Colorea el texto en azul primario */
+color: var(--acento-primario);
+/* Quita subrayado predeterminado */
+text-decoration: none;
+/* Define tamaño compacto */
+font-size: 0.84rem;
+/* Aplica peso seminegrita */
+font-weight: 600;
+/* Evita quiebres de línea en la etiqueta */
+white-space: nowrap;
+/* Suaviza la inversión de color al pasar el puntero */
+transition: background-color 0.15s ease, color 0.15s ease;
+/* Cierra el enlace de retorno */
+}
+/* Invierte colores del enlace de retorno al situar el puntero */
+.enlace-retorno-laboratorio:hover {
+/* Rellena con el acento primario */
+background-color: var(--acento-primario);
+/* Cambia el texto a blanco de alto contraste */
+color: var(--texto-sobre-acento);
+/* Cierra el hover del enlace de retorno */
+}
+/* Estiliza la franja secundaria con ruta jerárquica y selector de tema */
+.barra-secundaria {
+/* Aplica fondo secundario diferenciador */
+background-color: var(--fondo-secundario);
+/* Delimita el borde inferior de la cabecera doble */
+border-bottom: 1px solid var(--borde-suave);
+/* Cierra la barra secundaria */
+}
+/* Organiza migas de pan a la izquierda y controles a la derecha */
+.contenedor-secundario {
+/* Activa Flexbox horizontal */
+display: flex;
+/* Centra verticalmente ambos grupos */
+align-items: center;
+/* Distribuye ruta y botones hacia los extremos */
+justify-content: space-between;
+/* Añade separación mínima si se envuelve */
+gap: 1rem;
+/* Iguala el ancho máximo general */
+max-width: var(--ancho-maximo-pagina);
+/* Centra horizontalmente */
+margin: 0 auto;
+/* Define altura compacta */
+padding: 0.45rem 1.5rem;
+/* Permite ajuste en pantallas muy pequeñas */
+flex-wrap: wrap;
+/* Cierra el contenedor secundario */
+}
+/* Estiliza la ruta jerárquica de migas de pan */
+.migas-de-pan {
+/* Alinea niveles y separadores en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Permite envoltura si la ruta es larga */
+flex-wrap: wrap;
+/* Separa cada nivel */
+gap: 0.4rem;
+/* Define tamaño discreto */
+font-size: 0.84rem;
+/* Usa color secundario para niveles superiores */
+color: var(--texto-secundario);
+/* Cierra las migas de pan */
+}
+/* Estiliza el identificador del documento activo en las migas de pan */
+.miga-actual {
+/* Usa fuente monoespaciada para el token activo */
+font-family: var(--fuente-monoespaciada);
+/* Aplica color principal */
+color: var(--texto-principal);
+/* Destaca el último nivel */
+font-weight: 600;
+/* Permanece oculto hasta activar su documento correspondiente */
+display: none;
+/* Cierra el estilo de miga activa */
+}
+/* Agrupa el botón móvil de índice y el alternador de tema */
+.controles-secundarios {
+/* Alinea los controles en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa los botones */
+gap: 0.75rem;
+/* Cierra el grupo de controles secundarios */
+}
+/* Estiliza los botones interactivos de la barra secundaria */
+.boton-control-barra {
+/* Alinea ícono SVG y texto en línea */
+display: inline-flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa ícono y texto */
+gap: 0.4rem;
+/* Otorga espacio táctil cómodo */
+padding: 0.28rem 0.6rem;
+/* Redondea ligeramente */
+border-radius: var(--radio-pequeno);
+/* Define tamaño compacto */
+font-size: 0.84rem;
+/* Aplica peso medio */
+font-weight: 500;
+/* Aplica color principal */
+color: var(--texto-principal);
+/* Muestra puntero interactivo */
+cursor: pointer;
+/* Evita selección accidental */
+user-select: none;
+/* Cierra el botón de control secundario */
+}
+/* Destaca el control secundario al pasar el puntero */
+.boton-control-barra:hover {
+/* Aplica fondo azulado suave */
+background-color: var(--fondo-resaltado);
+/* Cambia texto e ícono al acento primario */
+color: var(--acento-primario);
+/* Cierra el hover del control secundario */
+}
+/* Oculta el botón de índice móvil en resoluciones de escritorio */
+.boton-menu-movil {
+/* Se activa únicamente dentro de la media query móvil */
+display: none;
+/* Añade borde visible al mostrarse en celular */
+border: 1px solid var(--borde-principal);
+/* Cierra la clase del botón móvil */
+}
+/* ========================================================================== */
+/* (6) LÓGICA INTERACTIVA EN PURO CSS (:checked / ~)                          */
+/* ========================================================================== */
+/* Adapta el fondo base del navegador y barras de desplazamiento en modo oscuro */
+body:has(#interruptor-tema:checked) {
+/* Adapta controles nativos y rebote de Safari a modo oscuro */
+color-scheme: dark;
+/* Evita destellos blancos en los márgenes de rebote */
+background-color: #1b1b1b;
+/* Cierra la regla de respaldo en body */
+}
+/* Redefine todas las variables de color cuando el interruptor de tema está activo */
+#interruptor-tema:checked ~ .aplicacion-principal {
+/* Define el fondo carbón oscuro principal */
+--fondo-principal: #1b1b1b;
+/* Define el fondo carbón elevado para barras y tablas */
+--fondo-secundario: #242428;
+/* Oscurece los bloques de código y fichas inline */
+--fondo-codigo: #2d2d33;
+/* Adapta el resaltado azulado para contraste en oscuro */
+--fondo-resaltado: #192d4a;
+/* Adapta el banner de estado a verde bosque profundo */
+--fondo-estado: #112a1c;
+/* Ilumina la etiqueta verde para legibilidad en oscuro */
+--fondo-etiqueta-estado: #1a8846;
+/* Adapta el fondo ámbar de notas técnicas al modo oscuro */
+--fondo-nota: #2e2613;
+/* Invierte el texto principal a blanco suave */
+--texto-principal: #f2f2f5;
+/* Aclara el texto secundario para contraste accesible */
+--texto-secundario: #b8b8c2;
+/* Ilumina el azul de enlaces en fondo oscuro */
+--texto-enlace: #74b3ff;
+/* Aclara el verde de estado */
+--texto-estado: #7ee2a8;
+/* Adapta bordes estructurales al modo oscuro */
+--borde-principal: #45454d;
+/* Adapta divisores sutiles al modo oscuro */
+--borde-suave: #32323a;
+/* Adapta el borde verde del banner de estado */
+--borde-estado: #235c3b;
+/* Adapta el borde ámbar de notas técnicas */
+--borde-nota: #7d6220;
+/* Ilumina el acento primario */
+--acento-primario: #63a4ff;
+/* Define el tono azul luminoso para hover en oscuro */
+--acento-intenso: #91c0ff;
+/* Cierra la redefinición del modo oscuro */
+}
+/* Oculta por defecto todos los documentos hasta activar su radio asociado */
+.articulo-documentacion {
+/* Mantiene en memoria los artículos inactivos sin ocupar espacio */
+display: none;
+/* Cierra el ocultamiento base de artículos */
+}
+/* Oculta por defecto todos los índices internos de la columna derecha */
+.grupo-indice-interno {
+/* Muestra únicamente la tabla de contenidos del documento activo */
+display: none;
+/* Cierra el ocultamiento base de índices derechos */
+}
+/* Muestra el Documento 01 y su índice derecho cuando está seleccionado */
+#doc-01:checked ~ .aplicacion-principal .articulo-01,
+#doc-01:checked ~ .aplicacion-principal .grupo-indice-01 {
+/* Renderiza el artículo y su tabla de contenidos */
+display: block;
+/* Cierra la visibilidad del documento 01 */
+}
+/* Muestra la miga de pan activa del Documento 01 */
+#doc-01:checked ~ .aplicacion-principal .miga-01 {
+/* Muestra el token en línea dentro de la ruta */
+display: inline;
+/* Cierra la miga del documento 01 */
+}
+/* Resalta el Documento 01 en la barra superior y en el índice izquierdo */
+#doc-01:checked ~ .aplicacion-principal .enlace-doc-01,
+#doc-01:checked ~ .aplicacion-principal .nav-doc-01 {
+/* Aplica fondo azulado de elemento activo */
+background-color: var(--fondo-resaltado);
+/* Marca la guía lateral izquierda cuando aplica */
+border-left-color: var(--acento-primario);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Aumenta el peso tipográfico */
+font-weight: 600;
+/* Cierra el estado activo del documento 01 */
+}
+/* Muestra el Documento 02 y su índice derecho cuando está seleccionado */
+#doc-02:checked ~ .aplicacion-principal .articulo-02,
+#doc-02:checked ~ .aplicacion-principal .grupo-indice-02 {
+/* Renderiza el artículo y su tabla de contenidos */
+display: block;
+/* Cierra la visibilidad del documento 02 */
+}
+/* Muestra la miga de pan activa del Documento 02 */
+#doc-02:checked ~ .aplicacion-principal .miga-02 {
+/* Muestra el token en línea dentro de la ruta */
+display: inline;
+/* Cierra la miga del documento 02 */
+}
+/* Resalta el Documento 02 en la barra superior y en el índice izquierdo */
+#doc-02:checked ~ .aplicacion-principal .enlace-doc-02,
+#doc-02:checked ~ .aplicacion-principal .nav-doc-02 {
+/* Aplica fondo azulado de elemento activo */
+background-color: var(--fondo-resaltado);
+/* Marca la guía lateral izquierda cuando aplica */
+border-left-color: var(--acento-primario);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Aumenta el peso tipográfico */
+font-weight: 600;
+/* Cierra el estado activo del documento 02 */
+}
+/* Muestra el Documento 03 y su índice derecho cuando está seleccionado */
+#doc-03:checked ~ .aplicacion-principal .articulo-03,
+#doc-03:checked ~ .aplicacion-principal .grupo-indice-03 {
+/* Renderiza el artículo y su tabla de contenidos */
+display: block;
+/* Cierra la visibilidad del documento 03 */
+}
+/* Muestra la miga de pan activa del Documento 03 */
+#doc-03:checked ~ .aplicacion-principal .miga-03 {
+/* Muestra el token en línea dentro de la ruta */
+display: inline;
+/* Cierra la miga del documento 03 */
+}
+/* Resalta el Documento 03 en la barra superior y en el índice izquierdo */
+#doc-03:checked ~ .aplicacion-principal .enlace-doc-03,
+#doc-03:checked ~ .aplicacion-principal .nav-doc-03 {
+/* Aplica fondo azulado de elemento activo */
+background-color: var(--fondo-resaltado);
+/* Marca la guía lateral izquierda cuando aplica */
+border-left-color: var(--acento-primario);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Aumenta el peso tipográfico */
+font-weight: 600;
+/* Cierra el estado activo del documento 03 */
+}
+/* Filtra la barra izquierda aislando únicamente la Categoría 1 */
+#filtro-cat-1:checked ~ .aplicacion-principal .item-indice:not(.rama-cat-1) {
+/* Oculta ítems de otras categorías */
+display: none;
+/* Cierra el filtro de categoría 1 */
+}
+/* Filtra la barra izquierda aislando únicamente la Categoría 2 */
+#filtro-cat-2:checked ~ .aplicacion-principal .item-indice:not(.rama-cat-2) {
+/* Oculta ítems de otras categorías */
+display: none;
+/* Cierra el filtro de categoría 2 */
+}
+/* Filtra la barra izquierda aislando únicamente la Categoría 3 */
+#filtro-cat-3:checked ~ .aplicacion-principal .item-indice:not(.rama-cat-3) {
+/* Oculta ítems de otras categorías */
+display: none;
+/* Cierra el filtro de categoría 3 */
+}
+/* Resalta la píldora de filtro actualmente seleccionada */
+#filtro-todos:checked ~ .aplicacion-principal .pildora-filtro-todos,
+#filtro-cat-1:checked ~ .aplicacion-principal .pildora-filtro-cat-1,
+#filtro-cat-2:checked ~ .aplicacion-principal .pildora-filtro-cat-2,
+#filtro-cat-3:checked ~ .aplicacion-principal .pildora-filtro-cat-3 {
+/* Rellena la píldora con el acento primario */
+background-color: var(--acento-primario);
+/* Iguala el borde al color activo */
+border-color: var(--acento-primario);
+/* Usa texto blanco de alto contraste */
+color: var(--texto-sobre-acento);
+/* Cierra el estado activo de píldoras de filtro */
+}
+/* ========================================================================== */
+/* (7) COMPONENTES VISUALES Y BLOQUES REUTILIZABLES                           */
+/* ========================================================================== */
+/* Estiliza el contenedor del filtro en la cabecera del índice izquierdo */
+.caja-filtro-lateral {
+/* Enmarca el filtro con contorno limpio */
+border: 1px solid var(--borde-principal);
+/* Aplica esquinas redondeadas amplias */
+border-radius: 14px;
+/* Otorga relleno interior cómodo */
+padding: 0.65rem 0.75rem;
+/* Separa el filtro del árbol inferior */
+margin-bottom: 1.1rem;
+/* Aplica fondo principal */
+background-color: var(--fondo-principal);
+/* Cierra la caja de filtro */
+}
+/* Estiliza la línea de encabezado del filtro lateral */
+.encabezado-filtro {
+/* Alinea ícono y texto en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa ícono y etiqueta */
+gap: 0.45rem;
+/* Usa color secundario */
+color: var(--texto-secundario);
+/* Define tamaño pequeño */
+font-size: 0.78rem;
+/* Aplica peso seminegrita */
+font-weight: 600;
+/* Separa encabezado y píldoras */
+margin-bottom: 0.55rem;
+/* Cierra el encabezado del filtro */
+}
+/* Agrupa las píldoras de filtrado por categoría */
+.grupo-pildoras-filtro {
+/* Distribuye píldoras en fila flexible */
+display: flex;
+/* Permite ajuste ordenado en varias filas */
+flex-wrap: wrap;
+/* Separa cada píldora */
+gap: 0.35rem;
+/* Cierra el grupo de píldoras */
+}
+/* Estiliza cada botón de filtro lateral */
+.pildora-filtro {
+/* Relleno compacto táctil */
+padding: 0.22rem 0.58rem;
+/* Forma de píldora */
+border-radius: var(--radio-pildora);
+/* Borde fino estructural */
+border: 1px solid var(--borde-principal);
+/* Tamaño compacto */
+font-size: 0.76rem;
+/* Peso seminegrita */
+font-weight: 600;
+/* Color secundario en reposo */
+color: var(--texto-secundario);
+/* Señala interactividad */
+cursor: pointer;
+/* Evita selección accidental */
+user-select: none;
+/* Suaviza el cambio de estado */
+transition: background-color 0.15s ease, color 0.15s ease;
+/* Cierra la píldora de filtro */
+}
+/* Destaca la píldora al pasar el puntero */
+.pildora-filtro:hover {
+/* Aplica fondo azulado suave */
+background-color: var(--fondo-resaltado);
+/* Resalta borde */
+border-color: var(--acento-primario);
+/* Resalta texto */
+color: var(--acento-primario);
+/* Cierra el hover de la píldora */
+}
+/* Reinicia los estilos nativos de lista en el árbol lateral */
+.lista-indice-lateral {
+/* Quita viñetas */
+list-style: none;
+/* Quita márgenes */
+margin: 0;
+/* Quita sangrías */
+padding: 0;
+/* Cierra la lista del índice lateral */
+}
+/* Estiliza cada título de categoría en el árbol lateral */
+.titulo-grupo-indice {
+/* Convierte a mayúsculas técnicas */
+text-transform: uppercase;
+/* Separa caracteres para claridad */
+letter-spacing: 0.06em;
+/* Tamaño compacto */
+font-size: 0.72rem;
+/* Peso alto */
+font-weight: 700;
+/* Color secundario */
+color: var(--texto-secundario);
+/* Espaciado superior, inferior e izquierdo */
+margin: 1rem 0 0.35rem 0.65rem;
+/* Cierra el título de grupo lateral */
+}
+/* Estiliza cada ítem seleccionable del índice izquierdo */
+.enlace-indice {
+/* Ocupa todo el ancho de la columna */
+display: block;
+/* Usa fuente monoespaciada para identificadores */
+font-family: var(--fuente-monoespaciada);
+/* Tamaño limpio */
+font-size: 0.85rem;
+/* Relleno táctil cómodo */
+padding: 0.42rem 0.75rem;
+/* Reserva guía lateral izquierda de 3 píxeles */
+border-left: 3px solid transparent;
+/* Redondea solo el costado derecho */
+border-radius: 0 var(--radio-pequeno) var(--radio-pequeno) 0;
+/* Color de texto principal */
+color: var(--texto-principal);
+/* Sin subrayado */
+text-decoration: none;
+/* Puntero interactivo */
+cursor: pointer;
+/* Suaviza estados */
+transition: background-color 0.15s ease, color 0.15s ease;
+/* Cierra el estilo de enlace de índice */
+}
+/* Realza el ítem lateral al pasar el puntero */
+.enlace-indice:hover {
+/* Fondo azulado suave */
+background-color: var(--fondo-resaltado);
+/* Texto en azul primario */
+color: var(--acento-primario);
+/* Cierra el hover de índice */
+}
+/* Estiliza el encabezado principal h1 de cada documento */
+.titulo-principal-articulo {
+/* Alinea la ficha monoespaciada y el título descriptivo */
+display: flex;
+/* Permite envoltura en pantallas angostas */
+flex-wrap: wrap;
+/* Centra verticalmente */
+align-items: center;
+/* Separa ficha y texto */
+gap: 0.65rem;
+/* Elimina margen superior y separa del contenido */
+margin: 0 0 1.25rem 0;
+/* Escala fluida entre móvil y escritorio */
+font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+/* Interlineado firme */
+line-height: 1.2;
+/* Peso alto */
+font-weight: 700;
+/* Compresión ligera de letras */
+letter-spacing: -0.02em;
+/* Cierra el título principal */
+}
+/* Estiliza la ficha monoespaciada dentro del h1 */
+.ficha-codigo-titulo {
+/* Usa tipografía monoespaciada */
+font-family: var(--fuente-monoespaciada);
+/* Fondo gris técnico */
+background-color: var(--fondo-codigo);
+/* Relleno interno equilibrado */
+padding: 0.12rem 0.55rem;
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Peso medio limpio */
+font-weight: 500;
+/* Cierra la ficha de título */
+}
+/* Componente opcional: banner plegable de estado o vigencia */
+.banner-estado {
+/* Fondo verde suave */
+background-color: var(--fondo-estado);
+/* Borde verde */
+border: 1px solid var(--borde-estado);
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Margen inferior */
+margin-bottom: 1.5rem;
+/* Recorta contenido en las esquinas */
+overflow: hidden;
+/* Cierra el banner de estado */
+}
+/* Fila clicable del banner plegable */
+.resumen-estado {
+/* Quita marcador nativo */
+list-style: none;
+/* Distribuye contenido en fila */
+display: flex;
+/* Permite salto en móvil */
+flex-wrap: wrap;
+/* Centra verticalmente */
+align-items: center;
+/* Empuja extremos */
+justify-content: space-between;
+/* Separación interna */
+gap: 0.75rem;
+/* Relleno cómodo */
+padding: 0.85rem 1.1rem;
+/* Puntero interactivo */
+cursor: pointer;
+/* Evita selección accidental */
+user-select: none;
+/* Cierra el resumen del banner */
+}
+/* Oculta el triángulo nativo en Safari y navegadores WebKit */
+.resumen-estado::-webkit-details-marker {
+/* Suprime el marcador de fábrica */
+display: none;
+/* Cierra el ocultamiento WebKit */
+}
+/* Panel desplegable inferior del banner de estado */
+.detalle-estado {
+/* Línea divisoria superior */
+border-top: 1px solid var(--borde-estado);
+/* Relleno cómodo */
+padding: 0.85rem 1.1rem;
+/* Tamaño compacto */
+font-size: 0.9rem;
+/* Cierra el detalle del banner */
+}
+/* Estiliza los párrafos editoriales del artículo */
+.parrafo-articulo {
+/* Separación entre párrafos */
+margin: 0 0 1.1rem 0;
+/* Color principal */
+color: var(--texto-principal);
+/* Cierra el estilo de párrafo */
+}
+/* Estiliza tokens técnicos insertados en línea dentro de párrafos */
+.codigo-en-linea {
+/* Fuente monoespaciada */
+font-family: var(--fuente-monoespaciada);
+/* Fondo gris suave */
+background-color: var(--fondo-codigo);
+/* Relleno horizontal compacto */
+padding: 0.1rem 0.4rem;
+/* Esquinas ligeramente redondeadas */
+border-radius: var(--radio-pequeno);
+/* Tamaño proporcional al texto */
+font-size: 0.88em;
+/* Cierra la ficha inline */
+}
+/* Estiliza enlaces de referencia dentro del texto */
+.enlace-referencia {
+/* Color azul de enlace */
+color: var(--texto-enlace);
+/* Subrayado visible por accesibilidad */
+text-decoration: underline;
+/* Separa el subrayado de la base del texto */
+text-underline-offset: 2px;
+/* Cierra el enlace de referencia */
+}
+/* Estado interactivo de enlaces de referencia */
+.enlace-referencia:hover {
+/* Intensifica el azul */
+color: var(--acento-intenso);
+/* Quita subrayado al enfocar */
+text-decoration: none;
+/* Cierra el hover de enlace de referencia */
+}
+/* Estiliza encabezados de sección h2 dentro del artículo */
+.titulo-seccion {
+/* Respiración vertical entre bloques */
+margin: 2.15rem 0 0.85rem 0;
+/* Margen superior al navegar por anclas bajo la cabecera fija */
+scroll-margin-top: 120px;
+/* Tamaño jerárquico de sección */
+font-size: 1.5rem;
+/* Peso alto */
+font-weight: 700;
+/* Línea divisoria inferior sutil */
+border-bottom: 1px solid var(--borde-suave);
+/* Espacio entre texto y divisor */
+padding-bottom: 0.35rem;
+/* Cierra el título de sección */
+}
+/* Estiliza subtítulos h3 */
+.subtitulo-seccion {
+/* Separación moderada */
+margin: 1.35rem 0 0.55rem 0;
+/* Tamaño intermedio */
+font-size: 1.12rem;
+/* Peso seminegrita */
+font-weight: 600;
+/* Cierra el subtítulo */
+}
+/* Componente reutilizable: caja estructurada para sintaxis, fórmulas o código */
+.caja-bloque {
+/* Borde perimetral */
+border: 1px solid var(--borde-principal);
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Oculta desbordes en esquinas */
+overflow: hidden;
+/* Margen vertical */
+margin: 1rem 0 1.5rem 0;
+/* Cierra la caja de bloque */
+}
+/* Cabecera superior de la caja de bloque */
+.cabecera-bloque {
+/* Distribuye título izquierdo e insignia derecha */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Separa extremos */
+justify-content: space-between;
+/* Fondo principal limpio */
+background-color: var(--fondo-principal);
+/* Borde inferior delimitador */
+border-bottom: 1px solid var(--borde-suave);
+/* Relleno interno */
+padding: 0.5rem 1rem;
+/* Tamaño compacto */
+font-size: 0.84rem;
+/* Peso alto */
+font-weight: 700;
+/* Cierra la cabecera de bloque */
+}
+/* Área preformateada para código o fórmulas técnicas */
+.bloque-codigo {
+/* Elimina margen predeterminado de pre */
+margin: 0;
+/* Relleno generoso */
+padding: 1rem 1.15rem;
+/* Fondo neutro de código */
+background-color: var(--fondo-codigo);
+/* Fuente monoespaciada */
+font-family: var(--fuente-monoespaciada);
+/* Tamaño legible */
+font-size: 0.88rem;
+/* Interlineado cómodo */
+line-height: 1.65;
+/* Desplazamiento horizontal si una línea supera el ancho */
+overflow-x: auto;
+/* Cierra el bloque de código */
+}
+/* Componente reutilizable: tarjeta para diagramas vectoriales SVG */
+.tarjeta-esquema {
+/* Borde estructural */
+border: 1px solid var(--borde-principal);
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Fondo secundario */
+background-color: var(--fondo-secundario);
+/* Relleno interior */
+padding: 1rem;
+/* Margen vertical */
+margin: 1rem 0 1.5rem 0;
+/* Cierra la tarjeta de esquema */
+}
+/* Componente reutilizable: recuadro destacado de nota técnica */
+.nota-tecnica {
+/* Fondo ámbar suave */
+background-color: var(--fondo-nota);
+/* Contorno ámbar */
+border: 1px solid var(--borde-nota);
+/* Franja izquierda de 4 píxeles */
+border-left-width: 4px;
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Relleno cómodo */
+padding: 0.9rem 1.1rem;
+/* Margen vertical */
+margin: 1.25rem 0;
+/* Tamaño ligeramente compacto */
+font-size: 0.92rem;
+/* Cierra la nota técnica */
+}
+/* Estiliza el encabezado de la tabla de contenidos derecha */
+.titulo-tabla-contenidos {
+/* Margen inferior únicamente */
+margin: 0 0 0.75rem 0;
+/* Tamaño editorial sobrio */
+font-size: 1rem;
+/* Peso seminegrita */
+font-weight: 600;
+/* Cierra el título del índice derecho */
+}
+/* Lista vertical de anclas internas en la columna derecha */
+.lista-tabla-contenidos {
+/* Quita viñetas */
+list-style: none;
+/* Quita márgenes */
+margin: 0;
+/* Quita relleno izquierdo */
+padding: 0;
+/* Dibuja la línea vertical guía izquierda */
+border-left: 2px solid var(--borde-suave);
+/* Cierra la lista del índice derecho */
+}
+/* Enlace individual del índice derecho */
+.enlace-indice-interno {
+/* Ocupa todo el ancho de la columna */
+display: block;
+/* Relleno cómodo */
+padding: 0.36rem 0.85rem;
+/* Superpone el borde izquierdo sobre la guía de la lista */
+margin-left: -2px;
+/* Reserva borde activo izquierdo */
+border-left: 2px solid transparent;
+/* Quita subrayado */
+text-decoration: none;
+/* Color secundario */
+color: var(--texto-secundario);
+/* Tamaño compacto */
+font-size: 0.85rem;
+/* Suaviza el estado hover */
+transition: color 0.15s ease, background-color 0.15s ease;
+/* Cierra el enlace del índice interno */
+}
+/* Estado interactivo del enlace de índice interno */
+.enlace-indice-interno:hover {
+/* Fondo azulado suave */
+background-color: var(--fondo-resaltado);
+/* Colorea la guía vertical izquierda */
+border-left-color: var(--acento-primario);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Cierra el hover de índice interno */
+}
+/* Asegura alineación y proporciones en todos los íconos SVG pequeños */
+.icono-vectorial {
+/* Evita encogimiento en contenedores flexibles */
+flex-shrink: 0;
+/* Alinea verticalmente con el texto adyacente */
+vertical-align: middle;
+/* Cierra la clase utilitaria de íconos */
+}
+/* ========================================================================== */
+/* (8) TABLAS Y DATOS TÉCNICOS (CON TABULAR-NUMS)                             */
+/* ========================================================================== */
+/* Contenedor desplazable horizontalmente para tablas en pantallas angostas */
+.contenedor-tabla {
+/* Activa scroll horizontal únicamente si la tabla desborda */
+overflow-x: auto;
+/* Marco exterior limpio */
+border: 1px solid var(--borde-principal);
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Margen vertical */
+margin: 1rem 0 1.75rem 0;
+/* Cierra el envoltorio de tabla */
+}
+/* Tabla técnica con alineación numérica tabular */
+.tabla-datos {
+/* Ancho completo */
+width: 100%;
+/* Colapsa bordes adyacentes en líneas de 1px */
+border-collapse: collapse;
+/* Alinea cifras verticalmente */
+font-variant-numeric: tabular-nums;
+/* Tamaño legible */
+font-size: 0.88rem;
+/* Cierra la tabla de datos */
+}
+/* Regla compartida para encabezados y celdas de tabla */
+.tabla-datos th, .tabla-datos td {
+/* Relleno equilibrado */
+padding: 0.65rem 0.9rem;
+/* Alineación izquierda predeterminada */
+text-align: left;
+/* Línea horizontal entre filas */
+border-bottom: 1px solid var(--borde-suave);
+/* Cierra la regla de celdas */
+}
+/* Estiliza la fila de encabezados de tabla */
+.tabla-datos thead th {
+/* Fondo secundario */
+background-color: var(--fondo-secundario);
+/* Peso alto */
+font-weight: 700;
+/* Borde inferior reforzado */
+border-bottom: 2px solid var(--borde-principal);
+/* Cierra los encabezados de tabla */
+}
+/* Retira el borde inferior de la última fila */
+.tabla-datos tbody tr:last-child td {
+/* Evita doble línea junto al borde del contenedor */
+border-bottom: none;
+/* Cierra la regla de última fila */
+}
+/* Alinea columnas cuantitativas hacia la derecha en fuente monoespaciada */
+.celda-numerica {
+/* Alineación derecha */
+text-align: right;
+/* Tipografía monoespaciada */
+font-family: var(--fuente-monoespaciada);
+/* Cierra la clase de celda numérica */
+}
+/* ========================================================================== */
+/* (9) PIE DE PÁGINA                                                          */
+/* ========================================================================== */
+/* Estiliza el pie de página anclado al fondo del documento */
+.pie-de-pagina {
+/* Fondo secundario del tema */
+background-color: var(--fondo-secundario);
+/* Divisor superior */
+border-top: 1px solid var(--borde-suave);
+/* Relleno vertical y lateral */
+padding: 2.25rem 1.5rem 1.75rem;
+/* Empuja el pie hacia el extremo inferior */
+margin-top: auto;
+/* Cierra el pie de página */
+}
+/* Rejilla de tres columnas del pie de página */
+.contenedor-pie {
+/* Activa CSS Grid */
+display: grid;
+/* Distribuye columna de marca y dos columnas de navegación */
+grid-template-columns: 1.4fr 1fr 1fr;
+/* Separación entre columnas */
+gap: 2rem;
+/* Ancho máximo igual a la rejilla principal */
+max-width: var(--ancho-maximo-pagina);
+/* Centra horizontalmente */
+margin: 0 auto 1.75rem auto;
+/* Cierra el contenedor del pie */
+}
+/* Encabezado de cada columna del pie */
+.titulo-columna-pie {
+/* Elimina margen superior */
+margin: 0 0 0.7rem 0;
+/* Tamaño compacto */
+font-size: 0.9rem;
+/* Peso alto */
+font-weight: 700;
+/* Color principal */
+color: var(--texto-principal);
+/* Cierra el título de columna */
+}
+/* Descripción discreta en la primera columna del pie */
+.descripcion-pie {
+/* Sin márgenes sobrantes */
+margin: 0;
+/* Tamaño compacto */
+font-size: 0.85rem;
+/* Color secundario */
+color: var(--texto-secundario);
+/* Cierra la descripción del pie */
+}
+/* Reinicia los estilos de lista dentro del pie */
+.lista-pie {
+/* Quita viñetas */
+list-style: none;
+/* Quita márgenes */
+margin: 0;
+/* Quita relleno */
+padding: 0;
+/* Cierra la lista del pie */
+}
+/* Estiliza enlaces y selectores del pie de página */
+.enlace-pie {
+/* Muestra cada opción con área vertical cómoda */
+display: inline-block;
+/* Relleno vertical discreto */
+padding: 0.22rem 0;
+/* Color secundario */
+color: var(--texto-secundario);
+/* Sin subrayado en reposo */
+text-decoration: none;
+/* Tamaño compacto */
+font-size: 0.86rem;
+/* Puntero interactivo */
+cursor: pointer;
+/* Cierra el enlace del pie */
+}
+/* Destaca enlaces del pie al pasar el puntero */
+.enlace-pie:hover {
+/* Cambia al color azul de enlace */
+color: var(--texto-enlace);
+/* Muestra subrayado */
+text-decoration: underline;
+/* Cierra el hover del enlace del pie */
+}
+/* Franja inferior de autoría coherente con el resto del Hub */
+.franja-inferior-pie {
+/* Iguala el ancho máximo general */
+max-width: var(--ancho-maximo-pagina);
+/* Centra horizontalmente */
+margin: 0 auto;
+/* Divisor superior */
+border-top: 1px solid var(--borde-suave);
+/* Espacio superior */
+padding-top: 1.1rem;
+/* Tamaño discreto */
+font-size: 0.82rem;
+/* Color secundario */
+color: var(--texto-secundario);
+/* Cierra la franja inferior */
+}
+/* ========================================================================== */
+/* (10) ADAPTABILIDAD MÓVIL (@media queries) E IMPRESIÓN (@media print)       */
+/* ========================================================================== */
+/* Adapta la rejilla a dos columnas en tabletas ocultando el índice derecho */
+@media (max-width: 1120px) {
+/* Pasa de tres columnas a dos columnas */
+.rejilla-documentacion {
+/* Conserva el índice izquierdo y expande el documento central */
+grid-template-columns: 240px minmax(0, 1fr);
+/* Reduce ligeramente la separación */
+gap: 1.75rem;
+/* Cierra el ajuste de tableta */
+}
+/* Oculta la columna derecha para priorizar la lectura */
+.barra-lateral-derecha {
+/* Retira la tabla de contenidos derecha en pantallas medianas */
+display: none;
+/* Cierra el ocultamiento derecho */
+}
+/* Cierra la media query de tableta */
+}
+/* Adapta completamente la interfaz a una columna en celulares */
+@media (max-width: 820px) {
+/* Permite envoltura ordenada en la cabecera móvil */
+.contenedor-cabecera {
+/* Habilita múltiples filas si es necesario */
+flex-wrap: wrap;
+/* Reduce relleno lateral */
+padding: 0.55rem 1rem;
+/* Cierra el ajuste de cabecera móvil */
+}
+/* Coloca las pestañas principales debajo de la fila de marca y retorno */
+.navegacion-primaria {
+/* Envía el menú a la segunda fila móvil */
+order: 3;
+/* Ocupa todo el ancho interior */
+width: 100%;
+/* Línea superior divisoria */
+border-top: 1px solid var(--borde-suave);
+/* Respiro superior */
+padding-top: 0.35rem;
+/* Cierra la navegación móvil */
+}
+/* Hace visible el botón para desplegar el índice lateral en móvil */
+.boton-menu-movil {
+/* Muestra el botón junto al selector de tema */
+display: inline-flex;
+/* Cierra la visibilidad móvil */
+}
+/* Pasa la rejilla de documentación a una sola columna vertical */
+.rejilla-documentacion {
+/* Una pista fluida al 100% */
+grid-template-columns: 1fr;
+/* Relleno compacto con respiro inferior */
+padding: 1.25rem 1rem 3rem;
+/* Separación vertical */
+gap: 1.25rem;
+/* Cierra la rejilla móvil */
+}
+/* Oculta el árbol lateral por defecto en móvil hasta pulsar Índice */
+.barra-lateral-izquierda {
+/* Oculto inicialmente para mostrar primero el documento */
+display: none;
+/* Anula el posicionamiento sticky */
+position: static;
+/* Libera la altura máxima */
+max-height: none;
+/* Enmarca el panel desplegado */
+border: 1px solid var(--borde-principal);
+/* Esquinas redondeadas */
+border-radius: var(--radio-medio);
+/* Relleno interior */
+padding: 1rem;
+/* Fondo secundario diferenciador */
+background-color: var(--fondo-secundario);
+/* Cierra el panel lateral móvil */
+}
+/* Despliega el índice lateral cuando el interruptor móvil está marcado */
+#interruptor-menu-movil:checked ~ .aplicacion-principal .barra-lateral-izquierda {
+/* Muestra el índice encima del documento */
+display: block;
+/* Cierra la apertura del índice móvil */
+}
+/* Apila las columnas del pie de página en móvil */
+.contenedor-pie {
+/* Una columna vertical */
+grid-template-columns: 1fr;
+/* Separación entre bloques */
+gap: 1.5rem;
+/* Cierra el pie móvil */
+}
+/* Añade respiro inferior para despejar la barra flotante de Safari iOS */
+.pie-de-pagina {
+/* Reserva espacio inferior táctil */
+padding-bottom: 5rem;
+/* Cierra el respiro móvil del pie */
+}
+/* Cierra la media query móvil */
+}
+/* Optimiza el documento para impresión en papel o exportación a PDF */
+@media print {
+/* Oculta navegación interactiva y controles web en papel */
+.cabecera-sitio, .barra-lateral-izquierda, .barra-lateral-derecha, .pie-de-pagina {
+/* Retira controles de interfaz de la impresión */
+display: none;
+/* Cierra el ocultamiento de impresión */
+}
+/* Expande el artículo al ancho completo de la hoja */
+.rejilla-documentacion {
+/* Anula la rejilla de columnas */
+display: block;
+/* Quita rellenos exteriores */
+padding: 0;
+/* Cierra la rejilla de impresión */
+}
+/* Evita dividir bloques técnicos entre dos páginas */
+.caja-bloque, .tarjeta-esquema, .contenedor-tabla, .banner-estado {
+/* Mantiene cada bloque íntegro en la misma hoja */
+break-inside: avoid;
+/* Cierra la regla de salto de página */
+}
+/* Cierra la media query de impresión */
+}
+/* Cierra la hoja de estilos interna */
+</style>
+<!-- Cierra la cabecera técnica del documento -->
+</head>
+<!-- Abre el cuerpo del documento con los controles de estado CSS en la cima -->
+<body>
+<!-- Interruptor CSS para alternar entre tema claro y tema oscuro -->
+<input type="checkbox" id="interruptor-tema" class="estado-oculto">
+<!-- Interruptor CSS para desplegar el índice lateral en pantallas móviles -->
+<input type="checkbox" id="interruptor-menu-movil" class="estado-oculto">
+<!-- Selector de documento activo: Documento 01 visible por defecto -->
+<input type="radio" name="documento-activo" id="doc-01" class="estado-oculto" checked>
+<!-- Selector de documento activo: Documento 02 -->
+<input type="radio" name="documento-activo" id="doc-02" class="estado-oculto">
+<!-- Selector de documento activo: Documento 03 -->
+<input type="radio" name="documento-activo" id="doc-03" class="estado-oculto">
+<!-- Filtro lateral: muestra todas las categorías por defecto -->
+<input type="radio" name="filtro-rama" id="filtro-todos" class="estado-oculto" checked>
+<!-- Filtro lateral: aísla la Categoría 1 -->
+<input type="radio" name="filtro-rama" id="filtro-cat-1" class="estado-oculto">
+<!-- Filtro lateral: aísla la Categoría 2 -->
+<input type="radio" name="filtro-rama" id="filtro-cat-2" class="estado-oculto">
+<!-- Filtro lateral: aísla la Categoría 3 -->
+<input type="radio" name="filtro-rama" id="filtro-cat-3" class="estado-oculto">
+<!-- Contenedor maestro visible controlado por el selector hermano (~) -->
+<div class="aplicacion-principal">
+<!-- Abre la cabecera doble fija -->
+<header class="cabecera-sitio">
+<!-- Abre la barra superior principal -->
+<div class="barra-navegacion-principal">
+<!-- Contenedor centrado de marca, secciones y retorno al laboratorio -->
+<div class="contenedor-cabecera">
+<!-- Enlace de marca principal que devuelve al inicio del documento -->
+<a href="#inicio-documento" class="enlace-marca">
+<!-- Logotipo vectorial del Hub adaptado a las variables del tema -->
+<svg width="28" height="28" viewBox="0 0 250 250" fill="none" class="icono-vectorial" role="img" aria-label="Logotipo del Hub">
+<!-- Marco exterior redondeado vinculado al acento primario -->
+<rect x="6" y="6" width="238" height="238" rx="44" stroke="var(--acento-primario)" stroke-width="16"/>
+<!-- Eje horizontal punteado -->
+<line x1="12" y1="125" x2="238" y2="125" stroke="var(--texto-secundario)" stroke-width="4" stroke-dasharray="10,8" stroke-dashoffset="3"/>
+<!-- Eje vertical punteado -->
+<line x1="125" y1="12" x2="125" y2="238" stroke="var(--texto-secundario)" stroke-width="4" stroke-dasharray="10,8" stroke-dashoffset="3"/>
+<!-- Cierra el logotipo vectorial -->
+</svg>
+<!-- Nombre neutro del espacio documental -->
+<span>Libro de Texto</span>
+<!-- Cierra el enlace de marca -->
+</a>
+<!-- Navegación primaria directa sin menús flotantes atascados -->
+<nav class="navegacion-primaria" aria-label="Secciones principales">
+<!-- Selector directo para el Documento 01 -->
+<label for="doc-01" class="enlace-nav-superior nav-doc-01">Categoría 1</label>
+<!-- Selector directo para el Documento 02 -->
+<label for="doc-02" class="enlace-nav-superior nav-doc-02">Categoría 2</label>
+<!-- Selector directo para el Documento 03 -->
+<label for="doc-03" class="enlace-nav-superior nav-doc-03">Categoría 3</label>
+<!-- Cierra la navegación primaria -->
+</nav>
+<!-- Utilidad superior derecha con retorno obligatorio al laboratorio -->
+<div class="zona-utilidades-superior">
+<!-- Enlace relativo directo hacia lab.html -->
+<a href="./lab.html" class="enlace-retorno-laboratorio">&larr; Volver al Laboratorio</a>
+<!-- Cierra el bloque de utilidades -->
+</div>
+<!-- Cierra el contenedor de la barra principal -->
+</div>
+<!-- Cierra la barra de navegación principal -->
+</div>
+<!-- Abre la barra secundaria con ruta de navegación y controles -->
+<div class="barra-secundaria">
+<!-- Contenedor centrado de la barra secundaria -->
+<div class="contenedor-secundario">
+<!-- Ruta jerárquica sincronizada en puro CSS con el documento activo -->
+<nav class="migas-de-pan" aria-label="Ruta de navegación">
+<!-- Primer nivel de la ruta -->
+<span>Referencia</span>
+<!-- Separador visual oculto para lectores de pantalla -->
+<span aria-hidden="true">&rsaquo;</span>
+<!-- Token visible cuando el Documento 01 está activo -->
+<span class="miga-actual miga-01">&lt;documento-01&gt;</span>
+<!-- Token visible cuando el Documento 02 está activo -->
+<span class="miga-actual miga-02">&lt;documento-02&gt;</span>
+<!-- Token visible cuando el Documento 03 está activo -->
+<span class="miga-actual miga-03">&lt;documento-03&gt;</span>
+<!-- Cierra las migas de pan -->
+</nav>
+<!-- Controles de índice móvil y tema visual -->
+<div class="controles-secundarios">
+<!-- Botón visible solo en móvil que abre el índice lateral -->
+<label for="interruptor-menu-movil" class="boton-control-barra boton-menu-movil">
+<!-- Ícono SVG de menú -->
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" class="icono-vectorial" aria-hidden="true">
+<!-- Tres líneas horizontales -->
+<path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+<!-- Cierra el ícono de menú -->
+</svg>
+<!-- Texto del botón móvil -->
+<span>Índice</span>
+<!-- Cierra el botón de índice móvil -->
+</label>
+<!-- Botón vinculado al checkbox de tema claro y oscuro -->
+<label for="interruptor-tema" class="boton-control-barra" title="Alternar tema claro y oscuro">
+<!-- Ícono SVG circular de contraste -->
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="icono-vectorial" aria-hidden="true">
+<!-- Contorno circular -->
+<circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.6"/>
+<!-- Mitad rellena representativa del contraste -->
+<path d="M8 1.8A6.2 6.2 0 0 1 8 14.2V1.8Z" fill="currentColor"/>
+<!-- Cierra el ícono de contraste -->
+</svg>
+<!-- Etiqueta del selector de tema -->
+<span>Tema</span>
+<!-- Cierra el selector de tema -->
+</label>
+<!-- Cierra los controles secundarios -->
+</div>
+<!-- Cierra el contenedor secundario -->
+</div>
+<!-- Cierra la barra secundaria -->
+</div>
+<!-- Cierra la cabecera doble fija -->
+</header>
+<!-- Abre la rejilla principal de tres columnas -->
+<div class="rejilla-documentacion" id="inicio-documento">
+<!-- Columna izquierda: filtro por categoría y árbol de documentos -->
+<aside class="barra-lateral-izquierda" aria-label="Índice de documentos">
+<!-- Caja de filtrado por categoría en puro CSS -->
+<div class="caja-filtro-lateral">
+<!-- Encabezado con ícono de filtro -->
+<div class="encabezado-filtro">
+<!-- Ícono SVG de embudo -->
+<svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="icono-vectorial" aria-hidden="true">
+<!-- Geometría del embudo -->
+<path d="M2 3H14L9.5 8.2V13L6.5 11.5V8.2L2 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<!-- Cierra el ícono de embudo -->
+</svg>
+<!-- Etiqueta del filtro -->
+<span>Filtrar</span>
+<!-- Cierra el encabezado del filtro -->
+</div>
+<!-- Grupo de píldoras de filtrado -->
+<div class="grupo-pildoras-filtro">
+<!-- Muestra todas las categorías -->
+<label for="filtro-todos" class="pildora-filtro pildora-filtro-todos">Todos</label>
+<!-- Filtra Categoría 1 -->
+<label for="filtro-cat-1" class="pildora-filtro pildora-filtro-cat-1">Cat. 1</label>
+<!-- Filtra Categoría 2 -->
+<label for="filtro-cat-2" class="pildora-filtro pildora-filtro-cat-2">Cat. 2</label>
+<!-- Filtra Categoría 3 -->
+<label for="filtro-cat-3" class="pildora-filtro pildora-filtro-cat-3">Cat. 3</label>
+<!-- Cierra el grupo de píldoras -->
+</div>
+<!-- Cierra la caja de filtro -->
+</div>
+<!-- Árbol lateral de documentos -->
+<nav aria-label="Árbol de referencias">
+<!-- Lista de categorías y documentos -->
+<ul class="lista-indice-lateral">
+<!-- Encabezado de Categoría 1 -->
+<li class="item-indice rama-cat-1"><div class="titulo-grupo-indice">Categoría 1</div></li>
+<!-- Selector del Documento 01 -->
+<li class="item-indice rama-cat-1"><label for="doc-01" class="enlace-indice enlace-doc-01">&lt;documento-01&gt;</label></li>
+<!-- Encabezado de Categoría 2 -->
+<li class="item-indice rama-cat-2"><div class="titulo-grupo-indice">Categoría 2</div></li>
+<!-- Selector del Documento 02 -->
+<li class="item-indice rama-cat-2"><label for="doc-02" class="enlace-indice enlace-doc-02">&lt;documento-02&gt;</label></li>
+<!-- Encabezado de Categoría 3 -->
+<li class="item-indice rama-cat-3"><div class="titulo-grupo-indice">Categoría 3</div></li>
+<!-- Selector del Documento 03 -->
+<li class="item-indice rama-cat-3"><label for="doc-03" class="enlace-indice enlace-doc-03">&lt;documento-03&gt;</label></li>
+<!-- Cierra la lista del árbol lateral -->
+</ul>
+<!-- Cierra la navegación lateral -->
+</nav>
+<!-- Cierra la columna izquierda -->
+</aside>
+<!-- Columna central principal con los tres lienzos de documento -->
+<main class="contenido-central">
+<!-- ====================================================================== -->
+<!-- DOCUMENTO 01 (ACTIVO POR DEFECTO)                                      -->
+<!-- ====================================================================== -->
+<!-- Lienzo principal del primer documento -->
+<article class="articulo-documentacion articulo-01">
+<!-- Encabezado principal del Documento 01 -->
+<h1 class="titulo-principal-articulo">
+<!-- Ficha técnica del identificador -->
+<span class="ficha-codigo-titulo">&lt;documento-01&gt;</span>
+<!-- Título editable del documento -->
+<span>Título del documento</span>
+<!-- Cierra el encabezado principal -->
+</h1>
+<!-- Párrafo introductorio listo para completar -->
+<p class="parrafo-articulo">Introducción breve del documento.</p>
+<!-- Primera sección del Documento 01 -->
+<h2 class="titulo-seccion" id="doc01-sec1">Sección 1</h2>
+<!-- Párrafo base de la Sección 1 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Segunda sección del Documento 01 -->
+<h2 class="titulo-seccion" id="doc01-sec2">Sección 2</h2>
+<!-- Párrafo base de la Sección 2 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Tercera sección del Documento 01 -->
+<h2 class="titulo-seccion" id="doc01-sec3">Sección 3</h2>
+<!-- Párrafo base de la Sección 3 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Cierra el Documento 01 -->
+</article>
+<!-- ====================================================================== -->
+<!-- DOCUMENTO 02                                                           -->
+<!-- ====================================================================== -->
+<!-- Lienzo principal del segundo documento -->
+<article class="articulo-documentacion articulo-02">
+<!-- Encabezado principal del Documento 02 -->
+<h1 class="titulo-principal-articulo">
+<!-- Ficha técnica del identificador -->
+<span class="ficha-codigo-titulo">&lt;documento-02&gt;</span>
+<!-- Título editable del documento -->
+<span>Título del documento</span>
+<!-- Cierra el encabezado principal -->
+</h1>
+<!-- Párrafo introductorio listo para completar -->
+<p class="parrafo-articulo">Introducción breve del documento.</p>
+<!-- Primera sección del Documento 02 -->
+<h2 class="titulo-seccion" id="doc02-sec1">Sección 1</h2>
+<!-- Párrafo base de la Sección 1 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Segunda sección del Documento 02 -->
+<h2 class="titulo-seccion" id="doc02-sec2">Sección 2</h2>
+<!-- Párrafo base de la Sección 2 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Cierra el Documento 02 -->
+</article>
+<!-- ====================================================================== -->
+<!-- DOCUMENTO 03                                                           -->
+<!-- ====================================================================== -->
+<!-- Lienzo principal del tercer documento -->
+<article class="articulo-documentacion articulo-03">
+<!-- Encabezado principal del Documento 03 -->
+<h1 class="titulo-principal-articulo">
+<!-- Ficha técnica del identificador -->
+<span class="ficha-codigo-titulo">&lt;documento-03&gt;</span>
+<!-- Título editable del documento -->
+<span>Título del documento</span>
+<!-- Cierra el encabezado principal -->
+</h1>
+<!-- Párrafo introductorio listo para completar -->
+<p class="parrafo-articulo">Introducción breve del documento.</p>
+<!-- Primera sección del Documento 03 -->
+<h2 class="titulo-seccion" id="doc03-sec1">Sección 1</h2>
+<!-- Párrafo base de la Sección 1 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Segunda sección del Documento 03 -->
+<h2 class="titulo-seccion" id="doc03-sec2">Sección 2</h2>
+<!-- Párrafo base de la Sección 2 -->
+<p class="parrafo-articulo">Contenido de la sección.</p>
+<!-- Cierra el Documento 03 -->
+</article>
+<!-- Cierra la columna central principal -->
+</main>
+<!-- Columna derecha fija sincronizada con el documento activo -->
+<aside class="barra-lateral-derecha" aria-label="En este artículo">
+<!-- Título editorial del índice interno -->
+<h2 class="titulo-tabla-contenidos">En este artículo</h2>
+<!-- Anclas internas del Documento 01 -->
+<ul class="lista-tabla-contenidos grupo-indice-interno grupo-indice-01">
+<!-- Enlace hacia Sección 1 -->
+<li><a href="#doc01-sec1" class="enlace-indice-interno">Sección 1</a></li>
+<!-- Enlace hacia Sección 2 -->
+<li><a href="#doc01-sec2" class="enlace-indice-interno">Sección 2</a></li>
+<!-- Enlace hacia Sección 3 -->
+<li><a href="#doc01-sec3" class="enlace-indice-interno">Sección 3</a></li>
+<!-- Cierra el índice del Documento 01 -->
+</ul>
+<!-- Anclas internas del Documento 02 -->
+<ul class="lista-tabla-contenidos grupo-indice-interno grupo-indice-02">
+<!-- Enlace hacia Sección 1 -->
+<li><a href="#doc02-sec1" class="enlace-indice-interno">Sección 1</a></li>
+<!-- Enlace hacia Sección 2 -->
+<li><a href="#doc02-sec2" class="enlace-indice-interno">Sección 2</a></li>
+<!-- Cierra el índice del Documento 02 -->
+</ul>
+<!-- Anclas internas del Documento 03 -->
+<ul class="lista-tabla-contenidos grupo-indice-interno grupo-indice-03">
+<!-- Enlace hacia Sección 1 -->
+<li><a href="#doc03-sec1" class="enlace-indice-interno">Sección 1</a></li>
+<!-- Enlace hacia Sección 2 -->
+<li><a href="#doc03-sec2" class="enlace-indice-interno">Sección 2</a></li>
+<!-- Cierra el índice del Documento 03 -->
+</ul>
+<!-- Cierra la columna lateral derecha -->
+</aside>
+<!-- Cierra la rejilla maestra de tres columnas -->
+</div>
+<!-- Abre el pie de página limpio sin textos autorreferenciales -->
+<footer class="pie-de-pagina">
+<!-- Rejilla de tres columnas del pie -->
+<div class="contenedor-pie">
+<!-- Columna 1: identificación del espacio -->
+<div>
+<!-- Encabezado de columna -->
+<h3 class="titulo-columna-pie">Referencia</h3>
+<!-- Espacio reservado para descripción breve propia -->
+<p class="descripcion-pie">Documentación técnica personal.</p>
+<!-- Cierra la columna 1 -->
+</div>
+<!-- Columna 2: accesos directos a las categorías -->
+<div>
+<!-- Encabezado de columna -->
+<h3 class="titulo-columna-pie">Categorías</h3>
+<!-- Lista de selectores -->
+<ul class="lista-pie">
+<!-- Cambia al Documento 01 -->
+<li><label for="doc-01" class="enlace-pie">Categoría 1</label></li>
+<!-- Cambia al Documento 02 -->
+<li><label for="doc-02" class="enlace-pie">Categoría 2</label></li>
+<!-- Cambia al Documento 03 -->
+<li><label for="doc-03" class="enlace-pie">Categoría 3</label></li>
+<!-- Cierra la lista de categorías -->
+</ul>
+<!-- Cierra la columna 2 -->
+</div>
+<!-- Columna 3: navegación del Hub y utilidades -->
+<div>
+<!-- Encabezado de columna -->
+<h3 class="titulo-columna-pie">Navegación</h3>
+<!-- Lista de enlaces útiles -->
+<ul class="lista-pie">
+<!-- Retorno al laboratorio -->
+<li><a href="./lab.html" class="enlace-pie">&larr; Volver al Laboratorio</a></li>
+<!-- Alternador de tema desde el pie sin salto de scroll -->
+<li><label for="interruptor-tema" class="enlace-pie">Alternar tema</label></li>
+<!-- Regreso al inicio del documento -->
+<li><a href="#inicio-documento" class="enlace-pie">Volver arriba &uarr;</a></li>
+<!-- Cierra la lista de navegación -->
+</ul>
+<!-- Cierra la columna 3 -->
+</div>
+<!-- Cierra el contenedor del pie -->
+</div>
+<!-- Franja inferior de autoría alineada con el resto de dleonva.github.io -->
+<div class="franja-inferior-pie">
+<!-- Firma con enlace a tu biografía local -->
+<span>Desarrollado por <strong><a href="./dleonva.html" class="enlace-referencia">David LV</a></strong> &bull; <time datetime="2026">2026</time></span>
+<!-- Cierra la franja inferior -->
+</div>
+<!-- Cierra el pie de página -->
+</footer>
+<!-- Cierra el contenedor maestro -->
+</div>
+<!-- Cierra el cuerpo del documento -->
+</body>
+<!-- Cierra la raíz HTML5 -->
+</html>
