@@ -1,0 +1,2861 @@
+<!-- Declaración del tipo de documento bajo el estándar HTML5 moderno -->
+<!DOCTYPE html>
+<!-- Elemento raíz del documento configurado en idioma español para motores de búsqueda y lectores de pantalla -->
+<html lang="es">
+<!-- Cabecera técnica del documento que almacena metadatos, favicon, tipografías y estilos internos -->
+<head>
+  <!-- Codificación de caracteres universal UTF-8 para representar correctamente tildes y símbolos culinarios -->
+  <meta charset="UTF-8">
+  <!-- Configuración de la ventana gráfica para garantizar el escalado adaptable en dispositivos móviles y tabletas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título del documento que se muestra en la pestaña del navegador y al guardar la página -->
+  <title>Chips de Papa Burbuja Crujientes — Recetario Técnico &amp; Escalamiento</title>
+  <!-- Reutiliza el logotipo vectorial del Hub subiendo un nivel desde hub/recetario/ -->
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <!-- Preconexión temprana al servidor de dominios de Google Fonts para reducir la latencia de red -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Preconexión con credenciales anónimas al servidor de archivos estáticos de fuentes tipográficas -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Importación de las familias tipográficas Fraunces (serifa editorial) y Plus Jakarta Sans (alta legibilidad técnica) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Apertura del bloque de estilos nativos CSS3 sin frameworks ni JavaScript -->
+  <style>
+    /* ==========================================================================
+       (1) SELECTOR UNIVERSAL RESET (* CON BOX-SIZING: BORDER-BOX)
+       ========================================================================== */
+    /* Selección universal de todos los nodos y pseudoelementos del árbol DOM para normalizar el modelo de caja */
+    *, *::before, *::after {
+      /* Inclusión de bordes y rellenos dentro del cálculo de ancho y alto total de cada elemento */
+      box-sizing: border-box;
+      /* Eliminación de los márgenes exteriores predeterminados de los distintos navegadores */
+      margin: 0;
+      /* Eliminación de los rellenos interiores por defecto para un control milimétrico del espaciado */
+      padding: 0;
+    }
+    /* ==========================================================================
+       (2) VARIABLES GLOBALES (:ROOT) — NOMENCLATURA 100% EN ESPAÑOL
+       ========================================================================== */
+    /* Pseudoclase raíz que almacena los tokens de diseño y paleta cromática gastronómica en español */
+    :root {
+      /* Color de fondo principal inspirado en crema pastelera cálida de alta luminosidad */
+      --fondo-crema: #FAF6F0;
+      /* Color de fondo secundario tono pergamino para cabeceras de tabla y paneles de ilustración */
+      --fondo-pergamino: #F3ECE1;
+      /* Color blanco puro para la superficie elevada de las tarjetas de contenido */
+      --fondo-tarjeta: #FFFFFF;
+      /* Tono ámbar suave para resaltar elementos activos, etiquetas de proporción y alertas de escala */
+      --fondo-acento-suave: #FEF3C7;
+      /* Tono verde salvia pastel para indicar estados completados y atributos saludables de horneado */
+      --fondo-salvia-suave: #ECFDF5;
+      /* Color de texto principal marrón expreso oscuro para garantizar contraste de lectura óptimo */
+      --texto-expreso: #231B14;
+      /* Color de texto secundario tono moca para párrafos explicativos e instrucciones de preparación */
+      --texto-moca: #5C4D42;
+      /* Color de texto atenuado para subtítulos, notas auxiliares y metadatos técnicos */
+      --texto-atenuado: #8C7A6B;
+      /* Tono dorado primario que evoca el color de las burbujas de papa horneadas en su punto exacto */
+      --dorado-primario: #D97706;
+      /* Tono dorado tostado oscuro para textos de énfasis sobre fondos ámbar claros */
+      --dorado-oscuro: #B45309;
+      /* Tono dorado brillante para bordes destacados del panel de escalamiento e ilustraciones */
+      --dorado-claro: #F59E0B;
+      /* Color terracota intenso para acentos tipográficos, cantidades dinámicas y estados seleccionados */
+      --terracota-intenso: #C2410C;
+      /* Color verde salvia profundo para las casillas de verificación marcadas como completadas */
+      --verde-salvia: #2F6F4E;
+      /* Color de línea divisoria cálida para bordes de tarjetas, tablas y separadores de fase */
+      --borde-calido: #E6DDD0;
+      /* Sombra sutil de corto alcance para tarjetas de ingredientes y pasos en estado de reposo */
+      --sombra-suave: 0 2px 8px rgba(35, 27, 20, 0.05);
+      /* Sombra intermedia envolvente para la tarjeta de portada y estados de foco visual */
+      --sombra-media: 0 10px 30px -5px rgba(35, 27, 20, 0.08);
+      /* Sombra profunda cálida para destacar el panel interactivo de escalamiento de la receta */
+      --sombra-grande: 0 20px 40px -10px rgba(180, 83, 9, 0.14);
+      /* Radio de curvatura pequeño para fichas de utensilios y etiquetas técnicas internas */
+      --radio-pequeno: 10px;
+      /* Radio de curvatura medio para botones de escala, métricas y contenedores de tabla */
+      --radio-medio: 16px;
+      /* Radio de curvatura grande para los bloques estructurales, tarjetas de paso y portada */
+      --radio-grande: 24px;
+      /* Radio de curvatura máximo para formar píldoras circulares perfectas en botones e insignias */
+      --radio-pildora: 9999px;
+      /* Pila tipográfica con serifa editorial para encabezados gastronómicos y numeración */
+      --fuente-serifa: 'Fraunces', Georgia, serif;
+      /* Pila tipográfica sin serifa geométrica para lectura fluida de interfaz y tablas de datos */
+      --fuente-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* ==========================================================================
+       (3) ELEMENTOS BASE (HTML, BODY)
+       ========================================================================== */
+    /* Configuración del elemento documento para suavizar la navegación interna por anclas */
+    html {
+      /* Transición animada suave al pulsar los enlaces de navegación hacia las secciones del recetario */
+      scroll-behavior: smooth;
+    }
+    /* Configuración visual y tipográfica del cuerpo principal de la aplicación web */
+    body {
+      /* Aplicación del tono crema cálido como color base del lienzo */
+      background-color: var(--fondo-crema);
+      /* Creación de una atmósfera sutil mediante dos gradientes radiales cálidos en esquinas opuestas */
+      background-image: radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.07) 0%, transparent 40%), radial-gradient(circle at 85% 90%, rgba(194, 65, 12, 0.05) 0%, transparent 40%);
+      /* Asignación del color marrón expreso como tinta predeterminada del texto */
+      color: var(--texto-expreso);
+      /* Definición de la fuente sin serifa como tipografía base para toda la interfaz */
+      font-family: var(--fuente-sans);
+      /* Altura de línea holgada que mejora la legibilidad en bloques de instrucciones culinarias */
+      line-height: 1.6;
+      /* Suavizado subpíxel de bordes tipográficos en motores basados en WebKit y Blink */
+      -webkit-font-smoothing: antialiased;
+      /* Espacio libre inferior para dar respiro visual al pie de página */
+      padding-bottom: 4rem;
+    }
+    /* Respiro superior al saltar hacia las secciones internas desde las píldoras de navegación */
+    #escalamiento, #ingredientes, #paso-a-paso, #tabla-maestra {
+      /* Despega la sección de destino del borde superior de la ventana */
+      scroll-margin-top: 1.5rem;
+    }
+    /* ==========================================================================
+       (4) CONTENEDORES Y SISTEMA DE REJILLAS (FLEXBOX Y CSS GRID)
+       ========================================================================== */
+    /* Contenedor maestro que limita el ancho de lectura y centra la aplicación en pantallas grandes */
+    .contenedor-principal {
+      /* Ancho máximo de 1240 píxeles para preservar proporciones editoriales armónicas */
+      max-width: 1240px;
+      /* Centrado horizontal automático dentro de la ventana del navegador */
+      margin: 0 auto;
+      /* Relleno lateral de seguridad para evitar que el contenido toque los bordes en pantallas pequeñas */
+      padding: 0 1.25rem;
+    }
+    /* Rejilla de dos columnas asimétricas dentro de la tarjeta de portada principal */
+    .rejilla-portada {
+      /* Activación del motor CSS Grid Layout para distribuir texto e ilustración */
+      display: grid;
+      /* Proporción de 1.3 fracciones para el contenido textual y 1 fracción para el arte SVG */
+      grid-template-columns: 1.3fr 1fr;
+      /* Alineación vertical centrada de ambas columnas de la portada */
+      align-items: center;
+    }
+    /* Barra horizontal de cuatro indicadores clave de tiempo, temperatura y peso en la portada */
+    .barra-metricas {
+      /* Disposición en cuadrícula para garantizar tarjetas de métricas de igual anchura */
+      display: grid;
+      /* Creación de cuatro columnas idénticas de una fracción cada una */
+      grid-template-columns: repeat(4, 1fr);
+      /* Separación uniforme entre cada bloque de métrica técnica */
+      gap: 0.75rem;
+      /* Espaciado superior respecto a la descripción de la receta */
+      padding-top: 1.5rem;
+      /* Línea punteada superior que separa el resumen narrativo de los parámetros técnicos */
+      border-top: 1px dashed var(--borde-calido);
+    }
+    /* Rejilla que organiza los seis botones selectores de escalamiento del lote */
+    .rejilla-botones-escala {
+      /* Uso de CSS Grid para alinear los selectores de tamaño de receta */
+      display: grid;
+      /* Seis columnas iguales en escritorio para mostrar todas las escalas en una sola fila */
+      grid-template-columns: repeat(6, 1fr);
+      /* Espacio intermedio entre cada botón de escala */
+      gap: 0.75rem;
+    }
+    /* Estructura principal de trabajo dividida en barra lateral de ingredientes y flujo de pasos */
+    .area-trabajo-receta {
+      /* Activación de CSS Grid para la maquetación de doble columna */
+      display: grid;
+      /* Columna izquierda fija de 380px para ingredientes y resto flexible para los 9 pasos */
+      grid-template-columns: 380px 1fr;
+      /* Separación amplia entre la lista de insumos y las tarjetas de procedimiento */
+      gap: 2rem;
+      /* Alineación al borde superior para permitir el comportamiento pegajoso de la barra lateral */
+      align-items: start;
+    }
+    /* Contenedor lateral que acompaña el desplazamiento vertical del usuario mientras cocina */
+    .columna-lateral-fija {
+      /* Posicionamiento fijo relativo al contenedor durante el desplazamiento de página */
+      position: sticky;
+      /* Distancia de anclaje respecto al borde superior de la ventana gráfica */
+      top: 1.5rem;
+      /* Organización mediante Flexbox para apilar tarjetas de ingredientes y utensilios */
+      display: flex;
+      /* Dirección de apilamiento en columna vertical */
+      flex-direction: column;
+      /* Separación vertical entre el panel de ingredientes y el de utensilios */
+      gap: 1.5rem;
+    }
+    /* Rejilla compacta de dos columnas para listar las herramientas y utensilios de cocina */
+    .rejilla-utensilios {
+      /* Activación del modelo de rejilla bidimensional */
+      display: grid;
+      /* Dos columnas simétricas para aprovechar el ancho de la barra lateral */
+      grid-template-columns: 1fr 1fr;
+      /* Separación reducida entre fichas de utensilios */
+      gap: 0.6rem;
+    }
+    /* Contenedor vertical que aloja los divisores de fase y las nueve tarjetas de paso a paso */
+    .contenedor-pasos {
+      /* Uso de Flexbox para gestionar el flujo vertical de las etapas de cocción */
+      display: flex;
+      /* Apilamiento secuencial de arriba hacia abajo */
+      flex-direction: column;
+      /* Espaciado constante entre cada tarjeta de paso e indicador de fase */
+      gap: 1.5rem;
+    }
+    /* Rejilla de tres columnas al final de la tabla maestra para los principios de ciencia culinaria */
+    .rejilla-consejos {
+      /* Activación de CSS Grid para las tarjetas de explicación físico-química */
+      display: grid;
+      /* Tres columnas de igual proporción para presentar los tres secretos del chef */
+      grid-template-columns: repeat(3, 1fr);
+      /* Espacio entre cada tarjeta de consejo técnico */
+      gap: 1.25rem;
+      /* Margen superior que separa los consejos de la tabla comparativa */
+      margin-top: 2rem;
+    }
+    /* ==========================================================================
+       (5) CABECERA Y NAVEGACIÓN
+       ========================================================================== */
+    /* Barra superior que agrupa el enlace de retorno al Hub, la identidad de marca y las anclas */
+    .barra-superior {
+      /* Modelo Flexbox para distribuir los elementos en los extremos horizontales */
+      display: flex;
+      /* Permiso de salto de línea automático en pantallas estrechas */
+      flex-wrap: wrap;
+      /* Distribución equitativa del espacio entre los bloques de navegación */
+      justify-content: space-between;
+      /* Centrado vertical de todos los elementos de la cabecera */
+      align-items: center;
+      /* Relleno vertical para dotar de aire a la barra superior */
+      padding: 1.25rem 0;
+      /* Línea divisoria inferior que delimita la cabecera del contenido principal */
+      border-bottom: 1px solid var(--borde-calido);
+      /* Margen inferior antes de la tarjeta de portada */
+      margin-bottom: 2rem;
+      /* Separación mínima garantizada cuando los elementos se envuelven en móvil */
+      gap: 1rem;
+    }
+    /* Agrupador flexible para el botón de retorno al laboratorio y el logotipo del recetario */
+    .grupo-cabecera-izquierda {
+      /* Disposición en fila horizontal mediante Flexbox */
+      display: flex;
+      /* Alineación vertical centrada entre el botón de retorno y la marca */
+      align-items: center;
+      /* Permite que los elementos bajen de línea si la pantalla es muy angosta */
+      flex-wrap: wrap;
+      /* Espacio de separación entre el enlace al laboratorio y el título del atelier */
+      gap: 1rem;
+    }
+    /* Enlace de retorno hacia el índice del laboratorio en hub/lab.html */
+    .enlace-retorno-laboratorio {
+      /* Visualización en línea flexible para alinear texto y flecha direccional */
+      display: inline-flex;
+      /* Centrado vertical del contenido del botón de retorno */
+      align-items: center;
+      /* Eliminación del subrayado predeterminado de los hipervínculos */
+      text-decoration: none;
+      /* Color de texto expreso oscuro para alta visibilidad */
+      color: var(--texto-expreso);
+      /* Fondo pergamino que diferencia el botón de retorno de la navegación interna */
+      background-color: var(--fondo-pergamino);
+      /* Borde cálido definido para estructurar el botón */
+      border: 1px solid var(--borde-calido);
+      /* Tamaño tipográfico compacto y técnico */
+      font-size: 0.85rem;
+      /* Peso de fuente seminegrita para reforzar la jerarquía del enlace */
+      font-weight: 600;
+      /* Relleno interno equilibrado vertical y horizontalmente */
+      padding: 0.45rem 0.95rem;
+      /* Geometría de bordes completamente redondeados tipo píldora */
+      border-radius: var(--radio-pildora);
+      /* Transición suave para cambios de color y desplazamiento al interactuar */
+      transition: all 0.2s ease;
+    }
+    /* Estado interactivo al pasar el cursor sobre el enlace de retorno al laboratorio */
+    .enlace-retorno-laboratorio:hover {
+      /* Cambio de fondo al color terracota intenso para confirmar la acción */
+      background-color: var(--terracota-intenso);
+      /* Inversión del texto a color blanco puro para máximo contraste */
+      color: #FFFFFF;
+      /* Armonización del color del borde con el nuevo fondo terracota */
+      border-color: var(--terracota-intenso);
+      /* Desplazamiento sutil hacia la izquierda reforzando la metáfora de regreso */
+      transform: translateX(-2px);
+    }
+    /* Identificador de marca editorial del recetario técnico */
+    .marca-editorial {
+      /* Disposición horizontal para alinear el icono SVG con el nombre del atelier */
+      display: flex;
+      /* Centrado vertical entre el isotipo y el texto */
+      align-items: center;
+      /* Separación entre el cuadro del icono y el texto de marca */
+      gap: 0.75rem;
+      /* Uso de la tipografía con serifa Fraunces para carácter gastronómico */
+      font-family: var(--fuente-serifa);
+      /* Peso en negrita para dar solidez institucional al encabezado */
+      font-weight: 700;
+      /* Tamaño de fuente destacado dentro de la barra superior */
+      font-size: 1.2rem;
+      /* Color marrón expreso oscuro */
+      color: var(--texto-expreso);
+      /* Sin subrayado de enlace */
+      text-decoration: none;
+    }
+    /* Contenedor cuadrado con gradiente cálido para el icono vectorial de la marca */
+    .icono-marca {
+      /* Ancho fijo de 36 píxeles */
+      width: 36px;
+      /* Alto fijo de 36 píxeles para formar un cuadrado perfecto */
+      height: 36px;
+      /* Esquinas suavizadas con radio de 10 píxeles */
+      border-radius: 10px;
+      /* Gradiente diagonal desde el dorado primario hasta el terracota intenso */
+      background: linear-gradient(135deg, var(--dorado-primario), var(--terracota-intenso));
+      /* Uso de Flexbox para centrar el gráfico SVG en ambos ejes */
+      display: flex;
+      /* Centrado vertical del SVG interno */
+      align-items: center;
+      /* Centrado horizontal del SVG interno */
+      justify-content: center;
+      /* Color de trazo blanco heredado por el icono vectorial */
+      color: #FFFFFF;
+    }
+    /* Contenedor de enlaces de navegación rápida hacia las secciones del documento */
+    .navegacion-pildoras {
+      /* Alineación en fila mediante Flexbox */
+      display: flex;
+      /* Separación uniforme entre cada píldora de navegación */
+      gap: 0.5rem;
+      /* Salto de línea automático en pantallas de ancho reducido */
+      flex-wrap: wrap;
+    }
+    /* Estilo individual de cada botón de anclaje interno en la barra de navegación */
+    .pildora-navegacion {
+      /* Supresión de la línea inferior típica de los enlaces HTML */
+      text-decoration: none;
+      /* Color moca intermedio en estado de reposo */
+      color: var(--texto-moca);
+      /* Tamaño tipográfico ligeramente menor al cuerpo de texto */
+      font-size: 0.875rem;
+      /* Peso seminegrita para facilitar el escaneo visual rápido */
+      font-weight: 600;
+      /* Espaciado interior cómodo para pulsación táctil o con ratón */
+      padding: 0.45rem 0.9rem;
+      /* Contorno circular estilo píldora */
+      border-radius: var(--radio-pildora);
+      /* Fondo tono pergamino suave */
+      background: var(--fondo-pergamino);
+      /* Animación fluida de color y fondo al recibir el puntero */
+      transition: all 0.2s ease;
+    }
+    /* Efecto visual al situar el cursor sobre una píldora de navegación */
+    .pildora-navegacion:hover {
+      /* Iluminación del fondo con el tono dorado primario de la receta */
+      background: var(--dorado-primario);
+      /* Texto en blanco puro para contraste nítido */
+      color: #FFFFFF;
+    }
+    /* ==========================================================================
+       (6) LÓGICA INTERACTIVA EN PURO CSS (:CHECKED / ~ / :HAS)
+       ========================================================================== */
+    /* Ocultación fija de los botones de radio para evitar saltos de scroll al escalar */
+    .radio-escala {
+      /* Fija el control a la ventana gráfica evitando desplazamientos involuntarios en Safari */
+      position: fixed;
+      /* Coordenada superior fija */
+      top: 0;
+      /* Coordenada izquierda fija */
+      left: 0;
+      /* Transparencia total del control nativo */
+      opacity: 0;
+      /* Desactivación de eventos de puntero directos sobre el input oculto */
+      pointer-events: none;
+    }
+    /* Ocultación inicial por defecto de todos los fragmentos de texto de cantidad escalable */
+    .cantidad-05, .cantidad-1, .cantidad-15, .cantidad-2, .cantidad-1kg, .cantidad-3 {
+      /* Ninguna cantidad se renderiza hasta que su respectivo estado radio esté activo */
+      display: none;
+    }
+    /* Activación en línea de las cantidades correspondientes a media porción (0.5x = 210 g) */
+    #escala-05:checked ~ .contenedor-principal .cantidad-05 {
+      /* Muestra los textos de media receta dentro del flujo tipográfico */
+      display: inline;
+    }
+    /* Activación en línea de las cantidades correspondientes a la receta original base (1x = 420 g) */
+    #escala-1:checked ~ .contenedor-principal .cantidad-1 {
+      /* Muestra los textos de la receta original base dentro del flujo tipográfico */
+      display: inline;
+    }
+    /* Activación en línea de las cantidades correspondientes a una porción y media (1.5x = 630 g) */
+    #escala-15:checked ~ .contenedor-principal .cantidad-15 {
+      /* Muestra los textos de porción mediana dentro del flujo tipográfico */
+      display: inline;
+    }
+    /* Activación en línea de las cantidades correspondientes al lote doble familiar (2x = 840 g) */
+    #escala-2:checked ~ .contenedor-principal .cantidad-2 {
+      /* Muestra los textos del lote doble dentro del flujo tipográfico */
+      display: inline;
+    }
+    /* Activación en línea de las cantidades correspondientes al lote exacto de 1 kilogramo (1,000 g) */
+    #escala-1kg:checked ~ .contenedor-principal .cantidad-1kg {
+      /* Muestra los textos calibrados para un kilo exacto de papa */
+      display: inline;
+    }
+    /* Activación en línea de las cantidades correspondientes al lote triple para eventos (3x = 1,260 g) */
+    #escala-3:checked ~ .contenedor-principal .cantidad-3 {
+      /* Muestra los textos del lote triple dentro del flujo tipográfico */
+      display: inline;
+    }
+    /* Ocultación inicial de los carteles de aviso de escala activa en el panel de control */
+    .bloque-05, .bloque-1, .bloque-15, .bloque-2, .bloque-1kg, .bloque-3 {
+      /* Ocultos por defecto hasta ser invocados por el selector de hermanos generales (~) */
+      display: none;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala 0.5x */
+    #escala-05:checked ~ .contenedor-principal .bloque-05 {
+      /* Visualización mediante caja flexible del aviso de 210 gramos */
+      display: flex;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala base 1x */
+    #escala-1:checked ~ .contenedor-principal .bloque-1 {
+      /* Visualización mediante caja flexible del aviso de 420 gramos */
+      display: flex;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala 1.5x */
+    #escala-15:checked ~ .contenedor-principal .bloque-15 {
+      /* Visualización mediante caja flexible del aviso de 630 gramos */
+      display: flex;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala doble 2x */
+    #escala-2:checked ~ .contenedor-principal .bloque-2 {
+      /* Visualización mediante caja flexible del aviso de 840 gramos */
+      display: flex;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala de 1 kilogramo */
+    #escala-1kg:checked ~ .contenedor-principal .bloque-1kg {
+      /* Visualización mediante caja flexible del aviso de 1,000 gramos */
+      display: flex;
+    }
+    /* Despliegue flexible del cartel indicador cuando está seleccionada la escala triple 3x */
+    #escala-3:checked ~ .contenedor-principal .bloque-3 {
+      /* Visualización mediante caja flexible del aviso de 1,260 gramos */
+      display: flex;
+    }
+    /* Regla de resaltado visual para la etiqueta del botón de escala que se encuentra seleccionado */
+    #escala-05:checked ~ .contenedor-principal label[for="escala-05"], #escala-1:checked ~ .contenedor-principal label[for="escala-1"], #escala-15:checked ~ .contenedor-principal label[for="escala-15"], #escala-2:checked ~ .contenedor-principal label[for="escala-2"], #escala-1kg:checked ~ .contenedor-principal label[for="escala-1kg"], #escala-3:checked ~ .contenedor-principal label[for="escala-3"] {
+      /* Aplicación de gradiente cálido dorado-terracota al botón activo */
+      background: linear-gradient(135deg, var(--dorado-primario), var(--terracota-intenso));
+      /* Cambio del color de texto principal a blanco puro */
+      color: #FFFFFF;
+      /* Eliminación del color de borde para fundirse con el gradiente */
+      border-color: transparent;
+      /* Proyección de sombra coloreada que eleva el botón seleccionado */
+      box-shadow: 0 8px 20px -4px rgba(194, 65, 12, 0.4);
+      /* Desplazamiento vertical ascendente de 2 píxeles para dar retroalimentación física */
+      transform: translateY(-2px);
+    }
+    /* Ajuste de contraste para el subtítulo de gramos dentro del botón de escala activo */
+    #escala-05:checked ~ .contenedor-principal label[for="escala-05"] .texto-escala-secundario, #escala-1:checked ~ .contenedor-principal label[for="escala-1"] .texto-escala-secundario, #escala-15:checked ~ .contenedor-principal label[for="escala-15"] .texto-escala-secundario, #escala-2:checked ~ .contenedor-principal label[for="escala-2"] .texto-escala-secundario, #escala-1kg:checked ~ .contenedor-principal label[for="escala-1kg"] .texto-escala-secundario, #escala-3:checked ~ .contenedor-principal label[for="escala-3"] .texto-escala-secundario {
+      /* Blanco semitransparente de alta legibilidad sobre el fondo terracota */
+      color: rgba(255, 255, 255, 0.9);
+    }
+    /* Adaptación cromática de la insignia "Receta Base" cuando el lote 1x está activo */
+    #escala-1:checked ~ .contenedor-principal label[for="escala-1"] .etiqueta-escala-base {
+      /* Fondo blanco translúcido que destaca sobre el gradiente activo */
+      background: rgba(255, 255, 255, 0.25);
+      /* Texto blanco puro para mantener armonía visual */
+      color: #FFFFFF;
+    }
+    /* Resaltado automático de la fila correspondiente en la tabla maestra de conversión */
+    #escala-05:checked ~ .contenedor-principal .fila-05, #escala-1:checked ~ .contenedor-principal .fila-1, #escala-15:checked ~ .contenedor-principal .fila-15, #escala-2:checked ~ .contenedor-principal .fila-2, #escala-1kg:checked ~ .contenedor-principal .fila-1kg, #escala-3:checked ~ .contenedor-principal .fila-3 {
+      /* Iluminación de toda la fila activa con el tono ámbar suave */
+      background-color: var(--fondo-acento-suave);
+      /* Incremento del peso tipográfico a negrita para guiar la lectura tabular */
+      font-weight: 700;
+    }
+    /* Indicador lateral izquierdo en la primera celda de la fila activa de la tabla maestra */
+    #escala-05:checked ~ .contenedor-principal .fila-05 td:first-child, #escala-1:checked ~ .contenedor-principal .fila-1 td:first-child, #escala-15:checked ~ .contenedor-principal .fila-15 td:first-child, #escala-2:checked ~ .contenedor-principal .fila-2 td:first-child, #escala-1kg:checked ~ .contenedor-principal .fila-1kg td:first-child, #escala-3:checked ~ .contenedor-principal .fila-3 td:first-child {
+      /* Barra vertical terracota de 4 píxeles que marca la fila seleccionada */
+      border-left: 4px solid var(--terracota-intenso);
+      /* Cambio del color de texto de la primera celda a terracota intenso */
+      color: var(--terracota-intenso);
+    }
+    /* Personalización en puro CSS de la casilla de verificación de la lista de ingredientes */
+    .casilla-ingrediente {
+      /* Desactivación de la apariencia nativa del sistema operativo en navegadores estándar */
+      appearance: none;
+      /* Desactivación de la apariencia nativa en motores basados en WebKit */
+      -webkit-appearance: none;
+      /* Ancho de 20 píxeles para facilitar la pulsación táctil */
+      width: 20px;
+      /* Alto de 20 píxeles para mantener proporción cuadrada */
+      height: 20px;
+      /* Borde de 2 píxeles en color dorado primario */
+      border: 2px solid var(--dorado-primario);
+      /* Esquinas ligeramente redondeadas de 6 píxeles */
+      border-radius: 6px;
+      /* Ajuste de margen superior para alinear con la primera línea de texto del ingrediente */
+      margin-top: 0.15rem;
+      /* Impide que la casilla se deforme o encoja dentro del contenedor Flexbox */
+      flex-shrink: 0;
+      /* Uso de CSS Grid para centrar de forma exacta la marca de verificación interna */
+      display: grid;
+      /* Centrado absoluto del pseudoelemento de confirmación */
+      place-content: center;
+      /* Fondo blanco limpio cuando el ingrediente aún no ha sido marcado */
+      background: #FFFFFF;
+      /* Cursor de mano indicando interactividad */
+      cursor: pointer;
+      /* Transición rápida para el cambio de estado al marcar */
+      transition: all 0.15s ease;
+    }
+    /* Creación del símbolo de verificación (check) mediante pseudoelemento CSS */
+    .casilla-ingrediente::before {
+      /* Carácter tipográfico de marca de verificación */
+      content: "✓";
+      /* Tamaño ajustado al interior de la caja de 20 píxeles */
+      font-size: 0.8rem;
+      /* Trazo extra grueso para visibilidad clara */
+      font-weight: 800;
+      /* Color blanco que contrastará sobre el fondo verde salvia */
+      color: #FFFFFF;
+      /* Escalado inicial a cero para permanecer invisible mientras no esté marcado */
+      transform: scale(0);
+      /* Animación elástica al aparecer o desaparecer la marca */
+      transition: transform 0.15s ease;
+    }
+    /* Estado activo cuando el usuario marca un ingrediente como preparado en su mise en place */
+    .casilla-ingrediente:checked {
+      /* Relleno de la casilla con el tono verde salvia de confirmación */
+      background: var(--verde-salvia);
+      /* Sincronización del borde con el color verde salvia */
+      border-color: var(--verde-salvia);
+    }
+    /* Despliegue visual del símbolo de verificación cuando el checkbox está marcado */
+    .casilla-ingrediente:checked::before {
+      /* Escalado al 100% de su tamaño natural */
+      transform: scale(1);
+    }
+    /* Efecto de tachado y atenuación automática sobre los detalles del ingrediente ya preparado */
+    .casilla-ingrediente:checked ~ .detalles-ingrediente {
+      /* Reducción de la opacidad al 50% para dirigir la atención a los ingredientes pendientes */
+      opacity: 0.5;
+      /* Línea de tachado horizontal sobre el nombre y cantidad del insumo */
+      text-decoration: line-through;
+    }
+    /* Casilla de verificación compacta situada en el pie de cada una de las 9 tarjetas de paso */
+    .casilla-paso {
+      /* Eliminación del estilo nativo del navegador */
+      appearance: none;
+      /* Compatibilidad con motores WebKit */
+      -webkit-appearance: none;
+      /* Ancho compacto de 16 píxeles */
+      width: 16px;
+      /* Alto compacto de 16 píxeles */
+      height: 16px;
+      /* Borde discreto en color de texto atenuado */
+      border: 1.5px solid var(--texto-atenuado);
+      /* Radio de esquina de 4 píxeles */
+      border-radius: 4px;
+      /* Motor Grid para centrar el símbolo de verificación */
+      display: grid;
+      /* Centrado exacto en ambos ejes */
+      place-content: center;
+      /* Fondo blanco inicial */
+      background: #FFFFFF;
+      /* Puntero interactivo */
+      cursor: pointer;
+    }
+    /* Pseudoelemento con la marca de verificación para cada paso de la receta */
+    .casilla-paso::before {
+      /* Símbolo de verificación */
+      content: "✓";
+      /* Tamaño tipográfico adaptado a la casilla de 16px */
+      font-size: 0.7rem;
+      /* Peso extra negrita */
+      font-weight: 800;
+      /* Color blanco sobre fondo verde */
+      color: #FFFFFF;
+      /* Oculto mediante escala cero en estado no completado */
+      transform: scale(0);
+    }
+    /* Cambio cromático de la casilla del paso al ser marcada por el cocinero */
+    .casilla-paso:checked {
+      /* Fondo verde salvia de tarea finalizada */
+      background: var(--verde-salvia);
+      /* Borde verde salvia */
+      border-color: var(--verde-salvia);
+    }
+    /* Aparición de la marca blanca dentro de la casilla del paso completado */
+    .casilla-paso:checked::before {
+      /* Restitución de la escala normal 1:1 */
+      transform: scale(1);
+    }
+    /* Transformación visual del botón de estado del paso usando el selector relacional :has() */
+    .etiqueta-paso-completado:has(.casilla-paso:checked) {
+      /* Fondo verde salvia pastel suave */
+      background: var(--fondo-salvia-suave);
+      /* Texto en verde salvia oscuro */
+      color: var(--verde-salvia);
+      /* Borde verde menta claro */
+      border-color: #A7F3D0;
+    }
+    /* Atenuación de toda la tarjeta del paso una vez que su casilla interna ha sido marcada */
+    .tarjeta-paso:has(.casilla-paso:checked) {
+      /* Opacidad reducida para resaltar visualmente cuál es el siguiente paso activo */
+      opacity: 0.72;
+      /* Borde exterior teñido suavemente de verde confirmación */
+      border-color: #A7F3D0;
+    }
+    /* ==========================================================================
+       (7) COMPONENTES VISUALES Y TARJETAS
+       ========================================================================== */
+    /* Tarjeta principal de portada que presenta el plato, sus atributos y su ilustración */
+    .tarjeta-portada {
+      /* Superficie blanca limpia */
+      background: var(--fondo-tarjeta);
+      /* Esquinas redondeadas amplias de 24 píxeles */
+      border-radius: var(--radio-grande);
+      /* Borde cálido perimetral de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Sombra media para despegar la portada del fondo crema */
+      box-shadow: var(--sombra-media);
+      /* Recorte del desbordamiento para que el fondo de la ilustración respete el radio de esquina */
+      overflow: hidden;
+      /* Separación inferior respecto al panel de escalamiento */
+      margin-bottom: 2rem;
+    }
+    /* Contenedor interior izquierdo con el texto editorial de la portada */
+    .contenido-portada {
+      /* Relleno generoso de 2.75rem para elegancia editorial */
+      padding: 2.75rem;
+    }
+    /* Fila horizontal que agrupa las insignias de atributos técnicos en la portada */
+    .fila-insignias {
+      /* Disposición con Flexbox */
+      display: flex;
+      /* Permite envolver las etiquetas en pantallas pequeñas */
+      flex-wrap: wrap;
+      /* Separación entre insignias */
+      gap: 0.5rem;
+      /* Margen inferior antes del título principal H1 */
+      margin-bottom: 1.25rem;
+    }
+    /* Estructura base compartida por las insignias superiores de la receta */
+    .insignia-etiqueta {
+      /* Caja flexible en línea para alinear iconos y texto */
+      display: inline-flex;
+      /* Alineación vertical al centro */
+      align-items: center;
+      /* Espacio interno entre elementos de la insignia */
+      gap: 0.35rem;
+      /* Relleno interior compacto */
+      padding: 0.35rem 0.85rem;
+      /* Forma de píldora redondeada */
+      border-radius: var(--radio-pildora);
+      /* Tamaño tipográfico pequeño de etiqueta */
+      font-size: 0.75rem;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Transformación a mayúsculas para estilo técnico */
+      text-transform: uppercase;
+      /* Espaciado entre letras ligeramente expandido */
+      letter-spacing: 0.05em;
+    }
+    /* Variante cromática dorada para destacar la textura suflada y cremosa */
+    .insignia-dorada {
+      /* Fondo ámbar pastel */
+      background-color: var(--fondo-acento-suave);
+      /* Texto dorado oscuro de alto contraste */
+      color: var(--dorado-oscuro);
+    }
+    /* Variante cromática verde salvia para destacar la cocción 100% al horno sin fritura */
+    .insignia-salvia {
+      /* Fondo verde salvia suave */
+      background-color: var(--fondo-salvia-suave);
+      /* Texto verde salvia profundo */
+      color: var(--verde-salvia);
+    }
+    /* Título principal H1 de la receta con tipografía fluida adaptable */
+    .titulo-portada {
+      /* Fuente con serifa editorial Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Escala tipográfica dinámica entre 2rem y 3rem según el ancho de pantalla */
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      /* Interlineado compacto propio de titulares de portada */
+      line-height: 1.12;
+      /* Color marrón expreso profundo */
+      color: var(--texto-expreso);
+      /* Margen inferior respecto al párrafo descriptivo */
+      margin-bottom: 1rem;
+    }
+    /* Énfasis estilístico en cursiva para la palabra clave "Burbuja" dentro del H1 */
+    .titulo-portada span {
+      /* Color terracota intenso para crear punto focal cromático */
+      color: var(--terracota-intenso);
+      /* Variante en cursiva auténtica de la fuente Fraunces */
+      font-style: italic;
+      /* Peso medio para contrastar con la negrita del resto del titular */
+      font-weight: 500;
+    }
+    /* Párrafo introductorio que resume la técnica pastelera aplicada a la papa */
+    .descripcion-portada {
+      /* Color moca suave para lectura cómoda */
+      color: var(--texto-moca);
+      /* Tamaño de letra ligeramente superior al estándar */
+      font-size: 1.05rem;
+      /* Margen inferior antes de la barra de métricas */
+      margin-bottom: 1.75rem;
+      /* Límite de 60 caracteres por línea para optimizar el ritmo de lectura */
+      max-width: 60ch;
+    }
+    /* Tarjeta individual dentro de la barra de cuatro métricas de la portada */
+    .item-metrica {
+      /* Fondo crema que contrasta sobre la tarjeta blanca de portada */
+      background: var(--fondo-crema);
+      /* Relleno interno uniforme */
+      padding: 0.85rem;
+      /* Esquinas redondeadas medias */
+      border-radius: var(--radio-medio);
+      /* Borde cálido sutil */
+      border: 1px solid var(--borde-calido);
+    }
+    /* Etiqueta descriptiva superior de cada métrica (Cocción, Horneado, Temperatura, Peso) */
+    .etiqueta-metrica {
+      /* Comportamiento de bloque para situarse encima del valor numérico */
+      display: block;
+      /* Tamaño micro-tipográfico */
+      font-size: 0.72rem;
+      /* Texto en mayúsculas */
+      text-transform: uppercase;
+      /* Espaciado de letras técnico */
+      letter-spacing: 0.05em;
+      /* Color de texto atenuado */
+      color: var(--texto-atenuado);
+      /* Peso seminegrita */
+      font-weight: 600;
+      /* Separación inferior respecto a la cifra */
+      margin-bottom: 0.2rem;
+    }
+    /* Cifra o valor principal de cada métrica técnica en la portada */
+    .valor-metrica {
+      /* Fuente con serifa para dar carácter a los números y temperaturas */
+      font-family: var(--fuente-serifa);
+      /* Tamaño destacado */
+      font-size: 1.1rem;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+    }
+    /* Panel derecho de la portada que aloja la ilustración vectorial de las chips burbuja */
+    .visual-portada {
+      /* Gradiente cálido de tres paradas que simula el dorado del horneado */
+      background: linear-gradient(145deg, #FEF3C7 0%, #FDE68A 45%, #F59E0B 100%);
+      /* Ocupación del 100% de la altura disponible en la rejilla de portada */
+      height: 100%;
+      /* Altura mínima garantizada para lucir la composición vectorial */
+      min-height: 360px;
+      /* Contenedor Flexbox para centrar la ilustración y su leyenda */
+      display: flex;
+      /* Apilamiento vertical de SVG y píldora de secreto culinario */
+      flex-direction: column;
+      /* Centrado horizontal */
+      align-items: center;
+      /* Centrado vertical */
+      justify-content: center;
+      /* Relleno interior de protección */
+      padding: 2rem;
+      /* Contexto de posicionamiento relativo */
+      position: relative;
+      /* Ocultación de cualquier elemento decorativo que exceda los bordes */
+      overflow: hidden;
+    }
+    /* Píldora flotante inferior dentro del panel visual con el secreto técnico de la receta */
+    .leyenda-visual-portada {
+      /* Separación superior respecto al gráfico SVG */
+      margin-top: 1rem;
+      /* Fondo blanco translúcido al 90% */
+      background: rgba(255, 255, 255, 0.9);
+      /* Desenfoque de fondo tipo cristal esmerilado */
+      backdrop-filter: blur(6px);
+      /* Compatibilidad con Safari */
+      -webkit-backdrop-filter: blur(6px);
+      /* Relleno interior horizontal y vertical */
+      padding: 0.6rem 1.2rem;
+      /* Geometría de píldora redondeada */
+      border-radius: var(--radio-pildora);
+      /* Tamaño de fuente compacto */
+      font-size: 0.82rem;
+      /* Peso seminegrita */
+      font-weight: 600;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Sombra suave para elevar la leyenda del fondo dorado */
+      box-shadow: var(--sombra-suave);
+      /* Texto centrado */
+      text-align: center;
+    }
+    /* Panel destacado que contiene los controles interactivos de escalamiento de lote */
+    .panel-escalador {
+      /* Superficie blanca de tarjeta */
+      background: var(--fondo-tarjeta);
+      /* Radio de esquina grande de 24 píxeles */
+      border-radius: var(--radio-grande);
+      /* Borde doble de 2 píxeles en dorado claro para señalar interactividad principal */
+      border: 2px solid var(--dorado-claro);
+      /* Relleno amplio vertical y horizontal */
+      padding: 1.5rem 2rem;
+      /* Margen inferior antes del área de trabajo de 2 columnas */
+      margin-bottom: 2.25rem;
+      /* Sombra grande cálida que destaca el panel como centro de control */
+      box-shadow: var(--sombra-grande);
+    }
+    /* Cabecera del panel escalador que alinea el título y el cartel de escala activa */
+    .cabecera-escalador {
+      /* Uso de Flexbox para situar título a la izquierda e indicador a la derecha */
+      display: flex;
+      /* Salto de línea automático en pantallas menores */
+      flex-wrap: wrap;
+      /* Distribución en extremos opuestos */
+      justify-content: space-between;
+      /* Alineación vertical centrada */
+      align-items: center;
+      /* Espacio mínimo entre ambos bloques */
+      gap: 1rem;
+      /* Margen inferior antes de la botonera de 6 escalas */
+      margin-bottom: 1.25rem;
+    }
+    /* Estilo del encabezado H2 dentro del grupo de título del escalador */
+    .grupo-titulo-escalador h2 {
+      /* Tipografía con serifa Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Tamaño de título de sección */
+      font-size: 1.35rem;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Caja flexible para alinear icono y texto */
+      display: flex;
+      /* Centrado vertical */
+      align-items: center;
+      /* Espacio entre el icono y el texto */
+      gap: 0.5rem;
+    }
+    /* Subtítulo explicativo debajo del encabezado del panel escalador */
+    .grupo-titulo-escalador p {
+      /* Tamaño de texto auxiliar */
+      font-size: 0.9rem;
+      /* Color moca intermedio */
+      color: var(--texto-moca);
+    }
+    /* Cartel dinámico que informa verbalmente cuál es el lote activo en cada momento */
+    .aviso-escala-activa {
+      /* Fondo ámbar pastel */
+      background: var(--fondo-acento-suave);
+      /* Borde ámbar definido */
+      border: 1px solid #FCD34D;
+      /* Texto dorado oscuro */
+      color: var(--dorado-oscuro);
+      /* Relleno interior tipo insignia grande */
+      padding: 0.5rem 1rem;
+      /* Borde circular estilo píldora */
+      border-radius: var(--radio-pildora);
+      /* Tamaño tipográfico legible */
+      font-size: 0.85rem;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Alineación vertical centrada cuando su display pasa a flex */
+      align-items: center;
+      /* Separación entre el icono y el texto del cartel */
+      gap: 0.4rem;
+    }
+    /* Botón interactivo individual (label) asociado a cada input radio de escala */
+    .boton-escala {
+      /* Cursor de mano para indicar que es un control pulsable */
+      cursor: pointer;
+      /* Evita la selección accidental de texto al hacer clics rápidos */
+      user-select: none;
+      /* Fondo crema suave en estado inactivo */
+      background: var(--fondo-crema);
+      /* Borde cálido de 1.5 píxeles */
+      border: 1.5px solid var(--borde-calido);
+      /* Esquinas redondeadas medias de 16 píxeles */
+      border-radius: var(--radio-medio);
+      /* Relleno interno vertical y horizontal */
+      padding: 0.85rem 0.65rem;
+      /* Alineación de texto al centro */
+      text-align: center;
+      /* Curva de transición suave para elevación y color */
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      /* Modelo Flexbox para apilar el multiplicador y el peso en gramos */
+      display: flex;
+      /* Dirección de columna vertical */
+      flex-direction: column;
+      /* Centrado horizontal de los textos internos */
+      align-items: center;
+      /* Centrado vertical */
+      justify-content: center;
+      /* Separación mínima entre líneas del botón */
+      gap: 0.2rem;
+    }
+    /* Estado hover al pasar el ratón sobre un botón de escala no seleccionado */
+    .boton-escala:hover {
+      /* Iluminación del borde con el color dorado primario */
+      border-color: var(--dorado-primario);
+      /* Fondo crema muy luminoso */
+      background: #FFFBEB;
+    }
+    /* Línea principal del botón de escala (ej. "1x Original", "2x Familiar") */
+    .texto-escala-principal {
+      /* Peso en negrita para lectura inmediata */
+      font-weight: 700;
+      /* Tamaño tipográfico de 0.95rem */
+      font-size: 0.95rem;
+      /* Comportamiento de bloque */
+      display: block;
+    }
+    /* Línea secundaria del botón de escala que muestra gramos y unidades de papa */
+    .texto-escala-secundario {
+      /* Tamaño reducido auxiliar */
+      font-size: 0.75rem;
+      /* Color atenuado en estado de reposo */
+      color: var(--texto-atenuado);
+      /* Peso medio */
+      font-weight: 500;
+      /* Números tabulares de ancho fijo para perfecta alineación visual */
+      font-variant-numeric: tabular-nums;
+    }
+    /* Pequeña etiqueta distintiva que marca cuál es la proporción original de referencia */
+    .etiqueta-escala-base {
+      /* Micro-tipografía de 0.65rem */
+      font-size: 0.65rem;
+      /* Letras en mayúsculas */
+      text-transform: uppercase;
+      /* Espaciado de caracteres abierto */
+      letter-spacing: 0.06em;
+      /* Fondo dorado translúcido al 15% */
+      background: rgba(217, 119, 6, 0.15);
+      /* Color de texto dorado oscuro */
+      color: var(--dorado-oscuro);
+      /* Relleno compacto */
+      padding: 0.1rem 0.45rem;
+      /* Radio de esquina de 4 píxeles */
+      border-radius: 4px;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Margen superior mínimo */
+      margin-top: 0.15rem;
+    }
+    /* Contenedor tipo tarjeta para los paneles laterales de ingredientes y utensilios */
+    .tarjeta-panel {
+      /* Fondo blanco limpio */
+      background: var(--fondo-tarjeta);
+      /* Radio de esquina grande */
+      border-radius: var(--radio-grande);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Relleno interno de 1.75rem */
+      padding: 1.75rem;
+      /* Sombra suave de elevación */
+      box-shadow: var(--sombra-suave);
+    }
+    /* Encabezado interno de cada tarjeta lateral */
+    .titulo-panel {
+      /* Fuente con serifa Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Tamaño de título lateral */
+      font-size: 1.35rem;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Margen inferior reducido respecto al subtítulo */
+      margin-bottom: 0.35rem;
+      /* Flexbox para separar el título y la píldora de peso total */
+      display: flex;
+      /* Alineación vertical centrada */
+      align-items: center;
+      /* Distribución en ambos extremos del panel */
+      justify-content: space-between;
+    }
+    /* Instrucción breve debajo del título de los paneles laterales */
+    .subtitulo-panel {
+      /* Tamaño de fuente discreto */
+      font-size: 0.83rem;
+      /* Color atenuado */
+      color: var(--texto-atenuado);
+      /* Margen inferior antes de la lista interactiva */
+      margin-bottom: 1.25rem;
+    }
+    /* Lista desordenada que agrupa los cuatro ingredientes de la receta */
+    .lista-ingredientes {
+      /* Eliminación de las viñetas predeterminadas de lista HTML */
+      list-style: none;
+      /* Uso de Flexbox para apilar los ítems */
+      display: flex;
+      /* Dirección vertical en columna */
+      flex-direction: column;
+      /* Separación de 0.75rem entre cada tarjeta de ingrediente */
+      gap: 0.75rem;
+    }
+    /* Etiqueta interactiva que envuelve la casilla y el texto de cada ingrediente */
+    .item-ingrediente label {
+      /* Disposición horizontal mediante Flexbox */
+      display: flex;
+      /* Alineación superior para acompañar textos de varias líneas */
+      align-items: flex-start;
+      /* Separación entre la casilla de verificación y los datos del insumo */
+      gap: 0.85rem;
+      /* Relleno interno cómodo */
+      padding: 0.9rem 1rem;
+      /* Esquinas redondeadas medias */
+      border-radius: var(--radio-medio);
+      /* Fondo crema cálido */
+      background: var(--fondo-crema);
+      /* Borde cálido perimetral */
+      border: 1px solid var(--borde-calido);
+      /* Puntero de mano en toda el área de la tarjeta del ingrediente */
+      cursor: pointer;
+      /* Transición suave de borde y fondo */
+      transition: all 0.2s ease;
+    }
+    /* Realce visual al pasar el cursor sobre un ingrediente de la lista */
+    .item-ingrediente label:hover {
+      /* Borde dorado primario */
+      border-color: var(--dorado-primario);
+      /* Fondo blanco marfil luminoso */
+      background: #FFFDF9;
+    }
+    /* Contenedor flexible de los textos descriptivos de cada ingrediente */
+    .detalles-ingrediente {
+      /* Ocupa todo el ancho restante junto a la casilla de verificación */
+      flex: 1;
+      /* Suaviza el cambio de opacidad cuando el ingrediente es tachado */
+      transition: opacity 0.2s ease;
+    }
+    /* Nombre principal del ingrediente (Papas, Agua, Sal fina, Mantequilla sin sal) */
+    .nombre-ingrediente {
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Visualización en bloque para separar la cantidad en la línea inferior */
+      display: block;
+      /* Tamaño tipográfico claro */
+      font-size: 0.96rem;
+    }
+    /* Cantidad dinámica del ingrediente que se actualiza según la escala elegida */
+    .cantidad-ingrediente {
+      /* Peso en negrita para máxima claridad de pesaje */
+      font-weight: 700;
+      /* Color terracota intenso para diferenciar la medida del nombre */
+      color: var(--terracota-intenso);
+      /* Tamaño de letra de 0.92rem */
+      font-size: 0.92rem;
+      /* Espaciado numérico tabular para cifras de peso y volumen */
+      font-variant-numeric: tabular-nums;
+    }
+    /* Nota técnica auxiliar debajo de la cantidad de cada ingrediente */
+    .nota-ingrediente {
+      /* Comportamiento de bloque en su propia línea */
+      display: block;
+      /* Tamaño pequeño de nota al pie */
+      font-size: 0.78rem;
+      /* Color de texto atenuado */
+      color: var(--texto-atenuado);
+      /* Separación superior mínima */
+      margin-top: 0.15rem;
+    }
+    /* Ficha individual de utensilio dentro del panel de herramientas recomendadas */
+    .ficha-utensilio {
+      /* Fondo crema suave */
+      background: var(--fondo-crema);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Radio de esquina pequeño de 10 píxeles */
+      border-radius: var(--radio-pequeno);
+      /* Relleno interno compacto */
+      padding: 0.6rem 0.75rem;
+      /* Tamaño tipográfico de 0.82rem */
+      font-size: 0.82rem;
+      /* Peso seminegrita */
+      font-weight: 600;
+      /* Color moca */
+      color: var(--texto-moca);
+      /* Caja flexible para alinear el punto dorado con el nombre del utensilio */
+      display: flex;
+      /* Centrado vertical */
+      align-items: center;
+      /* Espacio entre el punto decorativo y el texto */
+      gap: 0.45rem;
+    }
+    /* Punto circular dorado que precede a cada utensilio de cocina */
+    .punto-utensilio {
+      /* Diámetro horizontal de 8 píxeles */
+      width: 8px;
+      /* Diámetro vertical de 8 píxeles */
+      height: 8px;
+      /* Geometría circular perfecta */
+      border-radius: 50%;
+      /* Color dorado primario */
+      background: var(--dorado-primario);
+      /* Evita que el círculo se comprima si el texto es largo */
+      flex-shrink: 0;
+    }
+    /* Separador horizontal que divide los 9 pasos en 3 fases lógicas de trabajo */
+    .divisor-fase {
+      /* Caja flexible para alinear la etiqueta de fase con su línea extensora */
+      display: flex;
+      /* Centrado vertical entre etiqueta y línea */
+      align-items: center;
+      /* Espacio de separación de 1rem */
+      gap: 1rem;
+      /* Márgenes verticales para estructurar los bloques de pasos */
+      margin: 0.5rem 0 0.25rem;
+    }
+    /* Píldora oscura con el título de cada fase culinaria */
+    .etiqueta-fase {
+      /* Fondo marrón expreso oscuro de alto contraste */
+      background: var(--texto-expreso);
+      /* Texto blanco puro */
+      color: #FFFFFF;
+      /* Tamaño compacto de etiqueta */
+      font-size: 0.75rem;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Texto en mayúsculas */
+      text-transform: uppercase;
+      /* Espaciado de letras extendido */
+      letter-spacing: 0.08em;
+      /* Relleno interior horizontal y vertical */
+      padding: 0.35rem 0.9rem;
+      /* Borde redondeado tipo píldora */
+      border-radius: var(--radio-pildora);
+      /* Impide que el título de la fase se parta en dos renglones */
+      white-space: nowrap;
+    }
+    /* Línea horizontal decorativa que completa el ancho junto a la etiqueta de fase */
+    .linea-fase {
+      /* Altura fina de 1 píxel */
+      height: 1px;
+      /* Color de borde cálido */
+      background: var(--borde-calido);
+      /* Crecimiento flexible para ocupar todo el espacio disponible a la derecha */
+      flex: 1;
+    }
+    /* Tarjeta individual para cada uno de los 9 pasos ilustrados de la receta */
+    .tarjeta-paso {
+      /* Superficie blanca de tarjeta */
+      background: var(--fondo-tarjeta);
+      /* Esquinas redondeadas grandes de 24 píxeles */
+      border-radius: var(--radio-grande);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Sombra suave en estado normal */
+      box-shadow: var(--sombra-suave);
+      /* Recorte perimetral para que la columna de ilustración respete las esquinas curvas */
+      overflow: hidden;
+      /* Animación suave de sombra y borde al interactuar */
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    /* Realce de la tarjeta de paso cuando el usuario sitúa el cursor encima */
+    .tarjeta-paso:hover {
+      /* Incremento a sombra media para efecto de profundidad */
+      box-shadow: var(--sombra-media);
+      /* Oscurecimiento sutil del borde cálido */
+      border-color: #D6C7B2;
+    }
+    /* Rejilla interna de cada tarjeta de paso que separa la ilustración del texto explicativo */
+    .interior-paso {
+      /* Activación de CSS Grid */
+      display: grid;
+      /* Columna izquierda de 180px para el gráfico SVG y resto flexible para instrucciones */
+      grid-template-columns: 180px 1fr;
+    }
+    /* Contenedor izquierdo con fondo pergamino para el diagrama SVG de cada paso */
+    .ilustracion-paso {
+      /* Fondo tono pergamino suave */
+      background: var(--fondo-pergamino);
+      /* Uso de Flexbox para centrar la ilustración vectorial */
+      display: flex;
+      /* Dirección de columna */
+      flex-direction: column;
+      /* Centrado horizontal del gráfico SVG */
+      align-items: center;
+      /* Centrado vertical del gráfico SVG */
+      justify-content: center;
+      /* Relleno interno de 1.25rem */
+      padding: 1.25rem;
+      /* Línea divisoria vertical que separa el arte del cuerpo textual */
+      border-right: 1px solid var(--borde-calido);
+      /* Contexto relativo para posicionar la insignia circular con el número de paso */
+      position: relative;
+    }
+    /* Círculo numerado (1 al 9) situado en la esquina superior izquierda de cada ilustración */
+    .insignia-numero-paso {
+      /* Posicionamiento absoluto respecto al recuadro de ilustración */
+      position: absolute;
+      /* Separación superior de 0.85rem */
+      top: 0.85rem;
+      /* Separación izquierda de 0.85rem */
+      left: 0.85rem;
+      /* Diámetro horizontal de 32 píxeles */
+      width: 32px;
+      /* Diámetro vertical de 32 píxeles */
+      height: 32px;
+      /* Círculo perfecto */
+      border-radius: 50%;
+      /* Fondo marrón expreso oscuro */
+      background: var(--texto-expreso);
+      /* Número en color blanco puro */
+      color: #FFFFFF;
+      /* Tipografía con serifa Fraunces para la numeración */
+      font-family: var(--fuente-serifa);
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Tamaño tipográfico de 0.95rem */
+      font-size: 0.95rem;
+      /* Flexbox para centrar el dígito exactamente en el medio del círculo */
+      display: flex;
+      /* Centrado vertical del número */
+      align-items: center;
+      /* Centrado horizontal del número */
+      justify-content: center;
+      /* Sombra suave bajo el círculo numerado */
+      box-shadow: var(--sombra-suave);
+    }
+    /* Contenedor derecho de la tarjeta de paso que aloja título, explicación y controles */
+    .cuerpo-paso {
+      /* Relleno interno amplio para lectura cómoda */
+      padding: 1.6rem 1.85rem;
+      /* Flexbox para separar el bloque de texto superior de la barra de metadatos inferior */
+      display: flex;
+      /* Organización en columna vertical */
+      flex-direction: column;
+      /* Distribución del espacio vertical hacia los extremos */
+      justify-content: space-between;
+      /* Separación mínima de 1rem entre texto y pie de tarjeta */
+      gap: 1rem;
+    }
+    /* Cabecera interna de cada paso */
+    .cabecera-paso {
+      /* Disposición horizontal mediante Flexbox */
+      display: flex;
+      /* Alineación en extremos opuestos */
+      justify-content: space-between;
+      /* Alineación superior */
+      align-items: flex-start;
+      /* Espacio entre elementos */
+      gap: 1rem;
+      /* Margen inferior antes del párrafo explicativo */
+      margin-bottom: 0.5rem;
+    }
+    /* Título H3 de cada operación culinaria */
+    .titulo-paso {
+      /* Fuente con serifa Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Tamaño destacado de 1.3rem */
+      font-size: 1.3rem;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+    }
+    /* Párrafo con la instrucción detallada del paso */
+    .texto-paso {
+      /* Color moca de lectura */
+      color: var(--texto-moca);
+      /* Tamaño base de 1rem */
+      font-size: 1rem;
+      /* Altura de línea cómoda para seguir la receta a distancia */
+      line-height: 1.65;
+    }
+    /* Píldora resaltada en medio del texto que cambia dinámicamente sus gramos al escalar */
+    .pildora-dinamica {
+      /* Fondo ámbar pastel */
+      background: var(--fondo-acento-suave);
+      /* Texto en color terracota intenso */
+      color: var(--terracota-intenso);
+      /* Peso en negrita para destacar la cantidad exacta dentro de la oración */
+      font-weight: 700;
+      /* Relleno compacto en línea */
+      padding: 0.1rem 0.5rem;
+      /* Radio de esquina suave de 6 píxeles */
+      border-radius: 6px;
+      /* Borde ámbar claro que enmarca el dato dinámico */
+      border: 1px solid #FDE68A;
+      /* Números tabulares para evitar saltos bruscos de línea al cambiar de escala */
+      font-variant-numeric: tabular-nums;
+    }
+    /* Barra inferior de cada tarjeta de paso con etiquetas técnicas y casilla de completado */
+    .pie-paso {
+      /* Caja flexible horizontal */
+      display: flex;
+      /* Permite envolver en pantallas pequeñas */
+      flex-wrap: wrap;
+      /* Separa las fichas técnicas a la izquierda y el checkbox a la derecha */
+      justify-content: space-between;
+      /* Centrado vertical de los elementos del pie */
+      align-items: center;
+      /* Espacio mínimo entre grupos */
+      gap: 0.75rem;
+      /* Espaciado superior respecto a la línea divisoria */
+      padding-top: 0.85rem;
+      /* Línea punteada cálida que separa la instrucción de los metadatos */
+      border-top: 1px dashed var(--borde-calido);
+    }
+    /* Agrupador flexible de las fichas de metadatos técnicos del paso */
+    .etiquetas-meta-paso {
+      /* Disposición en fila con Flexbox */
+      display: flex;
+      /* Salto de línea automático si hay varias etiquetas */
+      flex-wrap: wrap;
+      /* Separación de 0.5rem entre fichas */
+      gap: 0.5rem;
+    }
+    /* Pequeña etiqueta informativa de tiempo, temperatura o textura meta */
+    .ficha-meta {
+      /* Tamaño tipográfico compacto de 0.78rem */
+      font-size: 0.78rem;
+      /* Peso seminegrita */
+      font-weight: 600;
+      /* Relleno interno equilibrado */
+      padding: 0.25rem 0.65rem;
+      /* Esquinas redondeadas de 6 píxeles */
+      border-radius: 6px;
+      /* Fondo crema suave */
+      background: var(--fondo-crema);
+      /* Color de texto moca */
+      color: var(--texto-moca);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+    }
+    /* Variante de ficha técnica para pasos críticos (tamizado, tamaño mini y temperatura 170 °C) */
+    .ficha-meta-critica {
+      /* Fondo rosado cálido de alerta técnica */
+      background: #FEF2F2;
+      /* Texto rojo carmín profundo para llamar la atención del cocinero */
+      color: #B91C1C;
+      /* Borde rojizo suave */
+      border-color: #FECACA;
+    }
+    /* Botón tipo etiqueta que permite marcar cada paso como completado */
+    .etiqueta-paso-completado {
+      /* Caja flexible en línea */
+      display: inline-flex;
+      /* Centrado vertical entre la casilla y el texto "Paso completado" */
+      align-items: center;
+      /* Espacio de separación interna */
+      gap: 0.45rem;
+      /* Tamaño tipográfico de 0.8rem */
+      font-size: 0.8rem;
+      /* Peso seminegrita */
+      font-weight: 600;
+      /* Color atenuado por defecto antes de completarse */
+      color: var(--texto-atenuado);
+      /* Puntero interactivo */
+      cursor: pointer;
+      /* Impide selección accidental del texto al hacer clic */
+      user-select: none;
+      /* Relleno interior tipo píldora */
+      padding: 0.3rem 0.7rem;
+      /* Borde circular completo */
+      border-radius: var(--radio-pildora);
+      /* Fondo crema en estado pendiente */
+      background: var(--fondo-crema);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Transición suave de colores */
+      transition: all 0.2s ease;
+    }
+    /* Estado hover sobre el botón de marcar paso como completado */
+    .etiqueta-paso-completado:hover {
+      /* Borde verde salvia anticipando la acción */
+      border-color: var(--verde-salvia);
+      /* Texto en color verde salvia */
+      color: var(--verde-salvia);
+    }
+    /* Tarjeta individual de la sección inferior de secretos técnicos y ciencia culinaria */
+    .tarjeta-consejo {
+      /* Fondo blanco de tarjeta */
+      background: var(--fondo-tarjeta);
+      /* Borde cálido de 1 píxel */
+      border: 1px solid var(--borde-calido);
+      /* Radio de esquina medio de 16 píxeles */
+      border-radius: var(--radio-medio);
+      /* Relleno interno de 1.5rem */
+      padding: 1.5rem;
+      /* Sombra suave */
+      box-shadow: var(--sombra-suave);
+    }
+    /* Cuadro numerado (01, 02, 03) en la parte superior de cada tarjeta de ciencia culinaria */
+    .icono-consejo {
+      /* Ancho de 40 píxeles */
+      width: 40px;
+      /* Alto de 40 píxeles */
+      height: 40px;
+      /* Esquinas redondeadas de 10 píxeles */
+      border-radius: 10px;
+      /* Fondo ámbar suave */
+      background: var(--fondo-acento-suave);
+      /* Número en color terracota intenso */
+      color: var(--terracota-intenso);
+      /* Flexbox para centrar los dígitos */
+      display: flex;
+      /* Centrado vertical */
+      align-items: center;
+      /* Centrado horizontal */
+      justify-content: center;
+      /* Peso extra negrita */
+      font-weight: 800;
+      /* Margen inferior antes del título H3 del consejo */
+      margin-bottom: 0.85rem;
+    }
+    /* Título H3 dentro de cada tarjeta de consejo del chef */
+    .tarjeta-consejo h3 {
+      /* Tipografía con serifa Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Tamaño de 1.1rem */
+      font-size: 1.1rem;
+      /* Margen inferior respecto a la explicación */
+      margin-bottom: 0.45rem;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+    }
+    /* Párrafo explicativo de cada principio técnico de horneado */
+    .tarjeta-consejo p {
+      /* Tamaño tipográfico de 0.88rem */
+      font-size: 0.88rem;
+      /* Color moca */
+      color: var(--texto-moca);
+    }
+    /* ==========================================================================
+       (8) TABLAS Y DATOS TÉCNICOS (CON FONT-VARIANT-NUMERIC: TABULAR-NUMS)
+       ========================================================================== */
+    /* Contenedor general de la sección inferior que aloja la tabla maestra y los consejos */
+    .seccion-tabla-escalamiento {
+      /* Separación superior de 3rem respecto al flujo de pasos */
+      margin-top: 3rem;
+      /* Superficie blanca de tarjeta */
+      background: var(--fondo-tarjeta);
+      /* Esquinas redondeadas grandes de 24 píxeles */
+      border-radius: var(--radio-grande);
+      /* Borde cálido perimetral */
+      border: 1px solid var(--borde-calido);
+      /* Relleno amplio de 2.25rem */
+      padding: 2.25rem;
+      /* Sombra suave */
+      box-shadow: var(--sombra-suave);
+    }
+    /* Bloque de encabezado de la sección de tabla maestra */
+    .cabecera-seccion {
+      /* Margen inferior antes de la tabla */
+      margin-bottom: 1.5rem;
+    }
+    /* Título H2 de la tabla maestra de escalamiento proporcional */
+    .cabecera-seccion h2 {
+      /* Fuente con serifa Fraunces */
+      font-family: var(--fuente-serifa);
+      /* Tamaño de encabezado de sección de 1.75rem */
+      font-size: 1.75rem;
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Separación inferior respecto al párrafo de proporciones */
+      margin-bottom: 0.35rem;
+    }
+    /* Descripción técnica de la fórmula porcentual panadera sobre el peso de la papa */
+    .cabecera-seccion p {
+      /* Color moca */
+      color: var(--texto-moca);
+      /* Tamaño de 0.95rem */
+      font-size: 0.95rem;
+    }
+    /* Envoltorio con desplazamiento horizontal seguro para pantallas móviles pequeñas */
+    .contenedor-tabla-adaptable {
+      /* Habilita el scroll horizontal automático solo si la tabla excede el ancho disponible */
+      overflow-x: auto;
+      /* Esquinas redondeadas medias para enmarcar la tabla */
+      border-radius: var(--radio-medio);
+      /* Borde cálido exterior de 1 píxel */
+      border: 1px solid var(--borde-calido);
+    }
+    /* Tabla comparativa de las 6 escalas con tipografía numérica tabular */
+    .tabla-escalamiento {
+      /* Ocupación del 100% del ancho del contenedor */
+      width: 100%;
+      /* Fusión de bordes de celdas adyacentes para un diseño limpio */
+      border-collapse: collapse;
+      /* Alineación del texto a la izquierda */
+      text-align: left;
+      /* Alineación vertical uniforme de dígitos y decimales mediante números tabulares */
+      font-variant-numeric: tabular-nums;
+    }
+    /* Celdas de encabezado (TH) de la tabla maestra de conversión */
+    .tabla-escalamiento th {
+      /* Fondo tono pergamino para diferenciar la cabecera de las filas de datos */
+      background: var(--fondo-pergamino);
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Tamaño compacto de cabecera de columna */
+      font-size: 0.82rem;
+      /* Texto en mayúsculas */
+      text-transform: uppercase;
+      /* Espaciado de letras técnico */
+      letter-spacing: 0.04em;
+      /* Relleno interno de celda de encabezado */
+      padding: 1rem 1.1rem;
+      /* Borde inferior doble de 2 píxeles */
+      border-bottom: 2px solid var(--borde-calido);
+    }
+    /* Celdas de datos (TD) de cada fila de escalamiento */
+    .tabla-escalamiento td {
+      /* Relleno interno cómodo para lectura horizontal */
+      padding: 0.95rem 1.1rem;
+      /* Línea divisoria horizontal entre lotes */
+      border-bottom: 1px solid var(--borde-calido);
+      /* Tamaño tipográfico de 0.92rem */
+      font-size: 0.92rem;
+      /* Color de texto moca */
+      color: var(--texto-moca);
+    }
+    /* Eliminación del borde inferior en las celdas de la última fila de la tabla */
+    .tabla-escalamiento tr:last-child td {
+      /* Evita duplicar la línea con el borde del contenedor adaptable */
+      border-bottom: none;
+    }
+    /* Píldora indicadora del factor multiplicador (0.5x, 1x, 1.5x, 2x, 2.38x, 3x) */
+    .pildora-proporcion {
+      /* Visualización de bloque en línea */
+      display: inline-block;
+      /* Relleno interno compacto */
+      padding: 0.15rem 0.55rem;
+      /* Forma circular de píldora */
+      border-radius: var(--radio-pildora);
+      /* Tamaño de 0.75rem */
+      font-size: 0.75rem;
+      /* Peso en negrita */
+      font-weight: 700;
+      /* Fondo tono pergamino */
+      background: var(--fondo-pergamino);
+      /* Color expreso oscuro */
+      color: var(--texto-expreso);
+      /* Cifras tabulares para proporciones numéricas */
+      font-variant-numeric: tabular-nums;
+    }
+    /* ==========================================================================
+       (9) PIE DE PÁGINA
+       ========================================================================== */
+    /* Pie de página semántico alineado con el resto del Hub y enlace de retorno al laboratorio */
+    .pie-pagina-principal {
+      /* Margen superior que separa el pie de la sección de tabla maestra */
+      margin-top: 3rem;
+      /* Relleno superior tras la línea divisoria */
+      padding-top: 2rem;
+      /* Borde superior cálido de 1 píxel */
+      border-top: 1px solid var(--borde-calido);
+      /* Disposición mediante Flexbox */
+      display: flex;
+      /* Salto de línea automático en pantallas móviles */
+      flex-wrap: wrap;
+      /* Distribución en extremos opuestos */
+      justify-content: space-between;
+      /* Alineación vertical centrada */
+      align-items: center;
+      /* Espacio mínimo entre elementos del pie */
+      gap: 1rem;
+      /* Color de texto atenuado */
+      color: var(--texto-atenuado);
+      /* Tamaño tipográfico discreto de cierre */
+      font-size: 0.85rem;
+    }
+    /* Estilo sobrio para el enlace de firma del autor en el pie de página */
+    .enlace-autor-pie {
+      /* Color dorado tostado coherente con la paleta gastronómica */
+      color: var(--dorado-oscuro);
+      /* Sin subrayado en estado de reposo */
+      text-decoration: none;
+    }
+    /* Subrayado interactivo al pasar el cursor sobre la firma */
+    .enlace-autor-pie:hover {
+      /* Activa subrayado */
+      text-decoration: underline;
+    }
+    /* ==========================================================================
+       (10) ADAPTABILIDAD MÓVIL (@MEDIA QUERIES) E IMPRESIÓN (@MEDIA PRINT)
+       ========================================================================== */
+    /* Punto de quiebre para tabletas y pantallas portátiles compactas (hasta 1024px) */
+    @media (max-width: 1024px) {
+      /* Paso de la portada a una sola columna vertical */
+      .rejilla-portada {
+        /* Columna única de ancho completo */
+        grid-template-columns: 1fr;
+      }
+      /* Ajuste de altura mínima del panel de ilustración SVG en tabletas */
+      .visual-portada {
+        /* Reducción a 260 píxeles para equilibrar la proporción vertical */
+        min-height: 260px;
+      }
+      /* Reorganización de los 6 botones de escala en 2 filas de 3 columnas */
+      .rejilla-botones-escala {
+        /* Tres columnas simétricas */
+        grid-template-columns: repeat(3, 1fr);
+      }
+      /* Apilamiento vertical de la barra lateral de ingredientes sobre los pasos de cocción */
+      .area-trabajo-receta {
+        /* Una sola columna de ancho completo */
+        grid-template-columns: 1fr;
+      }
+      /* Desactivación del posicionamiento pegajoso cuando la barra lateral ocupa todo el ancho */
+      .columna-lateral-fija {
+        /* Retorno al flujo estático normal del documento */
+        position: static;
+      }
+      /* Apilamiento de las 3 tarjetas de ciencia culinaria en una sola columna */
+      .rejilla-consejos {
+        /* Columna única para lectura amplia */
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Punto de quiebre para teléfonos móviles (hasta 640px) */
+    @media (max-width: 640px) {
+      /* Reserva espacio inferior para despejar la barra flotante de Safari iOS */
+      body {
+        /* Margen inferior táctil de seguridad */
+        padding-bottom: 5.5rem;
+      }
+      /* Reducción del relleno interior de la portada para ganar área útil en móvil */
+      .contenido-portada {
+        /* Relleno compacto de 1.5rem */
+        padding: 1.5rem;
+      }
+      /* Reorganización de las 4 métricas de portada en una cuadrícula de 2x2 */
+      .barra-metricas {
+        /* Dos columnas iguales */
+        grid-template-columns: 1fr 1fr;
+      }
+      /* Disposición de los 6 botones de escalamiento en 3 filas de 2 columnas */
+      .rejilla-botones-escala {
+        /* Dos columnas para pulsación cómoda con el pulgar */
+        grid-template-columns: repeat(2, 1fr);
+      }
+      /* Apilamiento de la ilustración SVG encima del texto en cada tarjeta de paso */
+      .interior-paso {
+        /* Columna única vertical */
+        grid-template-columns: 1fr;
+      }
+      /* Ajuste de bordes del panel de ilustración cuando se sitúa arriba del texto en móvil */
+      .ilustracion-paso {
+        /* Eliminación del borde derecho vertical */
+        border-right: none;
+        /* Adición de borde inferior horizontal para separar del texto del paso */
+        border-bottom: 1px solid var(--borde-calido);
+        /* Relleno equilibrado de 1.5rem */
+        padding: 1.5rem;
+      }
+    }
+    /* Hoja de estilos específica para exportación a PDF o impresión física en papel de cocina */
+    @media print {
+      /* Limpieza de fondos decorativos para ahorrar tinta y maximizar contraste en papel */
+      body {
+        /* Fondo blanco puro */
+        background: #FFFFFF;
+        /* Eliminación del relleno inferior */
+        padding: 0;
+      }
+      /* Ocultación de barras de navegación y controles interactivos innecesarios en papel impreso */
+      .barra-superior, .rejilla-botones-escala, .etiqueta-paso-completado, .pie-pagina-principal {
+        /* Supresión total en la vista de impresión */
+        display: none !important;
+      }
+      /* Simplificación de sombras y control de saltos de página en tarjetas */
+      .tarjeta-portada, .tarjeta-panel, .tarjeta-paso, .seccion-tabla-escalamiento {
+        /* Eliminación de sombras proyectadas */
+        box-shadow: none;
+        /* Borde gris sólido fino para delimitar bloques en papel */
+        border: 1px solid #CCCCCC;
+        /* Evita que una tarjeta de paso quede cortada a la mitad entre dos páginas impresas */
+        break-inside: avoid;
+      }
+      /* Despliegue en columna única secuencial para impresión */
+      .area-trabajo-receta {
+        /* Columna única de ancho total */
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<!-- Cierre de la cabecera técnica del documento -->
+</head>
+<!-- Apertura del cuerpo principal de la aplicación web -->
+<body>
+  <!-- Input radio oculto que representa el estado de escala 0.5x (Media porción: 210 g de papa) -->
+  <input type="radio" name="escala-receta" id="escala-05" class="radio-escala">
+  <!-- Input radio oculto marcado por defecto que representa la Receta Original Base 1x (420 g de papa) -->
+  <input type="radio" name="escala-receta" id="escala-1" class="radio-escala" checked>
+  <!-- Input radio oculto que representa el estado de escala 1.5x (Porción mediana: 630 g de papa) -->
+  <input type="radio" name="escala-receta" id="escala-15" class="radio-escala">
+  <!-- Input radio oculto que representa el estado de escala 2x (Doble familiar: 840 g de papa) -->
+  <input type="radio" name="escala-receta" id="escala-2" class="radio-escala">
+  <!-- Input radio oculto que representa el estado especial para 1 Kilogramo exacto de papa (1,000 g) -->
+  <input type="radio" name="escala-receta" id="escala-1kg" class="radio-escala">
+  <!-- Input radio oculto que representa el estado de escala 3x (Triple fiesta: 1,260 g de papa) -->
+  <input type="radio" name="escala-receta" id="escala-3" class="radio-escala">
+  <!-- Contenedor maestro hermano de los inputs radio con ancla superior #top -->
+  <div id="top" class="contenedor-principal">
+    <!-- Cabecera semántica superior con navegación de retorno al laboratorio y anclas internas -->
+    <header class="barra-superior">
+      <!-- Agrupador izquierdo para el botón de retorno al laboratorio y el emblema del recetario -->
+      <div class="grupo-cabecera-izquierda">
+        <!-- Enlace de retorno subiendo un nivel hacia hub/lab.html -->
+        <a href="../lab.html" class="enlace-retorno-laboratorio">&larr; Volver al Laboratorio</a>
+        <!-- Enlace de identidad visual del Atelier Culinario hacia el ancla superior -->
+        <a href="#top" class="marca-editorial">
+          <!-- Contenedor con gradiente dorado-terracota para el isotipo vectorial -->
+          <span class="icono-marca">
+            <!-- Gráfico SVG matemático accesible que representa un utensilio y burbuja culinaria -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Logotipo del Atelier Culinario">
+              <!-- Trazo curvo superior e inferior del emblema gastronómico -->
+              <path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/>
+              <!-- Arco simétrico de la cúpula del utensilio -->
+              <path d="M8 6a4 4 0 0 1 8 0"/>
+              <!-- Geometría circular central que simboliza la papa burbuja suflada -->
+              <circle cx="12" cy="14" r="5"/>
+            </svg>
+          </span>
+          <!-- Nombre editorial de la aplicación web -->
+          <span>Atelier Culinario • Recetario Técnico</span>
+        </a>
+      </div>
+      <!-- Barra de navegación semántica con enlaces de desplazamiento suave hacia las 4 áreas clave -->
+      <nav class="navegacion-pildoras" aria-label="Secciones de la receta">
+        <!-- Ancla directa al panel interactivo de escalamiento de lote -->
+        <a href="#escalamiento" class="pildora-navegacion">⚖️ Escalar Receta</a>
+        <!-- Ancla directa a la lista de chequeo de ingredientes -->
+        <a href="#ingredientes" class="pildora-navegacion">🥔 Ingredientes</a>
+        <!-- Ancla directa a la guía ilustrada de 9 pasos -->
+        <a href="#paso-a-paso" class="pildora-navegacion">👩‍🍳 Paso a Paso (9)</a>
+        <!-- Ancla directa a la tabla maestra de conversión proporcional -->
+        <a href="#tabla-maestra" class="pildora-navegacion">📊 Tabla de Conversión</a>
+      </nav>
+    </header>
+    <!-- Hito semántico principal que envuelve portada, escalador, flujo de cocina y tabla maestra -->
+    <main>
+      <!-- Sección heroica de portada que sintetiza la propuesta gastronómica y los parámetros de cocción -->
+      <section class="tarjeta-portada" aria-label="Resumen principal de la receta">
+        <!-- Rejilla interna que divide la narrativa a la izquierda y la ilustración SVG a la derecha -->
+        <div class="rejilla-portada">
+          <!-- Columna izquierda con los títulos, descripción técnica y métricas -->
+          <div class="contenido-portada">
+            <!-- Fila de etiquetas superiores que destacan las cualidades diferenciales de la receta -->
+            <div class="fila-insignias">
+              <!-- Insignia dorada sobre el refinado por tamiz y el efecto suflado -->
+              <span class="insignia-etiqueta insignia-dorada">✨ Textura Ultra Cremosísima &amp; Suflada</span>
+              <!-- Insignia verde salvia sobre el método saludable de cocción en horno sin fritura -->
+              <span class="insignia-etiqueta insignia-salvia">🌿 100% Horneadas • Sin Freír en Aceite</span>
+            </div>
+            <!-- Título principal H1 del plato con énfasis cromático en la palabra Burbuja -->
+            <h1 class="titulo-portada">Chips de Papa <span>Burbuja</span> Crujientes al Horno</h1>
+            <!-- Explicación técnica del proceso: puré tamizado, dosificación mini con manga y horneado a 170 °C -->
+            <p class="descripcion-portada">Una técnica de pastelería salada aplicada a la papa: puré doblemente refinado por tamiz fino, dosificado con manga pastelera en formato mini y horneado suavemente a <strong>170 °C (338 °F)</strong> hasta lograr burbujas doradas, huecas y extracrujientes sin una sola gota de aceite de fritura.</p>
+            <!-- Cuadrícula de cuatro métricas esenciales de control culinario -->
+            <div class="barra-metricas">
+              <!-- Tarjeta 1: Tiempo de hervido de los trozos de papa -->
+              <div class="item-metrica">
+                <!-- Etiqueta descriptiva del parámetro de hervor -->
+                <span class="etiqueta-metrica">Cocción en Agua</span>
+                <!-- Valor de tiempo requerido hasta lograr textura tierna -->
+                <span class="valor-metrica">15 – 20 min</span>
+              </div>
+              <!-- Tarjeta 2: Tiempo de deshidratación y suflado en horno -->
+              <div class="item-metrica">
+                <!-- Etiqueta descriptiva del tiempo de horno -->
+                <span class="etiqueta-metrica">Horneado</span>
+                <!-- Rango de minutos para obtener burbujas doradas y secas por dentro -->
+                <span class="valor-metrica">40 – 45 min</span>
+              </div>
+              <!-- Tarjeta 3: Temperatura exacta en grados Celsius y Fahrenheit -->
+              <div class="item-metrica">
+                <!-- Etiqueta descriptiva del control térmico -->
+                <span class="etiqueta-metrica">Temperatura</span>
+                <!-- Valor térmico dual para hornos métricos e imperiales -->
+                <span class="valor-metrica">170 °C / 338 °F</span>
+              </div>
+              <!-- Tarjeta 4: Peso activo de papa que reacciona en tiempo real al botón de escala elegido -->
+              <div class="item-metrica">
+                <!-- Etiqueta descriptiva del peso base activo -->
+                <span class="etiqueta-metrica">Peso de Papa Activo</span>
+                <!-- Contenedor de valores conmutables mediante CSS puro -->
+                <span class="valor-metrica">
+                  <!-- Valor mostrado cuando está activa la escala 0.5x -->
+                  <span class="cantidad-05">210 g (1.5 u.)</span>
+                  <!-- Valor mostrado cuando está activa la escala base 1x -->
+                  <span class="cantidad-1">420 g (3 u.)</span>
+                  <!-- Valor mostrado cuando está activa la escala 1.5x -->
+                  <span class="cantidad-15">630 g (4.5 u.)</span>
+                  <!-- Valor mostrado cuando está activa la escala doble 2x -->
+                  <span class="cantidad-2">840 g (6 u.)</span>
+                  <!-- Valor mostrado cuando está activa la escala especial de 1 kilo -->
+                  <span class="cantidad-1kg">1,000 g (7 u.)</span>
+                  <!-- Valor mostrado cuando está activa la escala triple 3x -->
+                  <span class="cantidad-3">1,260 g (9 u.)</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <!-- Columna derecha con la ilustración vectorial matemática del plato terminado -->
+          <div class="visual-portada">
+            <!-- Ilustración SVG en línea con geometría limpia, viewBox y atributos de accesibilidad -->
+            <svg width="260" height="220" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración vectorial de chips de papa burbuja doradas y crujientes servidas en un cuenco cerámico">
+              <!-- Elipse inferior que proyecta la sombra cálida del cuenco sobre la mesa -->
+              <ellipse cx="130" cy="190" rx="95" ry="18" fill="#B45309" fill-opacity="0.22"/>
+              <!-- Cuerpo curvo del cuenco cerámico color crema con borde expreso -->
+              <path d="M40 145C40 175 78 192 130 192C182 192 220 175 220 145H40Z" fill="#FAF6F0" stroke="#231B14" stroke-width="3"/>
+              <!-- Boca superior elíptica del cuenco en tono pergamino -->
+              <ellipse cx="130" cy="145" rx="90" ry="16" fill="#F3ECE1" stroke="#231B14" stroke-width="3"/>
+              <!-- Grupo vectorial de la Burbuja de Papa 1 (lateral izquierda) -->
+              <g transform="translate(65, 98)">
+                <!-- Esfera principal dorada de la papa inflada -->
+                <circle cx="24" cy="24" r="22" fill="#F59E0B" stroke="#231B14" stroke-width="2.5"/>
+                <!-- Brillo especular superior izquierdo que denota volumen suflado -->
+                <circle cx="18" cy="16" r="6" fill="#FEF3C7" fill-opacity="0.7"/>
+                <!-- Poro tostado característico del horneado a 170 grados -->
+                <circle cx="30" cy="26" r="4" fill="#D97706"/>
+                <!-- Remate superior que evoca el pico dejado por la boquilla de la manga pastelera -->
+                <path d="M20 4C22 1 26 1 28 4" stroke="#231B14" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <!-- Grupo vectorial de la Burbuja de Papa 2 (lateral derecha) -->
+              <g transform="translate(135, 92)">
+                <!-- Esfera principal en tono dorado más tostado -->
+                <circle cx="25" cy="25" r="23" fill="#D97706" stroke="#231B14" stroke-width="2.5"/>
+                <!-- Reflejo de luz sobre la corteza crujiente -->
+                <circle cx="19" cy="17" r="7" fill="#FDE68A" fill-opacity="0.65"/>
+                <!-- Punto de tostado intenso -->
+                <circle cx="32" cy="28" r="3.5" fill="#B45309"/>
+              </g>
+              <!-- Grupo vectorial de la Burbuja de Papa 3 (protagonista central superior) -->
+              <g transform="translate(100, 74)">
+                <!-- Esfera central de mayor calibre visual -->
+                <circle cx="28" cy="28" r="25" fill="#FBBF24" stroke="#231B14" stroke-width="2.5"/>
+                <!-- Brillo principal de la cúpula inflada -->
+                <circle cx="20" cy="19" r="8" fill="#FFFBEB" fill-opacity="0.8"/>
+                <!-- Textura alveolar tostada derecha -->
+                <circle cx="35" cy="30" r="4.5" fill="#D97706"/>
+                <!-- Textura alveolar tostada inferior -->
+                <circle cx="23" cy="34" r="3" fill="#D97706"/>
+                <!-- Trazo curvo superior del cierre de manga pastelera -->
+                <path d="M24 3C28 -1 32 3 32 3" stroke="#231B14" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <!-- Grupo vectorial de la Burbuja de Papa 4 (frente izquierdo) -->
+              <g transform="translate(82, 115)">
+                <!-- Cuerpo esférico dorado medio -->
+                <circle cx="22" cy="22" r="20" fill="#F59E0B" stroke="#231B14" stroke-width="2.5"/>
+                <!-- Brillo de superficie -->
+                <circle cx="16" cy="15" r="5" fill="#FEF3C7" fill-opacity="0.75"/>
+              </g>
+              <!-- Grupo vectorial de la Burbuja de Papa 5 (frente derecho) -->
+              <g transform="translate(122, 114)">
+                <!-- Cuerpo esférico ámbar claro -->
+                <circle cx="22" cy="22" r="20" fill="#FBBF24" stroke="#231B14" stroke-width="2.5"/>
+                <!-- Brillo de superficie -->
+                <circle cx="16" cy="15" r="6" fill="#FFFBEB" fill-opacity="0.75"/>
+                <!-- Detalle de corteza dorada -->
+                <circle cx="27" cy="25" r="3" fill="#D97706"/>
+              </g>
+              <!-- Estrella vectorial izquierda que simboliza la textura extracrujiente -->
+              <path d="M52 72L56 80L64 84L56 88L52 96L48 88L40 84L48 80L52 72Z" fill="#FFFBEB" stroke="#231B14" stroke-width="1.5"/>
+              <!-- Estrella vectorial derecha que simboliza el acabado recién salido del horno -->
+              <path d="M204 64L207 70L213 73L207 76L204 82L201 76L195 73L201 70L204 64Z" fill="#FFFBEB" stroke="#231B14" stroke-width="1.5"/>
+            </svg>
+            <!-- Leyenda flotante que resume los dos factores críticos de éxito de la receta -->
+            <div class="leyenda-visual-portada">💡 Secreto: Tamaño <strong>mini</strong> + puré <strong>tamizado</strong> = inflado perfecto</div>
+          </div>
+        </div>
+      </section>
+      <!-- Panel de control interactivo para escalar las cantidades de toda la receta sin usar JavaScript -->
+      <section id="escalamiento" class="panel-escalador" aria-label="Calculadora de escalamiento de ingredientes">
+        <!-- Cabecera del panel con instrucciones y cartel dinámico del lote seleccionado -->
+        <div class="cabecera-escalador">
+          <!-- Bloque de título y explicación de uso del selector -->
+          <div class="grupo-titulo-escalador">
+            <!-- Título H2 de la calculadora de escalamiento -->
+            <h2>⚖️ Selector de Escalamiento de la Receta</h2>
+            <!-- Instrucción clara para el usuario -->
+            <p>Haz clic en cualquier tamaño de lote para actualizar automáticamente los ingredientes y las cantidades dentro del paso a paso:</p>
+          </div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala 0.5x -->
+          <div class="aviso-escala-activa bloque-05">🎯 Escala Activa: Media Porción (210 g de papa)</div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala base 1x -->
+          <div class="aviso-escala-activa bloque-1">🎯 Escala Activa: Receta Original Base (420 g de papa)</div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala 1.5x -->
+          <div class="aviso-escala-activa bloque-15">🎯 Escala Activa: Porción y Media (630 g de papa)</div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala doble 2x -->
+          <div class="aviso-escala-activa bloque-2">🎯 Escala Activa: Doble Familiar (840 g de papa)</div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala de 1 kilogramo -->
+          <div class="aviso-escala-activa bloque-1kg">🎯 Escala Activa: Especial 1 Kilo Exacto (1,000 g)</div>
+          <!-- Aviso condicional visible únicamente cuando está activa la escala triple 3x -->
+          <div class="aviso-escala-activa bloque-3">🎯 Escala Activa: Triple Fiesta (1,260 g de papa)</div>
+        </div>
+        <!-- Rejilla de 6 etiquetas (labels) vinculadas mediante el atributo for a los 6 inputs radio superiores -->
+        <div class="rejilla-botones-escala">
+          <!-- Botón selector para Media Porción (0.5x = 210 gramos) -->
+          <label for="escala-05" class="boton-escala">
+            <!-- Nombre del lote individual -->
+            <span class="texto-escala-principal">0.5x Individual</span>
+            <!-- Equivalencia en gramos y unidades de papa -->
+            <span class="texto-escala-secundario">210 g (1.5 papas)</span>
+          </label>
+          <!-- Botón selector para la Receta Original Base (1x = 420 gramos) -->
+          <label for="escala-1" class="boton-escala">
+            <!-- Nombre del lote original -->
+            <span class="texto-escala-principal">1x Original</span>
+            <!-- Equivalencia exacta del documento fuente: 3 papas / 420 g -->
+            <span class="texto-escala-secundario">420 g (3 papas)</span>
+            <!-- Insignia que identifica esta opción como la fórmula base de referencia -->
+            <span class="etiqueta-escala-base">Receta Base</span>
+          </label>
+          <!-- Botón selector para Porción Mediana (1.5x = 630 gramos) -->
+          <label for="escala-15" class="boton-escala">
+            <!-- Nombre del lote intermedio -->
+            <span class="texto-escala-principal">1.5x Mediana</span>
+            <!-- Equivalencia en gramos y unidades de papa -->
+            <span class="texto-escala-secundario">630 g (4.5 papas)</span>
+          </label>
+          <!-- Botón selector para Lote Doble Familiar (2x = 840 gramos) -->
+          <label for="escala-2" class="boton-escala">
+            <!-- Nombre del lote familiar -->
+            <span class="texto-escala-principal">2x Familiar</span>
+            <!-- Equivalencia en gramos y unidades de papa -->
+            <span class="texto-escala-secundario">840 g (6 papas)</span>
+          </label>
+          <!-- Botón selector calibrado para 1 Kilogramo exacto de papa (2.38x = 1,000 gramos) -->
+          <label for="escala-1kg" class="boton-escala">
+            <!-- Nombre del lote por kilo redondo -->
+            <span class="texto-escala-principal">Especial 1 Kg</span>
+            <!-- Equivalencia en gramos y unidades aproximadas -->
+            <span class="texto-escala-secundario">1,000 g (~7 papas)</span>
+          </label>
+          <!-- Botón selector para Lote Triple de Fiesta o Eventos (3x = 1,260 gramos) -->
+          <label for="escala-3" class="boton-escala">
+            <!-- Nombre del lote triple -->
+            <span class="texto-escala-principal">3x Fiesta</span>
+            <!-- Equivalencia en gramos y unidades de papa -->
+            <span class="texto-escala-secundario">1,260 g (9 papas)</span>
+          </label>
+        </div>
+      </section>
+      <!-- Contenedor de doble columna: barra lateral de ingredientes a la izquierda y 9 pasos a la derecha -->
+      <div class="area-trabajo-receta">
+        <!-- Barra lateral semántica fija que acompaña al usuario durante la lectura del procedimiento -->
+        <aside class="columna-lateral-fija" aria-label="Ingredientes y utensilios necesarios">
+          <!-- Tarjeta de lista interactiva de ingredientes (Mise en place) -->
+          <div id="ingredientes" class="tarjeta-panel">
+            <!-- Encabezado del panel con indicador dinámico del peso total de papa seleccionado -->
+            <div class="titulo-panel">
+              <!-- Título de la sección de insumos -->
+              <span>🧺 Ingredientes</span>
+              <!-- Píldora que muestra en cifras tabulares el peso base activo -->
+              <span class="pildora-proporcion">
+                <!-- Peso activo para escala 0.5x -->
+                <span class="cantidad-05">210 g</span>
+                <!-- Peso activo para escala 1x -->
+                <span class="cantidad-1">420 g</span>
+                <!-- Peso activo para escala 1.5x -->
+                <span class="cantidad-15">630 g</span>
+                <!-- Peso activo para escala 2x -->
+                <span class="cantidad-2">840 g</span>
+                <!-- Peso activo para escala 1kg -->
+                <span class="cantidad-1kg">1,000 g</span>
+                <!-- Peso activo para escala 3x -->
+                <span class="cantidad-3">1,260 g</span>
+              </span>
+            </div>
+            <!-- Instrucción de uso de las casillas de verificación de ingredientes -->
+            <p class="subtitulo-panel">Marca cada ingrediente a medida que lo tengas listo en tu mesa de trabajo (<em>mise en place</em>):</p>
+            <!-- Lista de los 4 ingredientes fundamentales con cantidades conmutables por CSS -->
+            <ul class="lista-ingredientes">
+              <!-- Ítem 1: Papas -->
+              <li class="item-ingrediente">
+                <!-- Etiqueta que permite marcar el checkbox haciendo clic en cualquier parte del recuadro -->
+                <label>
+                  <!-- Casilla de verificación en puro CSS para tachar el ingrediente una vez pesado -->
+                  <input type="checkbox" class="casilla-ingrediente">
+                  <!-- Bloque de textos del ingrediente Papas -->
+                  <div class="detalles-ingrediente">
+                    <!-- Nombre del ingrediente principal -->
+                    <span class="nombre-ingrediente">Papas</span>
+                    <!-- Contenedor de cantidades escalables de papa -->
+                    <span class="cantidad-ingrediente">
+                      <!-- Cantidad de papas para escala 0.5x -->
+                      <span class="cantidad-05">1.5 papas (210 g en total)</span>
+                      <!-- Cantidad de papas para escala original 1x -->
+                      <span class="cantidad-1">3 papas (420 g en total)</span>
+                      <!-- Cantidad de papas para escala 1.5x -->
+                      <span class="cantidad-15">4.5 papas (630 g en total)</span>
+                      <!-- Cantidad de papas para escala 2x -->
+                      <span class="cantidad-2">6 papas (840 g en total)</span>
+                      <!-- Cantidad de papas para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">7 papas medianas (1,000 g / 1 kg)</span>
+                      <!-- Cantidad de papas para escala 3x -->
+                      <span class="cantidad-3">9 papas (1,260 g en total)</span>
+                    </span>
+                    <!-- Nota técnica de preparación previa del ingrediente -->
+                    <span class="nota-ingrediente">Cortadas en trozos pequeños uniformes para cocción pareja.</span>
+                  </div>
+                </label>
+              </li>
+              <!-- Ítem 2: Agua de cocción -->
+              <li class="item-ingrediente">
+                <!-- Etiqueta interactiva del ingrediente Agua -->
+                <label>
+                  <!-- Casilla de verificación en puro CSS -->
+                  <input type="checkbox" class="casilla-ingrediente">
+                  <!-- Bloque de textos del ingrediente Agua -->
+                  <div class="detalles-ingrediente">
+                    <!-- Nombre del medio de cocción -->
+                    <span class="nombre-ingrediente">Agua</span>
+                    <!-- Contenedor de volúmenes orientativos de agua según el lote -->
+                    <span class="cantidad-ingrediente">
+                      <!-- Volumen de agua para escala 0.5x -->
+                      <span class="cantidad-05">Cantidad necesaria (~500 ml)</span>
+                      <!-- Volumen de agua para escala original 1x -->
+                      <span class="cantidad-1">La cantidad necesaria para hervir (~1 L)</span>
+                      <!-- Volumen de agua para escala 1.5x -->
+                      <span class="cantidad-15">Cantidad necesaria (~1.5 L)</span>
+                      <!-- Volumen de agua para escala 2x -->
+                      <span class="cantidad-2">Cantidad necesaria (~2 L)</span>
+                      <!-- Volumen de agua para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">Cantidad necesaria (~2.4 L)</span>
+                      <!-- Volumen de agua para escala 3x -->
+                      <span class="cantidad-3">Cantidad necesaria (~3 L)</span>
+                    </span>
+                    <!-- Nota técnica sobre el nivel de agua en la olla -->
+                    <span class="nota-ingrediente">Suficiente para cubrir completamente los trozos de papa en el recipiente.</span>
+                  </div>
+                </label>
+              </li>
+              <!-- Ítem 3: Sal fina -->
+              <li class="item-ingrediente">
+                <!-- Etiqueta interactiva del ingrediente Sal fina -->
+                <label>
+                  <!-- Casilla de verificación en puro CSS -->
+                  <input type="checkbox" class="casilla-ingrediente">
+                  <!-- Bloque de textos del ingrediente Sal -->
+                  <div class="detalles-ingrediente">
+                    <!-- Nombre del sazonador -->
+                    <span class="nombre-ingrediente">Sal fina</span>
+                    <!-- Contenedor de medidas escalables de sal en cucharaditas y gramos -->
+                    <span class="cantidad-ingrediente">
+                      <!-- Medida de sal para escala 0.5x -->
+                      <span class="cantidad-05">1/8 de cucharadita (~0.75 g)</span>
+                      <!-- Medida de sal para escala original 1x -->
+                      <span class="cantidad-1">1/4 de cucharadita de sal (~1.5 g)</span>
+                      <!-- Medida de sal para escala 1.5x -->
+                      <span class="cantidad-15">3/8 de cucharadita (~2.25 g)</span>
+                      <!-- Medida de sal para escala 2x -->
+                      <span class="cantidad-2">1/2 cucharadita de sal (~3 g)</span>
+                      <!-- Medida de sal para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">1/2 cdta + 1 pizca (~3.6 g)</span>
+                      <!-- Medida de sal para escala 3x -->
+                      <span class="cantidad-3">3/4 de cucharadita de sal (~4.5 g)</span>
+                    </span>
+                    <!-- Nota técnica sobre el momento exacto de adición -->
+                    <span class="nota-ingrediente">Se incorpora directamente a las papas calientes tras escurrirlas.</span>
+                  </div>
+                </label>
+              </li>
+              <!-- Ítem 4: Mantequilla sin sal -->
+              <li class="item-ingrediente">
+                <!-- Etiqueta interactiva del ingrediente Mantequilla sin sal -->
+                <label>
+                  <!-- Casilla de verificación en puro CSS -->
+                  <input type="checkbox" class="casilla-ingrediente">
+                  <!-- Bloque de textos del ingrediente Mantequilla -->
+                  <div class="detalles-ingrediente">
+                    <!-- Nombre de la materia grasa estructurante -->
+                    <span class="nombre-ingrediente">Mantequilla sin sal</span>
+                    <!-- Contenedor de pesos escalables de mantequilla en gramos y cucharadas -->
+                    <span class="cantidad-ingrediente">
+                      <!-- Peso de mantequilla para escala 0.5x -->
+                      <span class="cantidad-05">14 g (1 cucharada)</span>
+                      <!-- Peso de mantequilla para escala original 1x -->
+                      <span class="cantidad-1">28 g (2 cucharadas)</span>
+                      <!-- Peso de mantequilla para escala 1.5x -->
+                      <span class="cantidad-15">42 g (3 cucharadas)</span>
+                      <!-- Peso de mantequilla para escala 2x -->
+                      <span class="cantidad-2">56 g (4 cucharadas)</span>
+                      <!-- Peso de mantequilla para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">67 g (~4.5 cucharadas)</span>
+                      <!-- Peso de mantequilla para escala 3x -->
+                      <span class="cantidad-3">84 g (6 cucharadas)</span>
+                    </span>
+                    <!-- Nota técnica sobre la proporción grasa del 6.67% -->
+                    <span class="nota-ingrediente">Proporción exacta del 6.67% respecto al peso de la papa para dar crocancia sin freír.</span>
+                  </div>
+                </label>
+              </li>
+            </ul>
+          </div>
+          <!-- Tarjeta lateral con el listado de utensilios indispensables -->
+          <div class="tarjeta-panel">
+            <!-- Encabezado del panel de equipamiento -->
+            <div class="titulo-panel">
+              <!-- Título de utensilios -->
+              <span>🥣 Utensilios Clave</span>
+            </div>
+            <!-- Subtítulo sobre la importancia del equipo en el refinado del puré -->
+            <p class="subtitulo-panel">Herramientas necesarias para lograr la textura aireada y sin grumos:</p>
+            <!-- Cuadrícula de 6 fichas de utensilios -->
+            <div class="rejilla-utensilios">
+              <!-- Utensilio 1: Recipiente de cocción -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Olla para hervir</div>
+              <!-- Utensilio 2: Herramienta de triturado inicial -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Pisapapas / Tenedor</div>
+              <!-- Utensilio 3: Herramienta crítica de refinado fino -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Tamiz o Colador fino</div>
+              <!-- Utensilio 4: Herramienta de dosificación en formato mini -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Manga pastelera</div>
+              <!-- Utensilio 5: Superficie de horneado -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Bandeja de horno</div>
+              <!-- Utensilio 6: Antiadherente térmico para despegar las burbujas -->
+              <div class="ficha-utensilio"><span class="punto-utensilio"></span>Papel para hornear</div>
+            </div>
+          </div>
+        </aside>
+        <!-- Sección derecha que despliega los 9 pasos de la receta divididos en 3 fases -->
+        <section id="paso-a-paso" class="contenedor-pasos" aria-label="Preparación paso a paso">
+          <!-- Divisor visual de la Fase 1: Preparación, Cocción y Saborización -->
+          <div class="divisor-fase">
+            <!-- Etiqueta de la primera fase operativa -->
+            <span class="etiqueta-fase">Fase 1 • Preparación, Cocción y Saborización</span>
+            <!-- Línea horizontal extensora -->
+            <div class="linea-fase"></div>
+          </div>
+          <!-- PASO 1: CORTAR LAS PAPAS -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 1 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial de corte -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 1 -->
+                <span class="insignia-numero-paso">1</span>
+                <!-- Gráfico SVG accesible que ilustra la tabla, el cuchillo y las papas en trozos pequeños -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 1: Cuchillo cortando las papas en trozos pequeños sobre una tabla">
+                  <!-- Tabla de corte de madera -->
+                  <rect x="10" y="62" width="90" height="12" rx="4" fill="#D97706" stroke="#231B14" stroke-width="2"/>
+                  <!-- Primer cubo pequeño de papa -->
+                  <rect x="24" y="42" width="18" height="18" rx="4" fill="#FEF3C7" stroke="#231B14" stroke-width="2"/>
+                  <!-- Segundo cubo pequeño de papa -->
+                  <rect x="46" y="44" width="16" height="16" rx="4" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                  <!-- Tercer cubo pequeño de papa -->
+                  <rect x="66" y="40" width="19" height="19" rx="4" fill="#FEF3C7" stroke="#231B14" stroke-width="2"/>
+                  <!-- Hoja de acero del cuchillo de chef -->
+                  <path d="M25 22L85 22L80 35L25 30Z" fill="#E5E7EB" stroke="#231B14" stroke-width="2"/>
+                  <!-- Mango ergonómico del cuchillo -->
+                  <rect x="12" y="20" width="15" height="8" rx="3" fill="#231B14"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 1 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y descripción del corte -->
+                <div>
+                  <!-- Cabecera del Paso 1 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Cortar las papas</h3>
+                  </div>
+                  <!-- Instrucción detallada con píldora dinámica que refleja la escala activa -->
+                  <p class="texto-paso">
+                    Tomar las
+                    <!-- Píldora que actualiza las unidades y gramos de papa en tiempo real -->
+                    <span class="pildora-dinamica">
+                      <!-- Cantidad Paso 1 para escala 0.5x -->
+                      <span class="cantidad-05">1.5 papas (210 g)</span>
+                      <!-- Cantidad Paso 1 para escala original 1x -->
+                      <span class="cantidad-1">3 papas (420 g)</span>
+                      <!-- Cantidad Paso 1 para escala 1.5x -->
+                      <span class="cantidad-15">4.5 papas (630 g)</span>
+                      <!-- Cantidad Paso 1 para escala 2x -->
+                      <span class="cantidad-2">6 papas (840 g)</span>
+                      <!-- Cantidad Paso 1 para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">7 papas (1,000 g)</span>
+                      <!-- Cantidad Paso 1 para escala 3x -->
+                      <span class="cantidad-3">9 papas (1,260 g)</span>
+                    </span>
+                    y cortarlas en <strong>trozos pequeños</strong>. Esto permite que el calor penetre de manera uniforme y rápida durante la cocción.
+                  </p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 1 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos del corte -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha sobre la geometría de corte -->
+                    <span class="ficha-meta">🔪 Corte: Trozos pequeños uniformes</span>
+                  </div>
+                  <!-- Control interactivo en puro CSS para marcar el Paso 1 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 1 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 2: HERVIR -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 2 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial de cocción en agua -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 2 -->
+                <span class="insignia-numero-paso">2</span>
+                <!-- Gráfico SVG accesible que ilustra la olla hirviendo los trozos de papa durante 15-20 minutos -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 2: Olla con agua hirviendo los trozos de papa hasta que estén tiernos">
+                  <!-- Cuerpo metálico de la olla de cocción -->
+                  <path d="M25 36H85V68C85 74 80 78 74 78H36C30 78 25 74 25 68V36Z" fill="#9CA3AF" stroke="#231B14" stroke-width="2"/>
+                  <!-- Asas laterales de la olla -->
+                  <path d="M16 42H25M85 42H94" stroke="#231B14" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Ondas de superficie del agua en ebullición -->
+                  <path d="M27 46C38 43 48 49 55 46C62 43 72 49 83 46" stroke="#EFF6FF" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Trozo de papa sumergido izquierdo -->
+                  <circle cx="42" cy="58" r="4" fill="#FEF3C7"/>
+                  <!-- Trozo de papa sumergido central -->
+                  <circle cx="58" cy="62" r="5" fill="#FDE68A"/>
+                  <!-- Trozo de papa sumergido derecho -->
+                  <circle cx="68" cy="55" r="4" fill="#FEF3C7"/>
+                  <!-- Columna de vapor izquierda -->
+                  <path d="M42 26C42 20 46 18 46 12" stroke="#8C7A6B" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Columna de vapor central -->
+                  <path d="M56 24C56 18 60 16 60 10" stroke="#8C7A6B" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Columna de vapor derecha -->
+                  <path d="M70 26C70 20 74 18 74 12" stroke="#8C7A6B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 2 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y descripción del hervor -->
+                <div>
+                  <!-- Cabecera del Paso 2 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Hervir</h3>
+                  </div>
+                  <!-- Instrucción detallada con el rango de tiempo exacto (15 a 20 minutos) -->
+                  <p class="texto-paso">Colocar los trozos de papa en un recipiente con <strong>agua</strong> y hervir durante <strong>15 a 20 minutos</strong>, o hasta que estén completamente <strong>tiernas</strong> (al pincharlas no deben ofrecer ninguna resistencia en el centro).</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 2 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos de tiempo y punto de cocción -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha de duración del hervor -->
+                    <span class="ficha-meta">⏱️ Tiempo: 15 a 20 min</span>
+                    <!-- Ficha de verificación sensorial de ternura -->
+                    <span class="ficha-meta">💧 Textura meta: Completamente tiernas</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 2 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 2 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 3: AÑADIR INGREDIENTES DE SABOR -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 3 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial de adición de mantequilla y sal -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 3 -->
+                <span class="insignia-numero-paso">3</span>
+                <!-- Gráfico SVG accesible que ilustra la mantequilla sin sal y los cristales de sal sobre el cuenco -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 3: Incorporación de la mantequilla sin sal y la sal fina a las papas calientes recién escurridas">
+                  <!-- Cuenco de mezcla con las papas escurridas -->
+                  <path d="M22 48H88C88 68 73 78 55 78C37 78 22 68 22 48Z" fill="#FAF6F0" stroke="#231B14" stroke-width="2"/>
+                  <!-- Bloque de mantequilla sin sal fundiéndose por calor residual -->
+                  <rect x="42" y="32" width="24" height="14" rx="3" fill="#FBBF24" stroke="#231B14" stroke-width="2"/>
+                  <!-- Cristal de sal fina 1 -->
+                  <circle cx="34" cy="24" r="2" fill="#231B14"/>
+                  <!-- Cristal de sal fina 2 -->
+                  <circle cx="40" cy="20" r="2" fill="#231B14"/>
+                  <!-- Cristal de sal fina 3 -->
+                  <circle cx="72" cy="24" r="2" fill="#231B14"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 3 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y cantidades dinámicas de sal y mantequilla -->
+                <div>
+                  <!-- Cabecera del Paso 3 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Añadir ingredientes de sabor</h3>
+                  </div>
+                  <!-- Instrucción detallada con dos píldoras dinámicas sincronizadas con el selector de escala -->
+                  <p class="texto-paso">
+                    Retirar las papas del agua e incorporar inmediatamente
+                    <!-- Píldora dinámica para la cantidad de sal fina -->
+                    <span class="pildora-dinamica">
+                      <!-- Sal Paso 3 para escala 0.5x -->
+                      <span class="cantidad-05">1/8 de cucharadita de sal</span>
+                      <!-- Sal Paso 3 para escala original 1x -->
+                      <span class="cantidad-1">la 1/4 de cucharadita de sal</span>
+                      <!-- Sal Paso 3 para escala 1.5x -->
+                      <span class="cantidad-15">3/8 de cucharadita de sal</span>
+                      <!-- Sal Paso 3 para escala 2x -->
+                      <span class="cantidad-2">la 1/2 cucharadita de sal</span>
+                      <!-- Sal Paso 3 para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">1/2 cdta + 1 pizca de sal (3.6 g)</span>
+                      <!-- Sal Paso 3 para escala 3x -->
+                      <span class="cantidad-3">las 3/4 de cucharadita de sal</span>
+                    </span>
+                    y los
+                    <!-- Píldora dinámica para los gramos de mantequilla sin sal -->
+                    <span class="pildora-dinamica">
+                      <!-- Mantequilla Paso 3 para escala 0.5x -->
+                      <span class="cantidad-05">14 g de mantequilla sin sal</span>
+                      <!-- Mantequilla Paso 3 para escala original 1x -->
+                      <span class="cantidad-1">28 g de mantequilla sin sal</span>
+                      <!-- Mantequilla Paso 3 para escala 1.5x -->
+                      <span class="cantidad-15">42 g de mantequilla sin sal</span>
+                      <!-- Mantequilla Paso 3 para escala 2x -->
+                      <span class="cantidad-2">56 g de mantequilla sin sal</span>
+                      <!-- Mantequilla Paso 3 para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">67 g de mantequilla sin sal</span>
+                      <!-- Mantequilla Paso 3 para escala 3x -->
+                      <span class="cantidad-3">84 g de mantequilla sin sal</span>
+                    </span>
+                    aprovechando el calor residual de la papa para fundir la mantequilla.
+                  </p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 3 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos de saborización -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha de insumos incorporados -->
+                    <span class="ficha-meta">🧈 Mantequilla sin sal + Sal fina</span>
+                    <!-- Ficha de temperatura de trabajo -->
+                    <span class="ficha-meta">🌡️ En caliente tras escurrir</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 3 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 3 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- Divisor visual de la Fase 2: Texturizado Ultra Fino y Manga Pastelera -->
+          <div class="divisor-fase">
+            <!-- Etiqueta de la segunda fase operativa -->
+            <span class="etiqueta-fase">Fase 2 • Texturizado Ultra Fino y Manga Pastelera</span>
+            <!-- Línea horizontal extensora -->
+            <div class="linea-fase"></div>
+          </div>
+          <!-- PASO 4: TRITURAR EL PURÉ -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 4 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial del pisapapas -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 4 -->
+                <span class="insignia-numero-paso">4</span>
+                <!-- Gráfico SVG accesible que ilustra el pisapapas triturando la mezcla hasta eliminar grumos -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 4: Pisapapas machacando las papas con mantequilla hasta obtener un puré sin grumos">
+                  <!-- Mango superior terracota del pisapapas -->
+                  <rect x="49" y="12" width="12" height="24" rx="4" fill="#C2410C" stroke="#231B14" stroke-width="2"/>
+                  <!-- Eje vertical de presión -->
+                  <path d="M55 36V56" stroke="#231B14" stroke-width="3"/>
+                  <!-- Placa horizontal perforada de machacado -->
+                  <path d="M32 56H78" stroke="#231B14" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Masa de puré emulsionado en la base del recipiente -->
+                  <path d="M24 58C35 52 75 52 86 58C84 72 72 78 55 78C38 78 26 72 24 58Z" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 4 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y explicación del machacado -->
+                <div>
+                  <!-- Cabecera del Paso 4 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Triturar el puré</h3>
+                  </div>
+                  <!-- Instrucción detallada sobre la eliminación total de grumos visibles -->
+                  <p class="texto-paso">Machacar y triturar muy bien la mezcla de papas hasta que <strong>no quede absolutamente ningún grumo visible</strong>. La mantequilla y la sal deben quedar completamente emulsionadas con el almidón de la papa.</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 4 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos del triturado -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha de estándar visual del puré -->
+                    <span class="ficha-meta">🥣 Textura: Cero grumos visibles</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 4 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 4 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 5: TAMIZAR PARA SUAVIZAR -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 5 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial del tamiz de malla fina -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 5 -->
+                <span class="insignia-numero-paso">5</span>
+                <!-- Gráfico SVG accesible que ilustra el paso del puré a través de un colador o tamiz fino -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 5: Tamiz o colador de malla fina refinando el puré para lograr una textura cremosísima">
+                  <!-- Semiesfera metálica de la malla del colador -->
+                  <path d="M25 34H85C85 52 72 62 55 62C38 62 25 52 25 34Z" fill="#E5E7EB" stroke="#231B14" stroke-width="2"/>
+                  <!-- Aro superior y mango de soporte del tamiz -->
+                  <path d="M12 34H98" stroke="#231B14" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Entramado de hilos metálicos de la malla fina -->
+                  <path d="M38 34V56M55 34V62M72 34V56M30 46H80" stroke="#9CA3AF" stroke-width="1.5"/>
+                  <!-- Flujo de puré sedoso emergiendo debajo del tamiz -->
+                  <path d="M46 66C46 72 64 72 64 66" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                  <!-- Gota de puré ultra refinado -->
+                  <circle cx="55" cy="75" r="5" fill="#FEF3C7" stroke="#231B14" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 5 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y explicación del tamizado -->
+                <div>
+                  <!-- Cabecera del Paso 5 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Tamizar para suavizar</h3>
+                  </div>
+                  <!-- Instrucción detallada sobre el uso del tamiz o colador para lograr textura cremosísima -->
+                  <p class="texto-paso">Colar la preparación pasándola cuidadosamente a través de un <strong>tamiz o colador</strong>, asegurando así obtener una <strong>textura cremosísima y suave</strong>. Este refinado mecánico es indispensable para que la mezcla fluya sin obstrucciones y se infle de forma pareja en el horno.</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 5 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos con alerta de paso crítico -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha roja de punto crítico de control -->
+                    <span class="ficha-meta ficha-meta-critica">⭐ Paso Crítico de Textura</span>
+                    <!-- Ficha de resultado sensorial -->
+                    <span class="ficha-meta">✨ Resultado: Cremosísimo y sedoso</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 5 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 5 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 6: COLOCAR EN MANGA PASTELERA -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 6 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial de la manga pastelera -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 6 -->
+                <span class="insignia-numero-paso">6</span>
+                <!-- Gráfico SVG accesible que ilustra la manga pastelera cargada con la mezcla cremosa de papa -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 6: Manga pastelera rellena con la preparación cremosa de papa lista para dosificar">
+                  <!-- Cono exterior de la manga pastelera -->
+                  <path d="M30 18L82 28L52 78L30 18Z" fill="#FFFBEB" stroke="#231B14" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Volumen interior de puré tamizado dentro de la manga -->
+                  <path d="M35 30L74 37L52 74L35 30Z" fill="#FDE68A"/>
+                  <!-- Boquilla de salida en el vértice inferior -->
+                  <path d="M49 72L55 72L52 82Z" fill="#231B14"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 6 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y explicación de carga de la manga -->
+                <div>
+                  <!-- Cabecera del Paso 6 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Colocar en manga pastelera</h3>
+                  </div>
+                  <!-- Instrucción detallada sobre el llenado de la manga pastelera -->
+                  <p class="texto-paso">Verter toda la mezcla cremosa en el interior de una <strong>manga pastelera</strong> (puedes usar una boquilla redonda pequeña o simplemente cortar la punta de la manga a unos 6–8 mm de diámetro).</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 6 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos de herramienta de pastelería -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha de utensilio empleado -->
+                    <span class="ficha-meta">🍦 Herramienta: Manga pastelera</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 6 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 6 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- Divisor visual de la Fase 3: Formado Mini, Horneado y Servicio -->
+          <div class="divisor-fase">
+            <!-- Etiqueta de la tercera fase operativa -->
+            <span class="etiqueta-fase">Fase 3 • Formado Mini, Horneado y Servicio</span>
+            <!-- Línea horizontal extensora -->
+            <div class="linea-fase"></div>
+          </div>
+          <!-- PASO 7: FORMAR LAS PORCIONES MINI -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 7 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial del escudillado en bandeja -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 7 -->
+                <span class="insignia-numero-paso">7</span>
+                <!-- Gráfico SVG accesible que ilustra la dosificación de montículos tamaño mini sobre la bandeja -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 7: Manga pastelera formando porciones de tamaño mini alineadas sobre la bandeja de horno">
+                  <!-- Bandeja metálica de horneado -->
+                  <rect x="14" y="54" width="82" height="16" rx="4" fill="#E5E7EB" stroke="#231B14" stroke-width="2"/>
+                  <!-- Primera gota mini de puré -->
+                  <path d="M24 54C24 46 34 46 34 54Z" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                  <!-- Segunda gota mini de puré -->
+                  <path d="M42 54C42 46 52 46 52 54Z" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                  <!-- Tercera gota mini de puré -->
+                  <path d="M60 54C60 46 70 46 70 54Z" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                  <!-- Cuarta gota mini recién formada -->
+                  <path d="M78 54C78 46 88 46 88 54Z" fill="#FDE68A" stroke="#231B14" stroke-width="2"/>
+                  <!-- Punta de la manga pastelera dosificando verticalmente -->
+                  <path d="M76 18L90 18L83 40Z" fill="#FFFBEB" stroke="#231B14" stroke-width="2"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 7 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y razón física del tamaño mini -->
+                <div>
+                  <!-- Cabecera del Paso 7 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Formar las porciones mini</h3>
+                  </div>
+                  <!-- Instrucción detallada que enfatiza por qué el tamaño mini es obligatorio para el inflado -->
+                  <p class="texto-paso">Presionar la manga para distribuir la preparación sobre la bandeja en <strong>tamaño mini</strong>; este tamaño reducido es clave para que las porciones <strong>se inflen adecuadamente</strong> y queden <strong>más crujientes</strong>.</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 7 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos con cálculo dinámico de bandejas según la escala -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha roja de clave de éxito geométrico -->
+                    <span class="ficha-meta ficha-meta-critica">🔑 Clave de Éxito: Tamaño Mini</span>
+                    <!-- Ficha con número de bandejas estimado según el lote activo -->
+                    <span class="ficha-meta">
+                      <!-- Bandejas para escala 0.5x -->
+                      <span class="cantidad-05">📋 ~1/2 bandeja</span>
+                      <!-- Bandejas para escala original 1x -->
+                      <span class="cantidad-1">📋 1 bandeja estándar</span>
+                      <!-- Bandejas para escala 1.5x -->
+                      <span class="cantidad-15">📋 1 a 2 bandejas</span>
+                      <!-- Bandejas para escala 2x -->
+                      <span class="cantidad-2">📋 2 bandejas</span>
+                      <!-- Bandejas para escala 1 kilogramo -->
+                      <span class="cantidad-1kg">📋 2 a 3 bandejas</span>
+                      <!-- Bandejas para escala 3x -->
+                      <span class="cantidad-3">📋 3 bandejas</span>
+                    </span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 7 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 7 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 8: HORNEAR -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 8 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial del horno a 170 °C -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 8 -->
+                <span class="insignia-numero-paso">8</span>
+                <!-- Gráfico SVG accesible que ilustra la cámara del horno a 170 °C inflando las burbujas doradas -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 8: Horno a 170 grados Celsius horneando e inflando las porciones mini durante 40 a 45 minutos">
+                  <!-- Carcasa exterior del horno -->
+                  <rect x="20" y="16" width="70" height="60" rx="6" fill="#231B14"/>
+                  <!-- Ventana iluminada de la cámara de cocción -->
+                  <rect x="28" y="28" width="54" height="38" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                  <!-- Resistencia térmica superior incandescente -->
+                  <path d="M34 34H76" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Burbuja de papa inflada izquierda dentro del horno -->
+                  <circle cx="40" cy="54" r="6" fill="#F59E0B" stroke="#231B14" stroke-width="1.5"/>
+                  <!-- Burbuja de papa inflada central dentro del horno -->
+                  <circle cx="55" cy="54" r="6" fill="#F59E0B" stroke="#231B14" stroke-width="1.5"/>
+                  <!-- Burbuja de papa inflada derecha dentro del horno -->
+                  <circle cx="70" cy="54" r="6" fill="#F59E0B" stroke="#231B14" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 8 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y parámetros exactos de temperatura y tiempo -->
+                <div>
+                  <!-- Cabecera del Paso 8 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación -->
+                    <h3 class="titulo-paso">Hornear</h3>
+                  </div>
+                  <!-- Instrucción detallada con temperatura dual 170 °C (338 °F) y tiempo de 40 a 45 minutos -->
+                  <p class="texto-paso">Llevar al horno previamente ajustado a una temperatura de <strong>170 °C (338 °F)</strong> y hornear durante <strong>40 a 45 minutos</strong> hasta que cada gota mini se haya inflado formando una burbuja dorada y seca por dentro.</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 8 -->
+                <div class="pie-paso">
+                  <!-- Metadatos técnicos críticos del horneado -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha roja de control exacto de temperatura -->
+                    <span class="ficha-meta ficha-meta-critica">🔥 Temperatura: 170 °C (338 °F)</span>
+                    <!-- Ficha de duración del ciclo de horneado -->
+                    <span class="ficha-meta">⏲️ Tiempo: 40 a 45 minutos</span>
+                  </div>
+                  <!-- Control interactivo para marcar el Paso 8 como completado -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 8 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto del botón de confirmación -->
+                    <span>Paso completado</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- PASO 9: SERVIR -->
+          <article class="tarjeta-paso">
+            <!-- Rejilla interna del Paso 9 -->
+            <div class="interior-paso">
+              <!-- Panel izquierdo con número de paso y esquema vectorial del plato servido -->
+              <div class="ilustracion-paso">
+                <!-- Insignia circular del Paso 9 -->
+                <span class="insignia-numero-paso">9</span>
+                <!-- Gráfico SVG accesible que ilustra las chips de papa burbuja listas para degustar -->
+                <svg width="110" height="90" viewBox="0 0 110 90" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del Paso 9: Cuenco con chips de papa burbuja doradas, crujientes y listas para servir">
+                  <!-- Chip burbuja dorada izquierda en el cuenco de servicio -->
+                  <circle cx="42" cy="48" r="14" fill="#F59E0B" stroke="#231B14" stroke-width="2"/>
+                  <!-- Chip burbuja tostada derecha en el cuenco de servicio -->
+                  <circle cx="68" cy="48" r="14" fill="#D97706" stroke="#231B14" stroke-width="2"/>
+                  <!-- Chip burbuja superior central coronando el plato -->
+                  <circle cx="55" cy="36" r="15" fill="#FBBF24" stroke="#231B14" stroke-width="2"/>
+                  <!-- Cuenco de presentación en mesa -->
+                  <path d="M22 56C22 70 38 76 55 76C72 76 88 70 88 56H22Z" fill="#FAF6F0" stroke="#231B14" stroke-width="2"/>
+                </svg>
+              </div>
+              <!-- Cuerpo textual y controles del Paso 9 -->
+              <div class="cuerpo-paso">
+                <!-- Bloque superior con título y descripción del resultado final -->
+                <div>
+                  <!-- Cabecera del Paso 9 -->
+                  <div class="cabecera-paso">
+                    <!-- Título H3 de la operación final -->
+                    <h3 class="titulo-paso">Servir</h3>
+                  </div>
+                  <!-- Instrucción final destacando el resultado crujiente y sabroso sin freír en aceite -->
+                  <p class="texto-paso">Al finalizar el tiempo de horneado, se obtienen <strong>chips de papa burbuja crujientes, sabrosas y sin necesidad de freír en aceite</strong>. Déjalas reposar 2 minutos fuera del horno para que terminen de afianzar su crocancia y disfruta.</p>
+                </div>
+                <!-- Pie de la tarjeta del Paso 9 -->
+                <div class="pie-paso">
+                  <!-- Metadatos de cierre de receta -->
+                  <div class="etiquetas-meta-paso">
+                    <!-- Ficha de atributo saludable y sensorial -->
+                    <span class="ficha-meta">🥳 100% Crujientes y sin fritura</span>
+                  </div>
+                  <!-- Control interactivo para marcar la receta entera como finalizada -->
+                  <label class="etiqueta-paso-completado">
+                    <!-- Checkbox de estado del Paso 9 -->
+                    <input type="checkbox" class="casilla-paso">
+                    <!-- Texto de celebración de cierre -->
+                    <span>¡Receta terminada!</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+      <!-- Sección de referencia técnica con la tabla comparativa de los 6 lotes y las tarjetas de ciencia culinaria -->
+      <section id="tabla-maestra" class="seccion-tabla-escalamiento" aria-label="Tabla maestra de conversión proporcional">
+        <!-- Encabezado explicativo de la formulación porcentual -->
+        <div class="cabecera-seccion">
+          <!-- Título H2 de la tabla técnica -->
+          <h2>📊 Tabla Maestra de Escalamiento Proporcional</h2>
+          <!-- Explicación del porcentaje panadero aplicado a la papa -->
+          <p>La fila resaltada corresponde a la escala que tienes seleccionada arriba. Todas las opciones mantienen la proporción exacta de panadería/pastelería sobre el peso de la papa (<strong>100% papa : 6.67% mantequilla sin sal : 0.36% sal</strong>):</p>
+        </div>
+        <!-- Contenedor adaptable con soporte de desplazamiento horizontal en pantallas angostas -->
+        <div class="contenedor-tabla-adaptable">
+          <!-- Tabla técnica estructurada con font-variant-numeric: tabular-nums -->
+          <table class="tabla-escalamiento">
+            <!-- Cabecera de columnas de la tabla maestra -->
+            <thead>
+              <!-- Fila de títulos de columna -->
+              <tr>
+                <!-- Columna 1: Factor de escala y nombre del lote -->
+                <th>Escala / Lote</th>
+                <!-- Columna 2: Unidades y gramos de papa -->
+                <th>Papas (Unidades &amp; Peso)</th>
+                <!-- Columna 3: Gramos y cucharadas de mantequilla sin sal -->
+                <th>Mantequilla sin sal</th>
+                <!-- Columna 4: Fracción de cucharadita y gramos de sal fina -->
+                <th>Sal fina</th>
+                <!-- Columna 5: Volumen orientativo de agua de cocción -->
+                <th>Agua para hervir</th>
+                <!-- Columna 6: Parámetros constantes de horneado -->
+                <th>Horneado (Fijo)</th>
+              </tr>
+            </thead>
+            <!-- Cuerpo de datos con las 6 filas vinculadas al estado de los inputs radio -->
+            <tbody>
+              <!-- Fila 1: Lote 0.5x Individual (se ilumina cuando #escala-05 está marcado) -->
+              <tr class="fila-05">
+                <!-- Nombre y factor del lote 0.5x -->
+                <td><span class="pildora-proporcion">0.5x</span> Snack Individual</td>
+                <!-- Peso de papa para 0.5x -->
+                <td><strong>1.5 papas</strong> (210 g)</td>
+                <!-- Peso de mantequilla para 0.5x -->
+                <td><strong>14 g</strong> (1 cda)</td>
+                <!-- Medida de sal para 0.5x -->
+                <td><strong>1/8 cdta</strong> (~0.75 g)</td>
+                <!-- Agua para 0.5x -->
+                <td>Necesaria (~500 ml)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+              <!-- Fila 2: Lote 1x Receta Original Base (se ilumina por defecto cuando #escala-1 está marcado) -->
+              <tr class="fila-1">
+                <!-- Nombre y factor del lote original 1x -->
+                <td><span class="pildora-proporcion">1x</span> <strong>Receta Original Base</strong></td>
+                <!-- Peso exacto de papa de la receta base -->
+                <td><strong>3 papas</strong> (420 g)</td>
+                <!-- Peso exacto de mantequilla de la receta base -->
+                <td><strong>28 g</strong> (2 cdas)</td>
+                <!-- Medida exacta de sal de la receta base -->
+                <td><strong>1/4 cdta</strong> (~1.5 g)</td>
+                <!-- Agua para 1x -->
+                <td>Necesaria (~1 L)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+              <!-- Fila 3: Lote 1.5x Porción Mediana (se ilumina cuando #escala-15 está marcado) -->
+              <tr class="fila-15">
+                <!-- Nombre y factor del lote 1.5x -->
+                <td><span class="pildora-proporcion">1.5x</span> Porción Mediana</td>
+                <!-- Peso de papa para 1.5x -->
+                <td><strong>4.5 papas</strong> (630 g)</td>
+                <!-- Peso de mantequilla para 1.5x -->
+                <td><strong>42 g</strong> (3 cdas)</td>
+                <!-- Medida de sal para 1.5x -->
+                <td><strong>3/8 cdta</strong> (~2.25 g)</td>
+                <!-- Agua para 1.5x -->
+                <td>Necesaria (~1.5 L)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+              <!-- Fila 4: Lote 2x Doble Familiar (se ilumina cuando #escala-2 está marcado) -->
+              <tr class="fila-2">
+                <!-- Nombre y factor del lote 2x -->
+                <td><span class="pildora-proporcion">2x</span> Doble Familiar</td>
+                <!-- Peso de papa para 2x -->
+                <td><strong>6 papas</strong> (840 g)</td>
+                <!-- Peso de mantequilla para 2x -->
+                <td><strong>56 g</strong> (4 cdas)</td>
+                <!-- Medida de sal para 2x -->
+                <td><strong>1/2 cdta</strong> (~3 g)</td>
+                <!-- Agua para 2x -->
+                <td>Necesaria (~2 L)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+              <!-- Fila 5: Lote 2.38x Especial 1 Kilo Exacto (se ilumina cuando #escala-1kg está marcado) -->
+              <tr class="fila-1kg">
+                <!-- Nombre y factor del lote de 1 kilogramo -->
+                <td><span class="pildora-proporcion">2.38x</span> Especial 1 Kilo Exacto</td>
+                <!-- Peso de papa para 1 kilo redondo -->
+                <td><strong>~7 papas</strong> (1,000 g / 1 kg)</td>
+                <!-- Peso de mantequilla proporcional para 1 kilo -->
+                <td><strong>67 g</strong> (~4.5 cdas)</td>
+                <!-- Medida de sal proporcional para 1 kilo -->
+                <td><strong>1/2 cdta + pizca</strong> (~3.6 g)</td>
+                <!-- Agua para 1 kilo -->
+                <td>Necesaria (~2.4 L)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+              <!-- Fila 6: Lote 3x Triple Fiesta / Eventos (se ilumina cuando #escala-3 está marcado) -->
+              <tr class="fila-3">
+                <!-- Nombre y factor del lote triple 3x -->
+                <td><span class="pildora-proporcion">3x</span> Triple Fiesta / Eventos</td>
+                <!-- Peso de papa para 3x -->
+                <td><strong>9 papas</strong> (1,260 g)</td>
+                <!-- Peso de mantequilla para 3x -->
+                <td><strong>84 g</strong> (6 cdas)</td>
+                <!-- Medida de sal para 3x -->
+                <td><strong>3/4 cdta</strong> (~4.5 g)</td>
+                <!-- Agua para 3x -->
+                <td>Necesaria (~3 L)</td>
+                <!-- Parámetro de horno fijo -->
+                <td>170 °C • 40–45 min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Rejilla de 3 tarjetas con los fundamentos de ciencia culinaria detrás del suflado de la papa -->
+        <div class="rejilla-consejos">
+          <!-- Tarjeta 1: Física del tamizado por malla fina -->
+          <div class="tarjeta-consejo">
+            <!-- Numeración técnica 01 -->
+            <div class="icono-consejo">01</div>
+            <!-- Título H3 del primer principio -->
+            <h3>¿Por qué es obligatorio tamizar?</h3>
+            <!-- Explicación de la red elástica de almidón que atrapa el vapor -->
+            <p>Al pasar el puré por el colador (Paso 5), alineas los gránulos de almidón y eliminas micro-fibras. Esto crea una red elástica que atrapa el vapor de agua durante el horneado y hace que cada gota se infle como una burbuja.</p>
+          </div>
+          <!-- Tarjeta 2: Termodinámica del formato mini -->
+          <div class="tarjeta-consejo">
+            <!-- Numeración técnica 02 -->
+            <div class="icono-consejo">02</div>
+            <!-- Título H3 del segundo principio -->
+            <h3>El secreto del tamaño Mini</h3>
+            <!-- Explicación de la relación superficie-volumen durante el horneado a 170 °C -->
+            <p>Si formas porciones demasiado grandes, el centro retendrá humedad y quedará blando. Las gotas en <strong>tamaño mini</strong> (Paso 7) permiten que el calor a 170 °C deshidrate la corteza exterior mientras el vapor hincha el centro.</p>
+          </div>
+          <!-- Tarjeta 3: Gestión de bandejas al escalar -->
+          <div class="tarjeta-consejo">
+            <!-- Numeración técnica 03 -->
+            <div class="icono-consejo">03</div>
+            <!-- Título H3 del tercer principio -->
+            <h3>Escalamiento de bandejas</h3>
+            <!-- Explicación de la convección de aire caliente entre porciones -->
+            <p>Al duplicar o triplicar la receta, el tiempo y temperatura de horneado se mantienen en <strong>170 °C por 40–45 min</strong>, pero distribuye las porciones en varias bandejas para dejar espacio de circulación de aire entre cada mini burbuja.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Pie de página semántico alineado con el resto del Hub -->
+    <footer class="pie-pagina-principal">
+      <!-- Firma de autoría con enlace a la biografía en hub/dleonva.html -->
+      <span>Atelier Culinario &bull; Desarrollado por <strong><a href="../dleonva.html" class="enlace-autor-pie">David LV</a></strong> &bull; <time datetime="2026">2026</time></span>
+      <!-- Enlace secundario de retorno hacia hub/lab.html -->
+      <a href="../lab.html" class="enlace-retorno-laboratorio">&larr; Volver al Laboratorio</a>
+    </footer>
+  </div>
+<!-- Cierre del cuerpo del documento -->
+</body>
+<!-- Cierre de la etiqueta raíz HTML -->
+</html>
