@@ -10,6 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Define el título neutro que se muestra en la pestaña del navegador -->
 <title>Libro de Texto | Hub</title>
+<!-- Informa a navegadores y buscadores la ruta de la versión espejo en inglés -->
+<link rel="alternate" hreflang="en-US" href="./libro_texto-en.html">
 <!-- Vincula el logotipo vectorial del Hub como ícono de pestaña -->
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
 <!-- Abre la hoja de estilos nativa CSS3 autocontenida sin dependencias externas -->
@@ -80,6 +82,7 @@ color-scheme: light;
 --ancho-maximo-pagina: 1440px;
 /* Define la altura mínima de la barra superior principal */
 --alto-cabecera: 60px;
+--sombra-flotante: 0 8px 20px rgba(15, 23, 42, 0.12);
 /* Cierra la declaración de variables globales */
 }
 /* ========================================================================== */
@@ -467,6 +470,98 @@ display: none;
 border: 1px solid var(--borde-principal);
 /* Cierra la clase del botón móvil */
 }
+
+/* Contenedor relativo del desplegable nativo de idioma en la barra secundaria */
+.selector-idioma {
+/* Establece referencia de posicionamiento para el menú flotante */
+position: relative;
+/* Cierra el contenedor del selector de idioma */
+}
+/* Oculta el marcador nativo de summary en el botón de idioma */
+.boton-idioma {
+/* Elimina la viñeta de lista estándar */
+list-style: none;
+/* Cierra la limpieza del disparador de idioma */
+}
+/* Oculta el triángulo nativo en Safari y navegadores WebKit */
+.boton-idioma::-webkit-details-marker {
+/* Suprime el triángulo predeterminado del navegador */
+display: none;
+/* Cierra la regla WebKit */
+}
+/* Mantiene resaltado el botón de idioma mientras el desplegable está abierto */
+.selector-idioma[open] > .boton-idioma {
+/* Aplica el fondo azulado de estado activo */
+background-color: var(--fondo-resaltado);
+/* Cambia texto e ícono al acento primario */
+color: var(--acento-primario);
+/* Cierra el estado abierto */
+}
+/* Panel flotante que lista las traducciones disponibles */
+.panel-idioma {
+/* Posiciona el menú debajo del botón alineado al borde derecho */
+position: absolute;
+/* Separa el panel 6 píxeles del botón superior */
+top: calc(100% + 6px);
+/* Alinea al borde derecho para evitar desbordes en móvil */
+right: 0;
+/* Garantiza ancho suficiente para Español (CO) y English (US) */
+min-width: 170px;
+/* Aplica fondo sólido del tema activo */
+background-color: var(--fondo-principal);
+/* Enmarca el menú con el borde estructural */
+border: 1px solid var(--borde-principal);
+/* Redondea las esquinas */
+border-radius: var(--radio-medio);
+/* Eleva visualmente el menú sobre el documento */
+box-shadow: var(--sombra-flotante);
+/* Añade relleno interior */
+padding: 0.35rem;
+/* Asegura que flote sobre la cabecera y columnas */
+z-index: 60;
+/* Cierra el panel de idioma */
+}
+/* Estilo compartido para las opciones dentro del menú de idioma */
+.opcion-idioma {
+/* Alinea nombre de idioma y marca activa en fila */
+display: flex;
+/* Centra verticalmente */
+align-items: center;
+/* Empuja la marca de verificación al borde derecho */
+justify-content: space-between;
+/* Añade espacio táctil cómodo */
+padding: 0.45rem 0.65rem;
+/* Redondea suavemente cada fila */
+border-radius: var(--radio-pequeno);
+/* Quita subrayado a los enlaces */
+text-decoration: none;
+/* Usa color de texto principal */
+color: var(--texto-principal);
+/* Define tamaño legible compacto */
+font-size: 0.84rem;
+/* Impide saltos de línea */
+white-space: nowrap;
+/* Cierra el estilo de opción de idioma */
+}
+/* Resalta el enlace hacia el idioma alterno al pasar el puntero */
+a.opcion-idioma:hover {
+/* Aplica fondo azulado suave */
+background-color: var(--fondo-resaltado);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Cierra el estado hover */
+}
+/* Destaca la opción correspondiente al idioma que se está leyendo */
+.opcion-idioma-activa {
+/* Fondo azulado suave indicador de idioma actual */
+background-color: var(--fondo-resaltado);
+/* Texto en acento primario */
+color: var(--acento-primario);
+/* Peso seminegrita */
+font-weight: 600;
+/* Cierra el estilo de opción activa */
+}
+
 /* ========================================================================== */
 /* (6) LÓGICA INTERACTIVA EN PURO CSS (:checked / ~)                          */
 /* ========================================================================== */
@@ -476,6 +571,7 @@ body:has(#interruptor-tema:checked) {
 color-scheme: dark;
 /* Evita destellos blancos en los márgenes de rebote */
 background-color: #1b1b1b;
+--sombra-flotante: 0 10px 24px rgba(0, 0, 0, 0.45);
 /* Cierra la regla de respaldo en body */
 }
 /* Redefine todas las variables de color cuando el interruptor de tema está activo */
@@ -1428,7 +1524,7 @@ break-inside: avoid;
 <!-- Ruta jerárquica sincronizada en puro CSS con el documento activo -->
 <nav class="migas-de-pan" aria-label="Ruta de navegación">
 <!-- Primer nivel de la ruta -->
-<span>Referencia</span>
+<span>Libro de Texto</span>
 <!-- Separador visual oculto para lectores de pantalla -->
 <span aria-hidden="true">&rsaquo;</span>
 <!-- Token visible cuando el Documento 01 está activo -->
@@ -1469,6 +1565,32 @@ break-inside: avoid;
 </label>
 <!-- Cierra los controles secundarios -->
 </div>
+<!-- Selector desplegable de idioma con ícono vectorial estilo MDN -->
+<details class="selector-idioma">
+<!-- Botón visible que muestra el idioma actualmente activo -->
+<summary class="boton-control-barra boton-idioma" title="Cambiar idioma">
+<!-- Ícono SVG de traducción (caracteres 文 y A) adaptado al color del tema -->
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" class="icono-vectorial" aria-hidden="true">
+<!-- Trazos geométricos del carácter 文 -->
+<path d="M7.5 2.5V5M2 5H13M10.5 5C9.8 8.8 7.6 11.8 3.5 14M5.5 7.5C7 10 9.2 12 12 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Trazos geométricos de la letra A -->
+<path d="M13 21L17 11L21 21M14.2 18H19.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Cierra el ícono de idioma -->
+</svg>
+<!-- Etiqueta del idioma activo -->
+<span>Español (CO)</span>
+<!-- Cierra el disparador del menú -->
+</summary>
+<!-- Menú desplegable con los idiomas disponibles -->
+<div class="panel-idioma" role="menu">
+<!-- Idioma activo marcado con verificación -->
+<span class="opcion-idioma opcion-idioma-activa" aria-current="true"><span>Español (CO)</span><span aria-hidden="true">&#10003;</span></span>
+<!-- Enlace hacia la versión espejo completa en inglés -->
+<a href="./libro_texto-en.html" class="opcion-idioma" lang="en-US" hreflang="en-US">English (US)</a>
+<!-- Cierra el menú desplegable -->
+</div>
+<!-- Cierra el selector de idioma -->
+</details>
 <!-- Cierra el contenedor secundario -->
 </div>
 <!-- Cierra la barra secundaria -->
@@ -1653,7 +1775,7 @@ break-inside: avoid;
 <!-- Columna 1: identificación del espacio -->
 <div>
 <!-- Encabezado de columna -->
-<h3 class="titulo-columna-pie">Referencia</h3>
+<h3 class="titulo-columna-pie">Libro de Texto</h3>
 <!-- Espacio reservado para descripción breve propia -->
 <p class="descripcion-pie">Documentación técnica personal.</p>
 <!-- Cierra la columna 1 -->
@@ -1686,6 +1808,7 @@ break-inside: avoid;
 <li><label for="interruptor-tema" class="enlace-pie">Alternar tema</label></li>
 <!-- Regreso al inicio del documento -->
 <li><a href="#inicio-documento" class="enlace-pie">Volver arriba &uarr;</a></li>
+<li><a href="./libro_texto-en.html" class="enlace-pie" lang="en-US" hreflang="en-US">English (US)</a></li>
 <!-- Cierra la lista de navegación -->
 </ul>
 <!-- Cierra la columna 3 -->
