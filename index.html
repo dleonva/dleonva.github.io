@@ -16,7 +16,19 @@
 </head>
 
 <body>
+
+   <body>
+<body>
+    <!-- Controles radio en puro CSS para alternar entre los 5 fondos del lienzo -->
+    <input type="radio" name="fondo-reticula" id="reticula-cuadricula" class="estado-oculto" checked>
+    <input type="radio" name="fondo-reticula" id="reticula-pequena" class="estado-oculto">
+    <input type="radio" name="fondo-reticula" id="reticula-puntos" class="estado-oculto">
+    <input type="radio" name="fondo-reticula" id="reticula-puntos-pequenos" class="estado-oculto">
+    <input type="radio" name="fondo-reticula" id="reticula-lisa" class="estado-oculto">
+
     <!-- 1. CABECERA SUPERIOR (Contenedor de la Navbar) -->
+
+   <!-- 1. CABECERA SUPERIOR (Contenedor de la Navbar) -->
      <header>
 
         <!-- Barra de navegación principal -->
@@ -25,9 +37,60 @@
              <a href="./index.html" class="brand">Constructora Alfabeto</a>
 
         <!-- Lista de navegación -->
-         <ul>
+<!-- Lista de navegación y control de retícula -->
+<!-- Lista de navegación y selector minimalista de fondo -->
+        <ul>
+            <!-- Enlace hacia el Hub personal -->
             <li><a href="./hub/index.html">Nosotros</a></li>
-         </ul>
+            <!-- Cápsula segmentada de 4 modos de fondo en puro CSS -->
+            <li>
+                <!-- Agrupador accesible para los cuatro interruptores visuales -->
+                <div class="selector-reticula" role="group" aria-label="Estilo de fondo">
+                    <!-- Opción 1: Cuadrícula estándar de 40x40px -->
+                    <label for="reticula-cuadricula" class="opcion-reticula" title="Cuadrícula (40 px)" aria-label="Cuadrícula 40 píxeles">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                            <path d="M5.5 2V14M10.5 2V14M2 5.5H14M2 10.5H14" />
+                        </svg>
+                    </label>
+                    <!-- Opción 2: Cuadrícula pequeña de 20x20px -->
+                    <label for="reticula-pequena" class="opcion-reticula" title="Cuadrícula pequeña (20 px)" aria-label="Cuadrícula pequeña 20 píxeles">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                            <path d="M4 2V14M8 2V14M12 2V14M2 4H14M2 8H14M2 12H14" />
+                        </svg>
+                    </label>
+                    <!-- Opción 3: Puntos separados igual que la cuadrícula (40x40px) -->
+                    <label for="reticula-puntos" class="opcion-reticula" title="Puntos (40 px)" aria-label="Puntos separados 40 píxeles">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <circle cx="4.5" cy="4.5" r="1.5" />
+                            <circle cx="11.5" cy="4.5" r="1.5" />
+                            <circle cx="4.5" cy="11.5" r="1.5" />
+                            <circle cx="11.5" cy="11.5" r="1.5" />
+                        </svg>
+                    </label>
+                    <!-- Opción 4: Puntos Bullet Journal (20x20px) alineados con los cruces -->
+                    <label for="reticula-puntos-pequenos" class="opcion-reticula" title="Puntos Bullet Journal (20 px)" aria-label="Puntos pequeños 20 píxeles">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <circle cx="3" cy="3" r="1.25" />
+                            <circle cx="8" cy="3" r="1.25" />
+                            <circle cx="13" cy="3" r="1.25" />
+                            <circle cx="3" cy="8" r="1.25" />
+                            <circle cx="8" cy="8" r="1.25" />
+                            <circle cx="13" cy="8" r="1.25" />
+                            <circle cx="3" cy="13" r="1.25" />
+                            <circle cx="8" cy="13" r="1.25" />
+                            <circle cx="13" cy="13" r="1.25" />
+                        </svg>
+                    </label>
+                    
+                    <!-- Opción 4: Fondo claro liso sin retícula -->
+                    <label for="reticula-lisa" class="opcion-reticula" title="Fondo liso claro" aria-label="Fondo claro sin retícula">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" />
+                        </svg>
+                    </label>
+                </div>
+            </li>
+        </ul>
 
          </nav>
 

@@ -49,6 +49,12 @@
 
     /* Naranja capybara */
     --texto-capibara: #b8860b;
+
+    /* Gris pizarra suave para que los puntos del Bullet Journal sean nítidos sin recargar el fondo */
+    --punto-cuadricula: #cbd5e1;
+
+    /* Fondo claro sin retícula (cámbialo por #fcfcfd si lo quieres más cerca del blanco puro) */
+    --fondo-liso: #f8fafc;
 }
 
 
@@ -106,7 +112,11 @@ main {
 /* Estilo del título principal h1 */
 h1 {
     /* Tamaño de 3rem (48px) */
-    font-size: 3rem;
+    /* font-size: 3rem; */
+    /* Escala fluida entre 2rem (32px en móvil) y 3rem (48px en monitor) */
+    font-size: clamp(2rem, 5vw, 3rem);
+    /* Interlineado firme propio de titulares grandes */
+    line-height: 1.15;
     /* Peso tipográfico extra negrita */
     font-weight: 800;
     /* Color azul oscuro profundo */
@@ -158,6 +168,8 @@ header {
     -webkit-backdrop-filter: blur(8px); 
     /* Borde inferior estructural de 1 píxel */
     border-bottom: 1px solid var(--linea-cuadricula);
+    /* Garantiza que la barra fija permanezca por encima de cualquier contenido futuro */
+    z-index: 100;
 }
 
 
@@ -203,6 +215,8 @@ header nav ul {
     display: flex;
     /* Espacio de 2rem (32px) entre cada opción del menú */
     gap: 2rem;
+    /* Alinea verticalmente el enlace de texto y la píldora del interruptor */
+    align-items: center;
 }
 
 /*  Estilo de cada hipervínculo dentro de la barra */
@@ -233,6 +247,137 @@ header nav ul a:hover {
    6. SISTEMA DE PESTAÑAS Y SECCIONES
    ========================================================================== */
 
+/* ==========================================================================
+   6. SISTEMA DE PESTAÑAS Y SECCIONES
+   ========================================================================== */
+
+/* Oculta los controles radio fijándolos al viewport para evitar saltos de scroll */
+.estado-oculto {
+    /* Fija los inputs a la ventana gráfica */
+    position: fixed;
+    /* Coordenada superior fija */
+    top: 0;
+    /* Coordenada izquierda fija */
+    left: 0;
+    /* Transparencia total conservando accesibilidad por teclado */
+    opacity: 0;
+    /* Impide que intercepten eventos del puntero */
+    pointer-events: none;
+}
+
+/* Modo 2: Cuadrícula pequeña (submódulo exacto de 20x20px) */
+body:has(#reticula-pequena:checked) {
+    /* Líneas ortogonales de 1px con la misma tinta suave */
+    background-image:
+        linear-gradient(var(--linea-cuadricula) 1px, transparent 1px),
+        linear-gradient(90deg, var(--linea-cuadricula) 1px, transparent 1px);
+    /* Fija el submódulo en 20x20 píxeles */
+    background-size: 20px 20px;
+    /* Mantiene el mismo origen 0,0 que la cuadrícula de 40px */
+    background-position: 0 0;
+}
+
+/* Modo 3: Puntos amplios (40x40px) alineados exactamente con los cruces de la cuadrícula */
+body:has(#reticula-puntos:checked) {
+    /* Puntos circulares centrados en la celda con suavizado antialiasing */
+    background-image: radial-gradient(circle, var(--punto-cuadricula) 1.35px, transparent 1.6px);
+    /* Misma separación de 40x40 píxeles que la cuadrícula base */
+    background-size: 40px 40px;
+    /* Desplaza medio módulo + 0.5px para centrar el punto sobre el cruce de las líneas de 1px */
+    background-position: 20.5px 20.5px;
+}
+
+/* Modo 4: Puntos Bullet Journal (20x20px) alineados con ambas cuadrículas */
+body:has(#reticula-puntos-pequenos:checked) {
+    /* Puntos circulares más finos con suavizado de 0.2px */
+    background-image: radial-gradient(circle, var(--punto-cuadricula) 1.25px, transparent 1.45px);
+    /* Módulo clásico de 20x20 píxeles (~5mm físicos) */
+    background-size: 20px 20px;
+    /* Desplaza medio módulo + 0.5px para coincidir con todos los cruces de 20px y 40px */
+    background-position: 10.5px 10.5px;
+}
+
+/* Modo 5: Fondo claro liso sin retícula */
+body:has(#reticula-lisa:checked) {
+    /* Aplica el tono claro elegido en :root */
+    background-color: var(--fondo-liso);
+    /* Elimina cualquier trama geométrica de fondo */
+    background-image: none;
+}
+
+/* Cápsula segmentada minimalista que agrupa los 5 botones de ícono */
+.selector-reticula {
+    /* Alinea los 5 botones en fila compacta */
+    display: inline-flex;
+    /* Centra verticalmente los íconos */
+    align-items: center;
+    /* Fondo suave que enmarca el grupo */
+    background-color: var(--fondo-principal);
+    /* Borde fino estructural */
+    border: 1px solid var(--linea-cuadricula);
+    /* Forma de píldora continua */
+    border-radius: 999px;
+    /* Relleno interior mínimo de interruptor segmentado */
+    padding: 0.18rem;
+    /* Separación sutil entre botones */
+    gap: 0.15rem;
+}
+
+/* Cada botón individual dentro de la cápsula */
+.opcion-reticula {
+    /* Puntero de mano interactivo */
+    cursor: pointer;
+    /* Evita selección accidental */
+    user-select: none;
+    /* Centra el SVG dentro de un área táctil cuadrada */
+    display: inline-flex;
+    /* Centrado horizontal */
+    justify-content: center;
+    /* Centrado vertical */
+    align-items: center;
+    /* Ancho cómodo de 28px */
+    width: 28px;
+    /* Alto cómodo de 28px */
+    height: 28px;
+    /* Esquinas redondeadas en círculo */
+    border-radius: 999px;
+    /* Color secundario discreto en reposo */
+    color: var(--texto-secundario);
+    /* Transición suave al cambiar de estado */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Realce sutil al pasar el cursor sobre una opción inactiva */
+.opcion-reticula:hover {
+    /* Fondo blanco limpio */
+    background-color: var(--fondo-blanco);
+    /* Color de acento corporativo */
+    color: var(--azul-marca);
+}
+
+/* Resalta con alto contraste el botón correspondiente al fondo activo */
+#reticula-cuadricula:checked ~ header label[for="reticula-cuadricula"],
+#reticula-pequena:checked ~ header label[for="reticula-pequena"],
+#reticula-puntos:checked ~ header label[for="reticula-puntos"],
+#reticula-puntos-pequenos:checked ~ header label[for="reticula-puntos-pequenos"],
+#reticula-lisa:checked ~ header label[for="reticula-lisa"] {
+    /* Fondo azul pizarra nocturno coherente con la marca */
+    background-color: var(--fondo-oscuro);
+    /* Ícono blanco puro */
+    color: var(--fondo-blanco);
+}
+
+/* Anillo de enfoque visible para navegación por teclado (Tab + flechas) */
+#reticula-cuadricula:focus-visible ~ header label[for="reticula-cuadricula"],
+#reticula-pequena:focus-visible ~ header label[for="reticula-pequena"],
+#reticula-puntos:focus-visible ~ header label[for="reticula-puntos"],
+#reticula-puntos-pequenos:focus-visible ~ header label[for="reticula-puntos-pequenos"],
+#reticula-lisa:focus-visible ~ header label[for="reticula-lisa"] {
+    /* Anillo azul accesible */
+    outline: 2px solid var(--azul-marca);
+    /* Separación del borde */
+    outline-offset: 2px;
+}
 
 /* ==========================================================================
    7. ESCENARIO 3D DEL LOGOTIPO ANIMADO (GSAP)
@@ -264,6 +409,13 @@ footer {
     padding: 1.75rem 1.5rem; 
     /* Tamaño de fuente compacto de 0.88rem */
     font-size: 0.88rem;
+    
+}
+
+/* Añade respiro vertical entre la firma legal y el enlace al Hub personal */
+footer p + p {
+    /* Separación discreta de 8px */
+    margin-top: 0.5rem;
 }
 
 /*  Estilo de cada hipervínculo dentro del pie de página */
@@ -292,3 +444,52 @@ footer a:hover {
 /* ==========================================================================
    10. ADAPTABILIDAD A CELULARES Y TABLETS (MEDIA QUERIES)
    ========================================================================== */
+
+/* Ajustes responsivos para celulares menores a 640px */
+@media (max-width: 640px) {
+    /* Permite ajuste limpio de la barra superior sin recortes laterales */
+    header nav {
+        /* Libera la altura fija por si una pantalla muy angosta requiere dos filas */
+        height: auto;
+        /* Altura mínima cómoda en móvil */
+        min-height: 64px;
+        /* Relleno interno compacto */
+        padding: 0.65rem 1rem;
+        /* Permite envoltura de seguridad en anchos mínimos (320px) */
+        flex-wrap: wrap;
+        /* Separación mínima entre marca y controles */
+        gap: 0.65rem;
+    }
+
+    /* Reduce levemente el nombre de marca para mantener una sola línea en iPhone */
+    header nav .brand {
+        /* Baja de 1.2rem a 1rem */
+        font-size: 1rem;
+    }
+
+    /* Compacta la separación entre "Nosotros" y el botón de retícula */
+    header nav ul {
+        /* Reduce de 2rem a 0.9rem */
+        gap: 0.9rem;
+    }
+
+    /* Compacta levemente los 4 botones de retícula en pantallas angostas */
+    .opcion-reticula {
+        /* Ajusta a 26x26px para mantener una sola fila en iPhone */
+        width: 26px;
+        /* Alto proporcional */
+        height: 26px;
+    }
+
+    /* Ajusta el relleno vertical del área principal en móvil */
+    main {
+        /* Reduce de 5rem a 3rem arriba y abajo */
+        padding: 3rem 1rem;
+    }
+
+    /* Despeja la barra inferior flotante de Safari iOS */
+    footer {
+        /* Reserva espacio inferior táctil */
+        padding-bottom: 4.5rem;
+    }
+}
