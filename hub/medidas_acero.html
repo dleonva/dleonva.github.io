@@ -1,0 +1,3050 @@
+<!-- Declara el estándar HTML5 para activar el modo de renderizado moderno -->
+<!DOCTYPE html>
+<!-- Define el idioma principal del documento en español para accesibilidad y motores de búsqueda -->
+<html lang="es">
+<!-- Contiene los metadatos técnicos, el favicon, el título y la hoja de estilos embebida -->
+<head>
+  <!-- Declara la codificación UTF-8 para renderizar tildes, símbolos matemáticos y fracciones -->
+  <meta charset="UTF-8">
+  <!-- Configura el área visible adaptable a pantallas móviles, tabletas y monitores -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Establece el título descriptivo que aparece en la pestaña del navegador y al imprimir -->
+  <title>Medidas en Estructura Metálica — Pulgadas, Milímetros y Calibres</title>
+  <!-- Reutiliza el logotipo vectorial del Hub alojado en la misma carpeta hub -->
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <!-- Abre el bloque de estilos CSS3 nativo autocontenido sin dependencias externas -->
+  <style>
+    /* ========================================================================== */
+    /* (1) SELECTOR UNIVERSAL RESET (* con box-sizing: border-box)                */
+    /* ========================================================================== */
+    /* Selecciona todos los elementos y pseudoelementos para normalizar el modelo de caja */
+    *, *::before, *::after {
+      /* Incluye bordes y rellenos dentro del ancho y alto calculados para evitar desbordes */
+      box-sizing: border-box;
+      /* Elimina márgenes predeterminados del navegador para controlar el espaciado con precisión */
+      margin: 0;
+      /* Elimina rellenos predeterminados para partir de una base uniforme */
+      padding: 0;
+    /* Cierra la regla del selector universal de reinicio */
+    }
+
+    /* ========================================================================== */
+    /* (2) VARIABLES GLOBALES (:root)                                             */
+    /* ========================================================================== */
+    /* Define el sistema de diseño base en el elemento raíz mediante propiedades personalizadas */
+    :root {
+      /* Indica a controles nativos y barras de desplazamiento que operen en esquema claro */
+      color-scheme: light;
+      /* Define el color de fondo principal estilo papel técnico de ingeniería */
+      --fondo-principal: #f4f6f9;
+      /* Define el color de superficie elevada para tarjetas y paneles */
+      --fondo-tarjeta: #ffffff;
+      /* Define el color de fondo sutil para cabeceras secundarias y marcos de diagramas */
+      --fondo-suave: #eaf0f6;
+      /* Define el color de relleno neutro para el cuerpo metálico de la regla SVG */
+      --fondo-regla: #e2e8f0;
+      /* Define el color de las líneas de la cuadrícula técnica de fondo */
+      --linea-cuadricula: rgba(30, 58, 95, 0.06);
+      /* Define el color de borde estructural para tarjetas, tablas y separadores */
+      --borde-tecnico: #cbd5e1;
+      /* Define el color principal de tipografía de alto contraste para lectura prolongada */
+      --texto-oscuro: #0f172a;
+      /* Define el color secundario para subtítulos, notas y cotas menores */
+      --texto-secundario: #475569;
+      /* Define el azul acero estructural para acentos principales y enlaces */
+      --acento-acero: #1d4ed8;
+      /* Define el tono azul acero oscuro para estados interactivos y bordes de foco */
+      --acento-acero-oscuro: #1e3a8a;
+      /* Define el fondo azul traslúcido para resaltar filas y botones activos */
+      --acento-acero-suave: rgba(29, 78, 216, 0.10);
+      /* Define el color ámbar de obra para resaltar reglas clave y valores críticos */
+      --acento-obra: #b45309;
+      /* Define el fondo ámbar traslúcido para avisos y etiquetas de referencia */
+      --acento-obra-suave: rgba(217, 119, 6, 0.13);
+      /* Define el color rojo técnico para advertencias sobre trampas de obra */
+      --acento-alerta: #b91c1c;
+      /* Define el fondo rojo suave para bloques de prevención de errores costosos */
+      --acento-alerta-suave: rgba(185, 28, 28, 0.09);
+      /* Define el color verde verificación para la lista de chequeo de recibo */
+      --acento-verificado: #047857;
+      /* Define el fondo verde suave para ítems comprobados en obra */
+      --acento-verificado-suave: rgba(4, 120, 87, 0.11);
+      /* Define la familia tipográfica sans-serif nativa del sistema para legibilidad limpia */
+      --fuente-principal: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      /* Define la familia monoespaciada nativa para cifras, milímetros y fracciones exactas */
+      --fuente-tecnica: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      /* Define el radio de esquina estándar para mantener consistencia geométrica */
+      --radio-borde: 10px;
+      /* Define una sombra sutil de elevación para dar jerarquía visual a las tarjetas */
+      --sombra-tarjeta: 0 4px 14px rgba(15, 23, 42, 0.06);
+      /* Define el ancho máximo del contenido centrado para comodidad de lectura */
+      --ancho-maximo: 1120px;
+    /* Cierra la declaración de variables globales del tema claro */
+    }
+
+    /* ========================================================================== */
+    /* (3) ELEMENTOS BASE (html, body)                                            */
+    /* ========================================================================== */
+    /* Configura el desplazamiento suave y el tamaño base de fuente en el documento */
+    html {
+      /* Activa el desplazamiento fluido al hacer clic en anclas de navegación internas */
+      scroll-behavior: smooth;
+      /* Establece la base tipográfica estándar de 16px para unidades relativas rem */
+      font-size: 16px;
+    /* Cierra la configuración base del elemento html */
+    }
+
+    /* Estiliza el cuerpo principal aplicando tipografía, contraste y comportamiento base */
+    body {
+      /* Aplica la familia tipográfica sans-serif definida en las variables globales */
+      font-family: var(--fuente-principal);
+      /* Define la altura de línea óptima para lectura técnica sin fatiga visual */
+      line-height: 1.6;
+      /* Asigna el color de texto oscuro predeterminado */
+      color: var(--texto-oscuro);
+      /* Asigna el color de fondo principal antes de aplicar la envoltura temática */
+      background-color: var(--fondo-principal);
+      /* Previene desplazamientos horizontales accidentales en pantallas estrechas */
+      overflow-x: hidden;
+    /* Cierra la configuración base del cuerpo del documento */
+    }
+
+    /* Define estilos coherentes para códigos técnicos embebidos en párrafos */
+    code {
+      /* Usa tipografía monoespaciada para distinguir medidas y normas dentro del texto */
+      font-family: var(--fuente-tecnica);
+      /* Reduce ligeramente el tamaño para equilibrar el peso óptico con el texto normal */
+      font-size: 0.9em;
+      /* Aplica un fondo sutil tipo etiqueta técnica alrededor de la medida */
+      background-color: var(--fondo-suave);
+      /* Añade un borde fino para enmarcar el valor nominal */
+      border: 1px solid var(--borde-tecnico);
+      /* Agrega aire interno horizontal y vertical alrededor del texto técnico */
+      padding: 0.1rem 0.38rem;
+      /* Redondea sutilmente las esquinas del recuadro técnico */
+      border-radius: 5px;
+      /* Fuerza cifras tabulares para que números y fracciones mantengan ancho uniforme */
+      font-variant-numeric: tabular-nums;
+    /* Cierra los estilos de etiquetas de código técnico */
+    }
+
+    /* ========================================================================== */
+    /* (4) CONTENEDORES Y SISTEMA DE REJILLAS (Flexbox y CSS Grid)                */
+    /* ========================================================================== */
+    /* Estiliza la envoltura principal que hereda las variables del tema claro u oscuro */
+    .envoltura-aplicacion {
+      /* Garantiza que el fondo cubra al menos toda la altura de la ventana */
+      min-height: 100vh;
+      /* Apila cabecera, contenido principal y pie de página verticalmente */
+      display: flex;
+      /* Define dirección en columna para anclar el pie abajo */
+      flex-direction: column;
+      /* Aplica el color base de fondo según el modo activo */
+      background-color: var(--fondo-principal);
+      /* Dibuja una retícula milimetrada en CSS puro usando gradientes lineales repetidos */
+      background-image: linear-gradient(to right, var(--linea-cuadricula) 1px, transparent 1px), linear-gradient(to bottom, var(--linea-cuadricula) 1px, transparent 1px);
+      /* Define un paso modular de 24px por 24px para la retícula de plano técnico */
+      background-size: 24px 24px;
+      /* Aplica el color de texto acorde al tema claro u oscuro activo */
+      color: var(--texto-oscuro);
+      /* Suaviza la transición visual al alternar entre modo claro y modo taller oscuro */
+      transition: background-color 0.25s ease, color 0.25s ease;
+    /* Cierra la envoltura global de la aplicación */
+    }
+
+    /* Centra el contenido principal y limita el ancho máximo con márgenes laterales */
+    .contenedor-principal {
+      /* Absorbe el espacio vertical sobrante para mantener el pie en el borde inferior */
+      flex: 1;
+      /* Limita el ancho al máximo definido en las variables de diseño */
+      max-width: var(--ancho-maximo);
+      /* Ocupa el cien por ciento disponible en pantallas más estrechas */
+      width: 100%;
+      /* Centra horizontalmente el bloque dentro del viewport */
+      margin: 0 auto;
+      /* Añade relleno respirable alrededor del contenido principal */
+      padding: 1.5rem 1.25rem 3.5rem;
+    /* Cierra el contenedor principal centrado */
+    }
+
+    /* Organiza las secciones técnicas con separación vertical constante */
+    .bloque-seccion {
+      /* Genera espacio superior para separar visualmente cada gran tema */
+      margin-top: 2.5rem;
+      /* Compensa la altura de la barra fija al navegar por enlaces ancla */
+      scroll-margin-top: 5.5rem;
+    /* Cierra el bloque espaciador de sección */
+    }
+
+    /* Crea una rejilla adaptable de dos columnas para tarjetas comparativas */
+    .rejilla-dos-columnas {
+      /* Activa el motor de diseño CSS Grid para alineación bidimensional */
+      display: grid;
+      /* Distribuye columnas automáticamente con un ancho mínimo seguro de 300px */
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      /* Establece la separación uniforme entre tarjetas en filas y columnas */
+      gap: 1.25rem;
+    /* Cierra la rejilla adaptable de dos columnas */
+    }
+
+    /* Crea una rejilla compacta de tarjetas rápidas para la regla de octavos */
+    .rejilla-unidades-base {
+      /* Activa CSS Grid para distribuir los cinco valores clave de memoria */
+      display: grid;
+      /* Ajusta las columnas dinámicamente según el espacio horizontal disponible */
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      /* Separa uniformemente cada ficha numérica */
+      gap: 0.9rem;
+      /* Añade separación superior respecto al texto introductorio */
+      margin-top: 1.1rem;
+    /* Cierra la rejilla de unidades base */
+    }
+
+    /* Organiza conjuntos de botones o insignias en fila adaptable con salto automático */
+    .fila-controles {
+      /* Activa Flexbox para alinear controles en una banda horizontal */
+      display: flex;
+      /* Permite que los botones salten de línea limpiamente en móviles */
+      flex-wrap: wrap;
+      /* Define un espaciado consistente entre botones de filtro o selección */
+      gap: 0.55rem;
+      /* Alinea verticalmente el texto y los íconos dentro de la fila */
+      align-items: center;
+    /* Cierra la fila flexible de controles */
+    }
+
+    /* Añade separación superior uniforme a las barras de filtros de tablas sin usar estilos inline */
+    .barra-filtros {
+      /* Separa los botones de filtro respecto al bloque superior */
+      margin-top: 0.95rem;
+    /* Cierra la regla de margen de barras de filtros */
+    }
+
+    /* ========================================================================== */
+    /* (5) CABECERA Y NAVEGACIÓN                                                  */
+    /* ========================================================================== */
+    /* Fija la barra superior de retorno y navegación técnica en la parte alta */
+    .barra-superior {
+      /* Mantiene la barra visible mientras el usuario consulta las tablas extensas */
+      position: sticky;
+      /* Ancla la barra al borde superior exacto de la ventana */
+      top: 0;
+      /* Asegura que la barra permanezca por encima de tarjetas y tablas al desplazarse */
+      z-index: 40;
+      /* Usa el color de tarjeta para contrastar sobre la cuadrícula de fondo */
+      background-color: var(--fondo-tarjeta);
+      /* Traza una línea inferior técnica que delimita la zona de navegación */
+      border-bottom: 1px solid var(--borde-tecnico);
+      /* Aplica una sombra discreta para separar la barra del contenido desplazable */
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    /* Cierra el estilo de la barra superior fija */
+    }
+
+    /* Alinea los elementos internos de la barra superior respetando el ancho máximo */
+    .barra-superior-interna {
+      /* Limita el ancho al mismo eje visual del contenedor principal */
+      max-width: var(--ancho-maximo);
+      /* Centra la barra interna horizontalmente */
+      margin: 0 auto;
+      /* Añade relleno compacto y equilibrado para escritorio y táctil */
+      padding: 0.7rem 1.25rem;
+      /* Usa Flexbox para separar el retorno, los enlaces y el selector de tema */
+      display: flex;
+      /* Permite envolver controles ordenadamente si la pantalla es muy pequeña */
+      flex-wrap: wrap;
+      /* Distribuye el espacio entre los extremos izquierdo y derecho */
+      justify-content: space-between;
+      /* Centra verticalmente todos los ítems de la barra */
+      align-items: center;
+      /* Mantiene separación mínima cuando los elementos se acercan */
+      gap: 0.75rem;
+    /* Cierra el contenedor interno de la barra superior */
+    }
+
+    /* Estiliza el enlace de retorno hacia el laboratorio principal */
+    .enlace-retorno {
+      /* Presenta el enlace como un botón táctil compacto en línea */
+      display: inline-flex;
+      /* Centra verticalmente la flecha y el texto del enlace */
+      align-items: center;
+      /* Remueve el subrayado predeterminado para darle aspecto de control técnico */
+      text-decoration: none;
+      /* Resalta la acción principal con el tono azul acero */
+      color: var(--acento-acero);
+      /* Usa peso seminegrita para rápida identificación en la barra superior */
+      font-weight: 700;
+      /* Ajusta el tamaño tipográfico para mantener jerarquía limpia */
+      font-size: 0.92rem;
+      /* Aplica relleno suficiente para un toque cómodo en pantallas móviles */
+      padding: 0.45rem 0.85rem;
+      /* Enmarca el botón de retorno con el color de acento suave */
+      border: 1px solid var(--acento-acero);
+      /* Redondea las esquinas de forma consistente con el sistema visual */
+      border-radius: 8px;
+      /* Añade fondo sutil para diferenciarlo de los enlaces de sección */
+      background-color: var(--acento-acero-suave);
+      /* Suaviza el cambio de color al interactuar con el enlace */
+      transition: background-color 0.2s ease, color 0.2s ease;
+    /* Cierra los estilos del enlace de retorno */
+    }
+
+    /* Invierte el contraste del enlace de retorno al pasar el cursor o enfocarlo */
+    .enlace-retorno:hover, .enlace-retorno:focus-visible {
+      /* Rellena el fondo con azul acero sólido para retroalimentación clara */
+      background-color: var(--acento-acero);
+      /* Cambia el texto a blanco puro para máximo contraste */
+      color: #ffffff;
+      /* Dibuja un contorno visible accesible al navegar con teclado */
+      outline: 2px solid var(--acento-acero-oscuro);
+      /* Separa ligeramente el contorno de enfoque del borde del botón */
+      outline-offset: 2px;
+    /* Cierra el estado interactivo del enlace de retorno */
+    }
+
+    /* Agrupa los enlaces de salto rápido hacia cada sección de la guía */
+    .menu-anclas {
+      /* Alinea los enlaces de sección horizontalmente */
+      display: flex;
+      /* Permite envolver enlaces en pantallas medianas sin desbordar */
+      flex-wrap: wrap;
+      /* Espacia cada enlace para evitar clics accidentales */
+      gap: 0.4rem;
+    /* Cierra el menú de anclas rápidas */
+    }
+
+    /* Estiliza cada enlace interno hacia las tablas y secciones clave */
+    .enlace-seccion {
+      /* Quita el subrayado tradicional para un aspecto de pestaña ligera */
+      text-decoration: none;
+      /* Usa texto secundario para no competir visualmente con el enlace de retorno */
+      color: var(--texto-secundario);
+      /* Define un tamaño legible y compacto para la barra */
+      font-size: 0.86rem;
+      /* Aplica peso medio para claridad sobre fondo claro u oscuro */
+      font-weight: 600;
+      /* Agrega área táctil cómoda alrededor de cada enlace */
+      padding: 0.4rem 0.65rem;
+      /* Redondea el fondo que aparece al pasar el puntero */
+      border-radius: 7px;
+      /* Suaviza el cambio de estado al pasar el cursor */
+      transition: background-color 0.2s ease, color 0.2s ease;
+    /* Cierra los estilos del enlace de sección */
+    }
+
+    /* Destaca el enlace de sección cuando el usuario lo señala o enfoca */
+    .enlace-seccion:hover, .enlace-seccion:focus-visible {
+      /* Aplica fondo azul traslúcido como pista visual */
+      background-color: var(--acento-acero-suave);
+      /* Cambia el color del texto al azul acero principal */
+      color: var(--acento-acero);
+    /* Cierra el estado activo del enlace de sección */
+    }
+
+    /* Estiliza el botón de etiqueta que acciona el modo oscuro */
+    .boton-tema {
+      /* Permite mostrar el indicador visual junto al texto del modo */
+      display: inline-flex;
+      /* Centra verticalmente el símbolo y la etiqueta */
+      align-items: center;
+      /* Separa el ícono del texto descriptivo */
+      gap: 0.4rem;
+      /* Indica interactividad mediante el cursor de puntero */
+      cursor: pointer;
+      /* Evita selección accidental del texto al hacer clic repetido */
+      user-select: none;
+      /* Ajusta el tamaño tipográfico al mismo nivel de la navegación */
+      font-size: 0.84rem;
+      /* Aplica peso seminegrita para claridad funcional */
+      font-weight: 600;
+      /* Mantiene el color de texto del tema activo */
+      color: var(--texto-oscuro);
+      /* Usa fondo suave para distinguirlo como interruptor */
+      background-color: var(--fondo-suave);
+      /* Traza un borde definido alrededor del botón */
+      border: 1px solid var(--borde-tecnico);
+      /* Agrega relleno táctil suficiente para uso en dispositivos móviles */
+      padding: 0.42rem 0.78rem;
+      /* Redondea el botón en forma de píldora técnica */
+      border-radius: 999px;
+      /* Suaviza las transiciones de borde y fondo */
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    /* Cierra el botón conmutador de tema */
+    }
+
+    /* Resalta el botón de tema cuando el usuario interactúa con él */
+    .boton-tema:hover {
+      /* Cambia el borde al tono de acento acero */
+      border-color: var(--acento-acero);
+    /* Cierra el estado hover del botón de tema */
+    }
+
+    /* Estiliza la cabecera principal (portada técnica) de la guía */
+    .cabecera-guia {
+      /* Aplica fondo de tarjeta elevado sobre la cuadrícula */
+      background-color: var(--fondo-tarjeta);
+      /* Delimita la portada con un borde técnico limpio */
+      border: 1px solid var(--borde-tecnico);
+      /* Añade una franja superior gruesa color azul acero como sello estructural */
+      border-top: 5px solid var(--acento-acero);
+      /* Aplica esquinas redondeadas consistentes */
+      border-radius: var(--radio-borde);
+      /* Otorga espacio interno generoso para respirabilidad */
+      padding: 1.75rem;
+      /* Proyecta sombra suave de profundidad */
+      box-shadow: var(--sombra-tarjeta);
+      /* Organiza texto e ilustración técnica en dos columnas adaptables */
+      display: grid;
+      /* Asigna mayor espacio al texto y reserva columna para el esquema SVG */
+      grid-template-columns: 1.25fr 1fr;
+      /* Separa el texto explicativo del gráfico de regla técnica */
+      gap: 1.5rem;
+      /* Centra verticalmente ambas columnas */
+      align-items: center;
+    /* Cierra la cabecera principal de la guía */
+    }
+
+    /* Muestra la etiqueta clasificatoria superior sobre el título principal */
+    .insignia-modulo {
+      /* Muestra la insignia ajustada al ancho exacto de su texto */
+      display: inline-block;
+      /* Emplea tipografía técnica monoespaciada */
+      font-family: var(--fuente-tecnica);
+      /* Reduce el tamaño y activa mayúsculas para jerarquía de rótulo de plano */
+      font-size: 0.76rem;
+      /* Convierte el rótulo a mayúsculas de plano técnico */
+      text-transform: uppercase;
+      /* Aumenta el espaciado entre letras para legibilidad en rótulos pequeños */
+      letter-spacing: 0.06em;
+      /* Aplica peso negrita para destaque inmediato */
+      font-weight: 700;
+      /* Colorea el texto con azul acero principal */
+      color: var(--acento-acero);
+      /* Aplica fondo azul traslúcido */
+      background-color: var(--acento-acero-suave);
+      /* Agrega aire interno alrededor de la insignia */
+      padding: 0.25rem 0.65rem;
+      /* Redondea los extremos de la etiqueta */
+      border-radius: 6px;
+      /* Separa la insignia del título principal inferior */
+      margin-bottom: 0.75rem;
+    /* Cierra la insignia clasificatoria */
+    }
+
+    /* Define la jerarquía tipográfica del título principal H1 */
+    .titulo-principal {
+      /* Ajusta el tamaño fluidamente entre móvil y escritorio con clamp */
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      /* Mantiene un interlineado compacto propio de titulares técnicos */
+      line-height: 1.2;
+      /* Aplica el máximo peso de énfasis */
+      font-weight: 800;
+      /* Reserva espacio inferior antes del subtítulo descriptivo */
+      margin-bottom: 0.75rem;
+      /* Garantiza alto contraste con el color oscuro del tema */
+      color: var(--texto-oscuro);
+    /* Cierra el estilo del título principal */
+    }
+
+    /* Estiliza el párrafo introductorio que explica los tres sistemas de medida */
+    .descripcion-principal {
+      /* Usa el tono secundario para diferenciarlo del titular */
+      color: var(--texto-secundario);
+      /* Mantiene tamaño cómodo para lectura rápida en obra */
+      font-size: 0.98rem;
+      /* Reserva margen inferior antes de la nota guía */
+      margin-bottom: 1rem;
+    /* Cierra la descripción principal */
+    }
+
+    /* Estiliza los encabezados de cada sección numerada (1 al 5) */
+    .encabezado-seccion {
+      /* Alinea el distintivo numérico junto al título de sección */
+      display: flex;
+      /* Centra verticalmente el número y el texto del título */
+      align-items: center;
+      /* Separa el distintivo numérico del título */
+      gap: 0.75rem;
+      /* Separa el encabezado del contenido inferior */
+      margin-bottom: 1rem;
+      /* Dibuja una línea inferior sutil para anclar visualmente el título */
+      padding-bottom: 0.6rem;
+      /* Aplica el color de borde estructural */
+      border-bottom: 2px solid var(--borde-tecnico);
+    /* Cierra el encabezado de sección */
+    }
+
+    /* Muestra el número de sección dentro de un recuadro geométrico */
+    .numero-seccion {
+      /* Centra exactamente el dígito dentro del cuadrado */
+      display: inline-flex;
+      /* Centra el contenido en el eje vertical */
+      align-items: center;
+      /* Centra el contenido en el eje horizontal */
+      justify-content: center;
+      /* Evita que el cuadro numérico se encoja si el título ocupa varias líneas */
+      flex-shrink: 0;
+      /* Define un tamaño compacto y proporcionado de 34px */
+      width: 34px;
+      /* Mantiene relación de aspecto cuadrada exacta */
+      height: 34px;
+      /* Usa tipografía monoespaciada para consistencia técnica */
+      font-family: var(--fuente-tecnica);
+      /* Aplica peso negrita */
+      font-weight: 800;
+      /* Colorea el fondo con el azul acero principal */
+      background-color: var(--acento-acero);
+      /* Usa texto blanco de máximo contraste */
+      color: #ffffff;
+      /* Aplica bordes redondeados sutiles */
+      border-radius: 8px;
+    /* Cierra el distintivo numérico de sección */
+    }
+
+    /* Estiliza los títulos secundarios H2 de cada bloque */
+    .titulo-seccion {
+      /* Escala el tamaño proporcionalmente entre dispositivos */
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
+      /* Mantiene interlineado firme */
+      line-height: 1.25;
+      /* Usa peso fuerte para jerarquía clara */
+      font-weight: 800;
+    /* Cierra el título de sección */
+    }
+
+    /* ========================================================================== */
+    /* (6) LÓGICA INTERACTIVA EN PURO CSS (:checked / ~)                          */
+    /* ========================================================================== */
+    /* Oculta los controles radio y checkbox fijándolos al viewport para evitar saltos de scroll */
+    .control-oculto {
+      /* Fija el control a la ventana gráfica para no desplazar el scroll en Safari */
+      position: fixed;
+      /* Coordenada superior fija dentro del viewport */
+      top: 0;
+      /* Coordenada izquierda fija dentro del viewport */
+      left: 0;
+      /* Reduce el área visible a 1px manteniendo accesibilidad por teclado */
+      width: 1px;
+      /* Limita el alto a 1px */
+      height: 1px;
+      /* Oculta cualquier desborde gráfico */
+      overflow: hidden;
+      /* Vuelve invisible el control nativo */
+      opacity: 0;
+      /* Evita que intercepte clics del puntero */
+      pointer-events: none;
+    /* Cierra la utilidad de ocultamiento accesible de controles */
+    }
+
+    /* Adapta el fondo base del navegador y el rebote de Safari cuando el modo taller está activo */
+    body:has(#interruptor-tema:checked) {
+      /* Cambia barras de desplazamiento y controles del sistema a oscuro */
+      color-scheme: dark;
+      /* Evita destellos blancos en los márgenes de rebote vertical */
+      background-color: #0b1220;
+    /* Cierra la regla de respaldo de modo oscuro en body */
+    }
+
+    /* Redefine todas las variables cromáticas al activar el modo taller oscuro */
+    #interruptor-tema:checked ~ .envoltura-aplicacion {
+      /* Asigna fondo azul pizarra profundo estilo plano nocturno */
+      --fondo-principal: #0b1220;
+      /* Asigna superficie de tarjeta gris azulado oscuro */
+      --fondo-tarjeta: #131e31;
+      /* Asigna fondo suave oscuro para recuadros, cabeceras y marcos SVG */
+      --fondo-suave: #1c2a42;
+      /* Ajusta el cuerpo de la regla graduada SVG para contraste limpio en oscuro */
+      --fondo-regla: #253652;
+      /* Atenúa la cuadrícula técnica sobre fondo oscuro */
+      --linea-cuadricula: rgba(148, 163, 184, 0.08);
+      /* Ajusta los bordes técnicos para contraste moderado en modo oscuro */
+      --borde-tecnico: #2c3e5a;
+      /* Cambia el texto principal a blanco marfil de alta legibilidad */
+      --texto-oscuro: #f1f5f9;
+      /* Cambia el texto secundario a gris pizarra luminoso */
+      --texto-secundario: #94a3b8;
+      /* Ilumina el azul acero para mantener contraste WCAG sobre oscuro */
+      --acento-acero: #60a5fa;
+      /* Ajusta el azul acero intenso para bordes y focos en oscuro */
+      --acento-acero-oscuro: #93c5fd;
+      /* Ajusta el azul traslúcido para fondos activos en oscuro */
+      --acento-acero-suave: rgba(96, 165, 250, 0.16);
+      /* Ilumina el ámbar de obra para legibilidad sobre fondo oscuro */
+      --acento-obra: #fbbf24;
+      /* Ajusta el fondo ámbar traslúcido en oscuro */
+      --acento-obra-suave: rgba(251, 191, 36, 0.16);
+      /* Ilumina el tono rojo alerta para trampas de obra en modo oscuro */
+      --acento-alerta: #f87171;
+      /* Ajusta el fondo rojo suave para alertas en modo oscuro */
+      --acento-alerta-suave: rgba(248, 113, 113, 0.15);
+      /* Ilumina el verde de verificación en modo oscuro */
+      --acento-verificado: #34d399;
+      /* Ajusta el fondo verde traslúcido en modo oscuro */
+      --acento-verificado-suave: rgba(52, 211, 153, 0.15);
+      /* Profundiza ligeramente la sombra sobre superficies oscuras */
+      --sombra-tarjeta: 0 6px 18px rgba(0, 0, 0, 0.35);
+    /* Cierra la sobrescritura de variables para modo oscuro */
+    }
+
+    /* Muestra anillo de enfoque accesible al navegar el interruptor de tema por teclado */
+    #interruptor-tema:focus-visible ~ .envoltura-aplicacion .boton-tema {
+      /* Traza anillo azul acero alrededor del botón de tema */
+      outline: 2px solid var(--acento-acero);
+      /* Separa el anillo del borde de la píldora */
+      outline-offset: 2px;
+    /* Cierra el foco de teclado del botón de tema */
+    }
+
+    /* Alterna el texto visible del botón de tema cuando el modo oscuro está inactivo */
+    .etiqueta-modo-claro {
+      /* Oculta la etiqueta de retorno a modo claro mientras ya estamos en modo claro */
+      display: none;
+    /* Cierra el estado inicial de la etiqueta de modo claro */
+    }
+
+    /* Oculta la etiqueta de modo oscuro cuando el interruptor ya fue marcado */
+    #interruptor-tema:checked ~ .envoltura-aplicacion .etiqueta-modo-oscuro {
+      /* Retira el texto de activar modo oscuro al estar ya activado */
+      display: none;
+    /* Cierra la ocultación de etiqueta oscura */
+    }
+
+    /* Muestra la etiqueta para volver a modo claro cuando el modo oscuro está activo */
+    #interruptor-tema:checked ~ .envoltura-aplicacion .etiqueta-modo-claro {
+      /* Muestra en línea la opción para regresar al tema claro */
+      display: inline;
+    /* Cierra la visualización de etiqueta clara */
+    }
+
+    /* --- Máquina de estado 1: Calculadora visual interactiva de octavos y varillas --- */
+    /* Oculta por defecto todos los paneles de resultado de la calculadora */
+    .panel-resultado-fraccion {
+      /* Oculta cada ficha hasta que su radio hermano sea seleccionado */
+      display: none;
+      /* Añade una transición de aparición suave mediante animación CSS */
+      animation: aparecer-suave 0.22s ease;
+    /* Cierra el estado oculto de paneles de calculadora */
+    }
+
+    /* Define la animación de entrada limpia para resultados y filtros */
+    @keyframes aparecer-suave {
+      /* Inicia ligeramente translúcido y desplazado 4px hacia abajo */
+      from {
+        /* Comienza con opacidad cero para suavizar el cambio */
+        opacity: 0;
+        /* Desplaza levemente hacia abajo el bloque entrante */
+        transform: translateY(4px);
+      /* Cierra el fotograma inicial */
+      }
+      /* Termina totalmente visible y en su posición natural */
+      to {
+        /* Restaura opacidad completa */
+        opacity: 1;
+        /* Restaura la posición vertical exacta */
+        transform: translateY(0);
+      /* Cierra el fotograma final */
+      }
+    /* Cierra la definición de fotogramas de aparición suave */
+    }
+
+    /* Muestra el panel correspondiente al radio de 1/16 de pulgada */
+    #calc-1-16:checked ~ .visor-calculadora .res-1-16,
+    /* Muestra el panel correspondiente al radio de 1/8 de pulgada */
+    #calc-1-8:checked ~ .visor-calculadora .res-1-8,
+    /* Muestra el panel correspondiente al radio de 3/16 de pulgada */
+    #calc-3-16:checked ~ .visor-calculadora .res-3-16,
+    /* Muestra el panel correspondiente al radio de 1/4 de pulgada */
+    #calc-1-4:checked ~ .visor-calculadora .res-1-4,
+    /* Muestra el panel correspondiente al radio de 5/16 de pulgada */
+    #calc-5-16:checked ~ .visor-calculadora .res-5-16,
+    /* Muestra el panel correspondiente al radio de 3/8 de pulgada */
+    #calc-3-8:checked ~ .visor-calculadora .res-3-8,
+    /* Muestra el panel correspondiente al radio de 1/2 de pulgada */
+    #calc-1-2:checked ~ .visor-calculadora .res-1-2,
+    /* Muestra el panel correspondiente al radio de 5/8 de pulgada */
+    #calc-5-8:checked ~ .visor-calculadora .res-5-8,
+    /* Muestra el panel correspondiente al radio de 3/4 de pulgada */
+    #calc-3-4:checked ~ .visor-calculadora .res-3-4,
+    /* Muestra el panel correspondiente al radio de 7/8 de pulgada */
+    #calc-7-8:checked ~ .visor-calculadora .res-7-8,
+    /* Muestra el panel correspondiente al radio de 1 pulgada */
+    #calc-1-0:checked ~ .visor-calculadora .res-1-0,
+    /* Muestra el panel correspondiente al radio de 1 1/4 pulgadas */
+    #calc-1-1-4:checked ~ .visor-calculadora .res-1-1-4 {
+      /* Despliega únicamente el panel vinculado a la fracción seleccionada */
+      display: grid;
+    /* Cierra la activación de resultados de la calculadora CSS */
+    }
+
+    /* Resalta el botón de etiqueta correspondiente a la fracción seleccionada en la calculadora */
+    #calc-1-16:checked ~ .teclado-fracciones label[for="calc-1-16"],
+    /* Resalta el botón de 1/8" cuando está activo */
+    #calc-1-8:checked ~ .teclado-fracciones label[for="calc-1-8"],
+    /* Resalta el botón de 3/16" cuando está activo */
+    #calc-3-16:checked ~ .teclado-fracciones label[for="calc-3-16"],
+    /* Resalta el botón de 1/4" cuando está activo */
+    #calc-1-4:checked ~ .teclado-fracciones label[for="calc-1-4"],
+    /* Resalta el botón de 5/16" cuando está activo */
+    #calc-5-16:checked ~ .teclado-fracciones label[for="calc-5-16"],
+    /* Resalta el botón de 3/8" cuando está activo */
+    #calc-3-8:checked ~ .teclado-fracciones label[for="calc-3-8"],
+    /* Resalta el botón de 1/2" cuando está activo */
+    #calc-1-2:checked ~ .teclado-fracciones label[for="calc-1-2"],
+    /* Resalta el botón de 5/8" cuando está activo */
+    #calc-5-8:checked ~ .teclado-fracciones label[for="calc-5-8"],
+    /* Resalta el botón de 3/4" cuando está activo */
+    #calc-3-4:checked ~ .teclado-fracciones label[for="calc-3-4"],
+    /* Resalta el botón de 7/8" cuando está activo */
+    #calc-7-8:checked ~ .teclado-fracciones label[for="calc-7-8"],
+    /* Resalta el botón de 1" cuando está activo */
+    #calc-1-0:checked ~ .teclado-fracciones label[for="calc-1-0"],
+    /* Resalta el botón de 1 1/4" cuando está activo */
+    #calc-1-1-4:checked ~ .teclado-fracciones label[for="calc-1-1-4"] {
+      /* Rellena el botón activo con el tono azul acero principal */
+      background-color: var(--acento-acero);
+      /* Cambia el texto del botón activo a blanco puro para alto contraste */
+      color: #ffffff;
+      /* Iguala el color del borde al fondo activo */
+      border-color: var(--acento-acero);
+      /* Proyecta un halo suave que confirma el estado seleccionado */
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+    /* Cierra el estilo de tecla activa de la calculadora */
+    }
+
+    /* --- Máquina de estado 2: Filtros de filas en Tabla Maestra 1 --- */
+    /* Estiliza el botón de filtro activo en la barra de filtros de la Tabla Maestra 1 */
+    #filtro-t1-todos:checked ~ .barra-filtros label[for="filtro-t1-todos"],
+    /* Resalta el filtro de varillas NTC 2289 cuando está seleccionado */
+    #filtro-t1-varillas:checked ~ .barra-filtros label[for="filtro-t1-varillas"],
+    /* Resalta el filtro de pernos estructurales cuando está seleccionado */
+    #filtro-t1-pernos:checked ~ .barra-filtros label[for="filtro-t1-pernos"],
+    /* Resalta el filtro de platinas y soldadura cuando está seleccionado */
+    #filtro-t1-platinas:checked ~ .barra-filtros label[for="filtro-t1-platinas"] {
+      /* Aplica fondo azul acero sólido al botón de filtro seleccionado */
+      background-color: var(--acento-acero);
+      /* Colorea el texto de blanco para legibilidad clara */
+      color: #ffffff;
+      /* Unifica el borde con el color activo */
+      border-color: var(--acento-acero);
+    /* Cierra el estilo de botón de filtro activo en Tabla 1 */
+    }
+
+    /* Oculta filas que no corresponden a varillas cuando el filtro de varillas está activo */
+    #filtro-t1-varillas:checked ~ .contenedor-tabla tbody tr:not(.fila-varilla) {
+      /* Retira las filas sin equivalencia de varilla NTC 2289 */
+      display: none;
+    /* Cierra el filtro de varillas NTC 2289 */
+    }
+
+    /* Oculta filas que no corresponden a pernos cuando el filtro de pernos está activo */
+    #filtro-t1-pernos:checked ~ .contenedor-tabla tbody tr:not(.fila-perno) {
+      /* Retira las filas que no son diámetros habituales de pernería */
+      display: none;
+    /* Cierra el filtro de pernos estructurales */
+    }
+
+    /* Oculta filas que no corresponden a platinas y soldadura cuando ese filtro está activo */
+    #filtro-t1-platinas:checked ~ .contenedor-tabla tbody tr:not(.fila-platina) {
+      /* Retira las filas fuera del rango típico de platinas, ángulos y filetes */
+      display: none;
+    /* Cierra el filtro de platinas y soldadura */
+    }
+
+    /* --- Máquina de estado 3: Resaltador de columnas en Tabla Maestra 2 (Calibres) --- */
+    /* Resalta el selector activo en la barra de enfoque de la Tabla Maestra 2 */
+    #enfoque-cal-todos:checked ~ .barra-filtros label[for="enfoque-cal-todos"],
+    /* Resalta el selector de Acero Negro MSG cuando está activo */
+    #enfoque-cal-msg:checked ~ .barra-filtros label[for="enfoque-cal-msg"],
+    /* Resalta el selector de Lámina Galvanizada cuando está activo */
+    #enfoque-cal-galv:checked ~ .barra-filtros label[for="enfoque-cal-galv"],
+    /* Resalta el selector de Tubería BWG cuando está activo */
+    #enfoque-cal-bwg:checked ~ .barra-filtros label[for="enfoque-cal-bwg"] {
+      /* Rellena el botón activo con azul acero */
+      background-color: var(--acento-acero);
+      /* Asegura contraste blanco */
+      color: #ffffff;
+      /* Iguala el borde al relleno activo */
+      border-color: var(--acento-acero);
+    /* Cierra el estilo de botón activo en Tabla 2 */
+    }
+
+    /* Destaca la columna de Acero Negro MSG al elegir ese enfoque */
+    #enfoque-cal-msg:checked ~ .contenedor-tabla .col-msg {
+      /* Pinta un fondo azul traslúcido sobre toda la columna MSG */
+      background-color: var(--acento-acero-suave);
+      /* Refuerza el peso tipográfico de las cifras enfocadas */
+      font-weight: 800;
+      /* Colorea las cifras con el acento principal */
+      color: var(--acento-acero);
+    /* Cierra el resaltado de columna MSG */
+    }
+
+    /* Atenúa ligeramente las columnas no seleccionadas cuando se enfoca MSG */
+    #enfoque-cal-msg:checked ~ .contenedor-tabla .col-galv,
+    /* Atenúa BWG cuando el enfoque está en MSG */
+    #enfoque-cal-msg:checked ~ .contenedor-tabla .col-bwg {
+      /* Reduce opacidad para dirigir la vista al espesor MSG */
+      opacity: 0.42;
+    /* Cierra la atenuación complementaria de MSG */
+    }
+
+    /* Destaca la columna de Lámina Galvanizada al elegir ese enfoque */
+    #enfoque-cal-galv:checked ~ .contenedor-tabla .col-galv {
+      /* Pinta un fondo ámbar suave sobre la columna galvanizada */
+      background-color: var(--acento-obra-suave);
+      /* Refuerza el peso numérico */
+      font-weight: 800;
+      /* Colorea los valores con ámbar de obra */
+      color: var(--acento-obra);
+    /* Cierra el resaltado de columna Galvanizada */
+    }
+
+    /* Atenúa MSG cuando el enfoque está en Galvanizada */
+    #enfoque-cal-galv:checked ~ .contenedor-tabla .col-msg,
+    /* Atenúa BWG cuando el enfoque está en Galvanizada */
+    #enfoque-cal-galv:checked ~ .contenedor-tabla .col-bwg {
+      /* Reduce opacidad de las otras columnas de espesor */
+      opacity: 0.42;
+    /* Cierra la atenuación complementaria de Galvanizada */
+    }
+
+    /* Destaca la columna de Tubería BWG al elegir ese enfoque */
+    #enfoque-cal-bwg:checked ~ .contenedor-tabla .col-bwg {
+      /* Pinta un fondo verde suave sobre la columna BWG */
+      background-color: var(--acento-verificado-suave);
+      /* Refuerza el peso numérico */
+      font-weight: 800;
+      /* Colorea los valores con tono verde técnico */
+      color: var(--acento-verificado);
+    /* Cierra el resaltado de columna BWG */
+    }
+
+    /* Atenúa MSG cuando el enfoque está en BWG */
+    #enfoque-cal-bwg:checked ~ .contenedor-tabla .col-msg,
+    /* Atenúa Galvanizada cuando el enfoque está en BWG */
+    #enfoque-cal-bwg:checked ~ .contenedor-tabla .col-galv {
+      /* Reduce opacidad para lectura inmediata de pared de tubería */
+      opacity: 0.42;
+    /* Cierra la atenuación complementaria de BWG */
+    }
+
+    /* --- Máquina de estado 4: Lista de chequeo de recibo en obra --- */
+    /* Cambia el estilo de la etiqueta de verificación cuando el usuario marca el ítem */
+    .casilla-chequeo:checked + .etiqueta-chequeo {
+      /* Aplica fondo verde suave indicando verificación completada */
+      background-color: var(--acento-verificado-suave);
+      /* Colorea el borde de verde verificación */
+      border-color: var(--acento-verificado);
+    /* Cierra el estado marcado de la fila de chequeo */
+    }
+
+    /* Muestra indicador de enfoque por teclado en las casillas de recibo */
+    .casilla-chequeo:focus-visible + .etiqueta-chequeo {
+      /* Dibuja contorno azul acero visible con Tab */
+      outline: 2px solid var(--acento-acero);
+      /* Separa levemente el contorno del borde de tarjeta */
+      outline-offset: 2px;
+    /* Cierra el foco de teclado en chequeo */
+    }
+
+    /* Rellena el cuadro visual simulado de la casilla cuando está marcada */
+    .casilla-chequeo:checked + .etiqueta-chequeo .cuadro-marca {
+      /* Rellena el cuadro con verde de confirmación */
+      background-color: var(--acento-verificado);
+      /* Iguala el borde al relleno verde */
+      border-color: var(--acento-verificado);
+      /* Muestra el símbolo de visto en color blanco */
+      color: #ffffff;
+    /* Cierra el cuadro visual marcado */
+    }
+
+    /* Tacha sutilmente el título del ítem ya verificado en obra */
+    .casilla-chequeo:checked + .etiqueta-chequeo .texto-chequeo {
+      /* Indica visualmente que el control fue completado */
+      text-decoration: line-through;
+      /* Atenúa levemente el texto tachado */
+      opacity: 0.78;
+    /* Cierra el tachado del texto verificado */
+    }
+
+    /* ========================================================================== */
+    /* (7) COMPONENTES VISUALES Y TARJETAS                                        */
+    /* ========================================================================== */
+    /* Define el contenedor genérico de tarjeta técnica */
+    .tarjeta-tecnica {
+      /* Aplica el fondo elevado de tarjeta */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca con borde técnico de 1px */
+      border: 1px solid var(--borde-tecnico);
+      /* Aplica radio de esquina estándar */
+      border-radius: var(--radio-borde);
+      /* Añade relleno interno equilibrado */
+      padding: 1.35rem;
+      /* Agrega elevación sutil */
+      box-shadow: var(--sombra-tarjeta);
+    /* Cierra el contenedor de tarjeta técnica */
+    }
+
+    /* Estiliza cada ficha individual de la regla mental (1", 1/2", 1/4", 1/8", 1/16") */
+    .ficha-unidad {
+      /* Usa fondo suave para destacar dentro de la tarjeta padre */
+      background-color: var(--fondo-suave);
+      /* Enmarca cada ficha con borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea las esquinas de la ficha */
+      border-radius: 8px;
+      /* Agrega espacio interno ordenado */
+      padding: 0.9rem;
+      /* Organiza la fracción, el equivalente y la nota en columna */
+      display: flex;
+      /* Apila verticalmente los datos */
+      flex-direction: column;
+      /* Separa ligeramente cada dato interno */
+      gap: 0.25rem;
+    /* Cierra la ficha de unidad base */
+    }
+
+    /* Resalta especialmente la ficha de 1/8" por ser la unidad base de cálculo mental */
+    .ficha-unidad-destacada {
+      /* Cambia el fondo a tono azul traslúcido */
+      background-color: var(--acento-acero-suave);
+      /* Aplica borde grueso azul acero para énfasis inmediato */
+      border: 2px solid var(--acento-acero);
+    /* Cierra la variante destacada de unidad base */
+    }
+
+    /* Muestra la fracción en pulgadas con tipografía técnica grande */
+    .valor-fraccion {
+      /* Usa fuente monoespaciada para precisión visual */
+      font-family: var(--fuente-tecnica);
+      /* Aumenta el tamaño para lectura instantánea */
+      font-size: 1.35rem;
+      /* Aplica peso negrita */
+      font-weight: 800;
+      /* Colorea con el azul acero principal */
+      color: var(--acento-acero);
+      /* Garantiza ancho uniforme de dígitos */
+      font-variant-numeric: tabular-nums;
+    /* Cierra el estilo de fracción principal */
+    }
+
+    /* Muestra el valor exacto en milímetros dentro de las fichas */
+    .valor-milimetros {
+      /* Usa fuente técnica para cifras exactas */
+      font-family: var(--fuente-tecnica);
+      /* Aplica tamaño destacado y legible */
+      font-size: 1.02rem;
+      /* Aplica peso seminegrita */
+      font-weight: 700;
+      /* Mantiene alto contraste con el texto oscuro */
+      color: var(--texto-oscuro);
+      /* Activa números tabulares */
+      font-variant-numeric: tabular-nums;
+    /* Cierra el valor en milímetros */
+    }
+
+    /* Estiliza notas aclaratorias breves debajo de cada valor */
+    .nota-pequena {
+      /* Reduce ligeramente el tamaño tipográfico */
+      font-size: 0.84rem;
+      /* Usa color secundario para no recargar visualmente */
+      color: var(--texto-secundario);
+    /* Cierra el estilo de nota pequeña */
+    }
+
+    /* Estiliza el recuadro destacado para la regla de oro de las varillas */
+    .caja-regla-oro {
+      /* Agrega separación superior respecto a las fichas de unidades */
+      margin-top: 1.25rem;
+      /* Aplica fondo ámbar suave como regla de oro de obra */
+      background-color: var(--acento-obra-suave);
+      /* Traza borde izquierdo grueso ámbar para llamar la atención */
+      border-left: 4px solid var(--acento-obra);
+      /* Redondea sutilmente las esquinas del recuadro */
+      border-radius: 0 8px 8px 0;
+      /* Añade relleno interno cómodo */
+      padding: 1rem 1.15rem;
+    /* Cierra la caja de regla de oro */
+    }
+
+    /* Estiliza la lista de ejemplos de varillas N.º 4, N.º 5 y N.º 6 */
+    .lista-ejemplos-varilla {
+      /* Elimina viñetas estándar para usar diseño de tarjetas en línea */
+      list-style: none;
+      /* Usa CSS Grid para mostrar los tres ejemplos lado a lado */
+      display: grid;
+      /* Ajusta las columnas automáticamente según el espacio disponible */
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      /* Separa uniformemente los ejemplos */
+      gap: 0.7rem;
+      /* Reserva aire superior después del título de la regla */
+      margin-top: 0.75rem;
+    /* Cierra la lista de ejemplos de varillas */
+    }
+
+    /* Estiliza cada ejemplo individual de cálculo de varilla */
+    .item-ejemplo-varilla {
+      /* Aplica fondo de tarjeta para contrastar dentro de la caja ámbar */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca el ejemplo con un borde fino */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 7px;
+      /* Agrega relleno interno legible */
+      padding: 0.65rem 0.85rem;
+      /* Ajusta el tamaño tipográfico */
+      font-size: 0.9rem;
+    /* Cierra el ítem de ejemplo de varilla */
+    }
+
+    /* Estiliza el bloque de la calculadora interactiva de octavos */
+    .caja-calculadora {
+      /* Separa la calculadora de la tarjeta del truco mental */
+      margin-top: 1.25rem;
+      /* Usa el fondo de tarjeta elevado */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca el panel interactivo */
+      border: 1px solid var(--borde-tecnico);
+      /* Aplica radio de esquina estándar */
+      border-radius: var(--radio-borde);
+      /* Agrega relleno interno */
+      padding: 1.35rem;
+      /* Proyecta sombra suave */
+      box-shadow: var(--sombra-tarjeta);
+    /* Cierra el contenedor de la calculadora */
+    }
+
+    /* Estiliza la cuadrícula de botones de fracciones de la calculadora */
+    .teclado-fracciones {
+      /* Usa Grid para distribuir los 12 botones en columnas parejas */
+      display: grid;
+      /* Crea botones adaptables de mínimo 76px de ancho */
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      /* Separa cada botón táctil */
+      gap: 0.5rem;
+      /* Reserva espacio arriba y abajo del teclado */
+      margin: 0.9rem 0 1.15rem;
+    /* Cierra el teclado de fracciones */
+    }
+
+    /* Estiliza cada tecla de fracción o botón de filtro */
+    .boton-selector {
+      /* Centra el texto dentro del botón */
+      display: inline-flex;
+      /* Centra en el eje vertical */
+      align-items: center;
+      /* Centra en el eje horizontal */
+      justify-content: center;
+      /* Garantiza tamaño táctil mínimo accesible en móviles */
+      min-height: 40px;
+      /* Agrega relleno lateral */
+      padding: 0.45rem 0.75rem;
+      /* Usa fuente técnica para fracciones y filtros */
+      font-family: var(--fuente-tecnica);
+      /* Ajusta tamaño compacto y claro */
+      font-size: 0.88rem;
+      /* Aplica peso seminegrita */
+      font-weight: 700;
+      /* Usa fondo suave en estado inactivo */
+      background-color: var(--fondo-suave);
+      /* Mantiene texto oscuro legible */
+      color: var(--texto-oscuro);
+      /* Enmarca con borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 7px;
+      /* Indica interactividad con cursor puntero */
+      cursor: pointer;
+      /* Evita selección de texto en clics rápidos */
+      user-select: none;
+      /* Suaviza el cambio de estado visual */
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    /* Cierra el estilo de botón selector */
+    }
+
+    /* Ofrece retroalimentación visual al pasar el puntero sobre botones selectores */
+    .boton-selector:hover {
+      /* Resalta el borde con el color azul acero */
+      border-color: var(--acento-acero);
+      /* Colorea el texto de azul acero */
+      color: var(--acento-acero);
+    /* Cierra el estado hover del botón selector */
+    }
+
+    /* Estiliza el panel visor que muestra los datos calculados de la fracción activa */
+    .visor-calculadora {
+      /* Usa fondo suave para diferenciar la pantalla de resultados */
+      background-color: var(--fondo-suave);
+      /* Enmarca el visor técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas del visor */
+      border-radius: 9px;
+      /* Añade relleno interno cómodo */
+      padding: 1.1rem;
+    /* Cierra el visor de la calculadora */
+    }
+
+    /* Distribuye los indicadores internos del resultado activo en la calculadora */
+    .panel-resultado-fraccion {
+      /* Organiza las métricas en columnas flexibles cuando está visible */
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      /* Separa las métricas de milímetros, truco, obra y uso */
+      gap: 0.9rem;
+      /* Alinea las celdas al borde superior */
+      align-items: start;
+    /* Cierra la disposición interna del resultado de calculadora */
+    }
+
+    /* Estiliza cada dato individual dentro del visor de la calculadora */
+    .dato-visor {
+      /* Usa fondo de tarjeta para legibilidad limpia */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca cada bloque métrico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 7px;
+      /* Agrega relleno interno */
+      padding: 0.7rem 0.85rem;
+    /* Cierra el bloque de dato del visor */
+    }
+
+    /* Estiliza el rótulo superior pequeño de cada métrica del visor */
+    .rotulo-visor {
+      /* Muestra el rótulo en bloque propio */
+      display: block;
+      /* Usa tamaño pequeño en mayúsculas */
+      font-size: 0.73rem;
+      /* Convierte a mayúsculas de ficha técnica */
+      text-transform: uppercase;
+      /* Añade espaciado de letras */
+      letter-spacing: 0.05em;
+      /* Usa texto secundario */
+      color: var(--texto-secundario);
+      /* Separa ligeramente del valor inferior */
+      margin-bottom: 0.2rem;
+    /* Cierra el rótulo del visor */
+    }
+
+    /* Estiliza el valor numérico o texto principal dentro del visor */
+    .cifra-visor {
+      /* Usa tipografía monoespaciada tabular */
+      font-family: var(--fuente-tecnica);
+      /* Aumenta el tamaño para lectura de un vistazo */
+      font-size: 1.12rem;
+      /* Aplica peso negrita */
+      font-weight: 800;
+      /* Resalta el resultado con azul acero */
+      color: var(--acento-acero);
+      /* Garantiza alineación tabular */
+      font-variant-numeric: tabular-nums;
+    /* Cierra la cifra principal del visor */
+    }
+
+    /* Extiende la barra de escala proporcional a lo ancho completo del visor */
+    .barra-escala-contenedor {
+      /* Ocupa todas las columnas de la rejilla del visor */
+      grid-column: 1 / -1;
+      /* Añade fondo de tarjeta limpio */
+      background-color: var(--fondo-tarjeta);
+      /* Traza borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 7px;
+      /* Agrega aire interno */
+      padding: 0.75rem 0.9rem;
+    /* Cierra el contenedor de la barra de escala */
+    }
+
+    /* Crea el riel de fondo que representa 31.75 mm (100% de la escala) */
+    .riel-escala {
+      /* Ocupa el ancho completo disponible */
+      width: 100%;
+      /* Define una altura clara de 14px para apreciar el espesor relativo */
+      height: 14px;
+      /* Usa fondo suave para el tramo vacío del calibrador */
+      background-color: var(--fondo-suave);
+      /* Enmarca el riel */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea extremos del riel */
+      border-radius: 999px;
+      /* Recorta el relleno interno en los bordes redondeados */
+      overflow: hidden;
+      /* Añade margen arriba y abajo */
+      margin: 0.45rem 0 0.35rem;
+    /* Cierra el riel de escala proporcional */
+    }
+
+    /* Representa el tramo relleno proporcional al espesor en milímetros */
+    .relleno-escala {
+      /* Iguala la altura exacta del riel */
+      height: 100%;
+      /* Aplica un degradado técnico azul acero */
+      background: linear-gradient(90deg, var(--acento-acero), var(--acento-acero-oscuro));
+      /* Redondea el extremo derecho del tramo */
+      border-radius: 999px;
+    /* Cierra el relleno de escala proporcional */
+    }
+
+    /* Ancho proporcional para 1/16" (1.59 mm / 31.75 mm) */
+    .escala-5 { width: 5%; }
+    /* Ancho proporcional para 1/8" (3.18 mm / 31.75 mm) */
+    .escala-10 { width: 10%; }
+    /* Ancho proporcional para 3/16" (4.76 mm / 31.75 mm) */
+    .escala-15 { width: 15%; }
+    /* Ancho proporcional para 1/4" (6.35 mm / 31.75 mm) */
+    .escala-20 { width: 20%; }
+    /* Ancho proporcional para 5/16" (7.94 mm / 31.75 mm) */
+    .escala-25 { width: 25%; }
+    /* Ancho proporcional para 3/8" (9.53 mm / 31.75 mm) */
+    .escala-30 { width: 30%; }
+    /* Ancho proporcional para 1/2" (12.70 mm / 31.75 mm) */
+    .escala-40 { width: 40%; }
+    /* Ancho proporcional para 5/8" (15.88 mm / 31.75 mm) */
+    .escala-50 { width: 50%; }
+    /* Ancho proporcional para 3/4" (19.05 mm / 31.75 mm) */
+    .escala-60 { width: 60%; }
+    /* Ancho proporcional para 7/8" (22.23 mm / 31.75 mm) */
+    .escala-70 { width: 70%; }
+    /* Ancho proporcional para 1" (25.40 mm / 31.75 mm) */
+    .escala-80 { width: 80%; }
+    /* Ancho proporcional completo para 1 1/4" (31.75 mm / 31.75 mm) */
+    .escala-100 { width: 100%; }
+
+    /* Estiliza notas técnicas y advertencias importantes debajo o encima de tablas */
+    .aviso-tecnico {
+      /* Separa el aviso de elementos vecinos */
+      margin-top: 1rem;
+      /* Usa fondo azul suave por defecto */
+      background-color: var(--acento-acero-suave);
+      /* Añade barra vertical izquierda para jerarquía de nota */
+      border-left: 4px solid var(--acento-acero);
+      /* Redondea esquinas derechas */
+      border-radius: 0 8px 8px 0;
+      /* Añade relleno legible */
+      padding: 0.9rem 1.1rem;
+      /* Ajusta tamaño tipográfico cómodo */
+      font-size: 0.92rem;
+    /* Cierra el aviso técnico informativo */
+    }
+
+    /* Modifica el aviso técnico para advertencias críticas en tono ámbar */
+    .aviso-advertencia {
+      /* Usa fondo ámbar traslúcido */
+      background-color: var(--acento-obra-suave);
+      /* Cambia el borde izquierdo a color ámbar de precaución */
+      border-left-color: var(--acento-obra);
+    /* Cierra la variante de aviso de advertencia */
+    }
+
+    /* Estiliza el contenedor de gráficos vectoriales SVG en línea */
+    .marco-svg {
+      /* Aplica fondo suave para enmarcar diagramas técnicos */
+      background-color: var(--fondo-suave);
+      /* Enmarca el esquema con borde fino */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 8px;
+      /* Añade aire alrededor del vector */
+      padding: 0.85rem;
+      /* Centra el contenido */
+      text-align: center;
+    /* Cierra el marco de gráfico SVG */
+    }
+
+    /* Garantiza que todo SVG sea fluido y jamás desborde su tarjeta */
+    .grafico-vectorial {
+      /* Hace que el SVG se adapte al ancho disponible */
+      width: 100%;
+      /* Mantiene la relación de aspecto definida en su viewBox */
+      height: auto;
+      /* Elimina espacio inferior fantasma de elementos en línea */
+      display: block;
+    /* Cierra el estilo fluido de gráficos vectoriales */
+    }
+
+    /* Estiliza los acordeones nativos <details> para las cuatro trampas clásicas de obra */
+    .acordeon-trampa {
+      /* Aplica superficie de tarjeta elevada */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca con borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Añade una franja superior roja indicando alerta de error costoso */
+      border-top: 4px solid var(--acento-alerta);
+      /* Redondea esquinas */
+      border-radius: var(--radio-borde);
+      /* Aplica sombra sutil */
+      box-shadow: var(--sombra-tarjeta);
+      /* Oculta desbordes internos al abrir o cerrar */
+      overflow: hidden;
+    /* Cierra el acordeón de trampa de obra */
+    }
+
+    /* Estiliza el encabezado clicable <summary> de cada trampa */
+    .resumen-trampa {
+      /* Usa Flexbox para alinear el rótulo, el título y el indicador de despliegue */
+      display: flex;
+      /* Separa el título a la izquierda y la flecha a la derecha */
+      justify-content: space-between;
+      /* Centra verticalmente los elementos */
+      align-items: center;
+      /* Añade espacio entre texto e ícono */
+      gap: 0.75rem;
+      /* Agrega relleno táctil generoso */
+      padding: 1rem 1.15rem;
+      /* Muestra cursor puntero */
+      cursor: pointer;
+      /* Aplica peso negrita para titular de alerta */
+      font-weight: 700;
+      /* Usa color oscuro principal */
+      color: var(--texto-oscuro);
+      /* Oculta el triángulo nativo por defecto en navegadores modernos */
+      list-style: none;
+    /* Cierra el encabezado resumen del acordeón */
+    }
+
+    /* Oculta el marcador nativo en navegadores basados en WebKit */
+    .resumen-trampa::-webkit-details-marker {
+      /* Retira el triángulo predeterminado para usar el indicador personalizado */
+      display: none;
+    /* Cierra la limpieza del marcador WebKit */
+    }
+
+    /* Agrega un indicador visual geométrico que rota al abrir el acordeón */
+    .resumen-trampa::after {
+      /* Inserta una flecha limpia en Unicode */
+      content: "▾";
+      /* Usa fuente técnica para centrado preciso */
+      font-family: var(--fuente-tecnica);
+      /* Define un tamaño claramente visible */
+      font-size: 1.15rem;
+      /* Colorea la flecha con el rojo alerta */
+      color: var(--acento-alerta);
+      /* Evita que el símbolo se comprima */
+      flex-shrink: 0;
+      /* Suaviza la rotación al desplegar */
+      transition: transform 0.2s ease;
+    /* Cierra el indicador de despliegue del acordeón */
+    }
+
+    /* Rota la flecha 180 grados cuando el elemento <details> está abierto */
+    .acordeon-trampa[open] .resumen-trampa::after {
+      /* Invierte el sentido vertical de la flecha indicando estado abierto */
+      transform: rotate(180deg);
+    /* Cierra la rotación de la flecha abierta */
+    }
+
+    /* Separa el encabezado del cuerpo desplegado cuando el acordeón está abierto */
+    .acordeon-trampa[open] .resumen-trampa {
+      /* Dibuja una línea divisoria interna */
+      border-bottom: 1px solid var(--borde-tecnico);
+      /* Pinta un fondo rojo muy suave en el encabezado abierto */
+      background-color: var(--acento-alerta-suave);
+    /* Cierra el estilo de encabezado en estado abierto */
+    }
+
+    /* Estiliza el contenido interno explicativo y el diagrama de cada trampa */
+    .cuerpo-trampa {
+      /* Añade relleno alrededor de la explicación y el SVG */
+      padding: 1.05rem 1.15rem 1.2rem;
+      /* Organiza texto y gráfico en columna con separación uniforme */
+      display: flex;
+      /* Apila texto explicativo encima del gráfico comparativo */
+      flex-direction: column;
+      /* Separa el texto del esquema SVG */
+      gap: 0.9rem;
+      /* Ajusta tamaño tipográfico legible */
+      font-size: 0.93rem;
+    /* Cierra el cuerpo desplegable de cada trampa */
+    }
+
+    /* Estiliza la insignia numérica de cada trampa (Trampa 1 a 4) */
+    .etiqueta-trampa {
+      /* Muestra la etiqueta en bloque en línea */
+      display: inline-block;
+      /* Usa tipografía monoespaciada */
+      font-family: var(--fuente-tecnica);
+      /* Ajusta tamaño compacto */
+      font-size: 0.76rem;
+      /* Aplica negrita */
+      font-weight: 800;
+      /* Colorea texto con rojo alerta */
+      color: var(--acento-alerta);
+      /* Aplica fondo rojo suave */
+      background-color: var(--acento-alerta-suave);
+      /* Añade relleno lateral */
+      padding: 0.18rem 0.5rem;
+      /* Redondea esquinas */
+      border-radius: 5px;
+      /* Separa la insignia del texto del título */
+      margin-right: 0.45rem;
+    /* Cierra la etiqueta de trampa */
+    }
+
+    /* Estiliza la lista de chequeo interactiva para recibo de acero en obra */
+    .lista-chequeo {
+      /* Organiza los ítems de verificación en una rejilla de dos columnas */
+      display: grid;
+      /* Adapta a una columna en móvil y dos en escritorio */
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      /* Separa cada tarjeta de chequeo */
+      gap: 0.85rem;
+      /* Añade espacio superior */
+      margin-top: 1rem;
+    /* Cierra la rejilla de lista de chequeo */
+    }
+
+    /* Estiliza cada botón-tarjeta interactivo de la lista de chequeo */
+    .etiqueta-chequeo {
+      /* Alinea la casilla simulada junto al texto descriptivo */
+      display: flex;
+      /* Alinea al inicio superior para textos de dos líneas */
+      align-items: flex-start;
+      /* Separa la casilla del texto */
+      gap: 0.75rem;
+      /* Aplica fondo suave base */
+      background-color: var(--fondo-suave);
+      /* Enmarca con borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 8px;
+      /* Añade relleno táctil generoso */
+      padding: 0.85rem 1rem;
+      /* Muestra cursor puntero */
+      cursor: pointer;
+      /* Suaviza el cambio al marcar */
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    /* Cierra la etiqueta interactiva de chequeo */
+    }
+
+    /* Dibuja el cuadro visual de la casilla sin depender del estilo nativo */
+    .cuadro-marca {
+      /* Centra el símbolo de visto dentro del recuadro */
+      display: inline-flex;
+      /* Centra verticalmente */
+      align-items: center;
+      /* Centra horizontalmente */
+      justify-content: center;
+      /* Impide deformación del cuadrado */
+      flex-shrink: 0;
+      /* Define un ancho táctil claro de 22px */
+      width: 22px;
+      /* Mantiene altura cuadrada */
+      height: 22px;
+      /* Alinea con la primera línea de texto */
+      margin-top: 2px;
+      /* Usa fondo de tarjeta vacío en estado desmarcado */
+      background-color: var(--fondo-tarjeta);
+      /* Traza borde técnico visible */
+      border: 2px solid var(--borde-tecnico);
+      /* Redondea esquinas */
+      border-radius: 5px;
+      /* Oculta el color del símbolo hasta que esté marcado */
+      color: transparent;
+      /* Ajusta tamaño del visto */
+      font-size: 0.85rem;
+      /* Aplica peso fuerte al símbolo */
+      font-weight: 800;
+      /* Suaviza la transición al marcar */
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    /* Cierra el cuadro visual de casilla */
+    }
+
+    /* ========================================================================== */
+    /* (8) TABLAS Y DATOS TÉCNICOS (con font-variant-numeric: tabular-nums)       */
+    /* ========================================================================== */
+    /* Envuelve las tablas para permitir desplazamiento horizontal limpio en móviles */
+    .contenedor-tabla {
+      /* Limita el ancho al contenedor padre */
+      width: 100%;
+      /* Habilita desplazamiento horizontal exclusivo de la tabla en pantallas estrechas */
+      overflow-x: auto;
+      /* Aplica fondo de tarjeta limpio */
+      background-color: var(--fondo-tarjeta);
+      /* Enmarca la tabla con borde técnico */
+      border: 1px solid var(--borde-tecnico);
+      /* Redondea las esquinas externas de la tabla */
+      border-radius: var(--radio-borde);
+      /* Proyecta sombra suave de elevación */
+      box-shadow: var(--sombra-tarjeta);
+      /* Separa la tabla de la barra de filtros superior */
+      margin-top: 0.9rem;
+    /* Cierra el contenedor desplazable de tabla */
+    }
+
+    /* Estiliza la estructura base de las tablas maestras */
+    .tabla-tecnica {
+      /* Extiende la tabla al cien por ciento del contenedor */
+      width: 100%;
+      /* Fusiona los bordes adyacentes para líneas técnicas limpias */
+      border-collapse: collapse;
+      /* Garantiza alineación vertical perfecta en columnas de decimales y calibres */
+      font-variant-numeric: tabular-nums;
+      /* Establece tamaño tipográfico claro para lectura de taller */
+      font-size: 0.92rem;
+      /* Define un ancho mínimo para preservar legibilidad de columnas en móvil */
+      min-width: 720px;
+    /* Cierra la tabla técnica principal */
+    }
+
+    /* Estiliza las celdas de encabezado de columna */
+    .tabla-tecnica thead th {
+      /* Aplica fondo suave técnico en el encabezado */
+      background-color: var(--fondo-suave);
+      /* Mantiene texto oscuro fuerte */
+      color: var(--texto-oscuro);
+      /* Alinea encabezados a la izquierda para lectura natural */
+      text-align: left;
+      /* Aplica peso negrita */
+      font-weight: 800;
+      /* Usa tamaño ligeramente reducido en encabezados largos */
+      font-size: 0.84rem;
+      /* Añade relleno cómodo */
+      padding: 0.85rem 0.9rem;
+      /* Traza una línea inferior más gruesa separando cabecera y datos */
+      border-bottom: 2px solid var(--borde-tecnico);
+      /* Evita cortes bruscos en títulos cortos de columna */
+      white-space: nowrap;
+    /* Cierra el encabezado de columnas de tabla */
+    }
+
+    /* Estiliza todas las celdas de datos del cuerpo de la tabla */
+    .tabla-tecnica tbody td {
+      /* Añade relleno vertical y horizontal equilibrado */
+      padding: 0.78rem 0.9rem;
+      /* Separa cada fila con línea técnica fina */
+      border-bottom: 1px solid var(--borde-tecnico);
+      /* Alinea verticalmente el contenido al centro de la fila */
+      vertical-align: middle;
+      /* Suaviza cambios de opacidad o color al activar enfoques de columna */
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    /* Cierra las celdas de cuerpo de tabla */
+    }
+
+    /* Elimina el borde inferior de la última fila para acabado limpio */
+    .tabla-tecnica tbody tr:last-child td {
+      /* Quita la línea duplicada contra el borde del contenedor */
+      border-bottom: none;
+    /* Cierra la regla de última fila */
+    }
+
+    /* Resalta suavemente toda la fila al pasar el puntero para seguir datos sin perderse */
+    .tabla-tecnica tbody tr:hover td {
+      /* Aplica un tinte sutil de rastreo visual */
+      background-color: var(--acento-acero-suave);
+    /* Cierra el estado hover de fila */
+    }
+
+    /* Estiliza columnas estrictamente numéricas con fuente monoespaciada */
+    .celda-numerica {
+      /* Usa fuente técnica para comparar decimales en milímetros */
+      font-family: var(--fuente-tecnica);
+      /* Activa cifras tabulares de ancho fijo */
+      font-variant-numeric: tabular-nums;
+      /* Evita saltos de línea dentro de cifras o fracciones */
+      white-space: nowrap;
+    /* Cierra la clase de celda numérica */
+    }
+
+    /* Resalta los valores exactos en milímetros y fracciones clave */
+    .dato-destacado {
+      /* Aplica negrita fuerte */
+      font-weight: 800;
+      /* Colorea con el azul acero principal */
+      color: var(--acento-acero);
+    /* Cierra el resaltado de dato principal */
+    }
+
+    /* Destaca con insignia suave la fila más usada en obra (ej. Calibre 14 o pernos 5/8 y 3/4) */
+    .etiqueta-obra {
+      /* Muestra la etiqueta ajustada a su contenido */
+      display: inline-block;
+      /* Aplica fondo ámbar suave */
+      background-color: var(--acento-obra-suave);
+      /* Colorea el texto de ámbar de obra */
+      color: var(--acento-obra);
+      /* Aplica peso negrita */
+      font-weight: 700;
+      /* Ajusta tamaño compacto */
+      font-size: 0.78rem;
+      /* Añade relleno lateral */
+      padding: 0.12rem 0.45rem;
+      /* Redondea bordes */
+      border-radius: 5px;
+      /* Evita división interna de la insignia */
+      white-space: nowrap;
+    /* Cierra la etiqueta destacada de obra */
+    }
+
+    /* Muestra una pequeña barra visual de espesor dentro de la Tabla Maestra 2 */
+    .barra-calibre-mini {
+      /* Muestra la barra en bloque junto a la cifra */
+      display: inline-block;
+      /* Define altura fija para comparar grosores proporcionalmente */
+      height: 7px;
+      /* Usa color azul acero */
+      background-color: var(--acento-acero);
+      /* Redondea extremos */
+      border-radius: 999px;
+      /* Alinea verticalmente con el texto */
+      vertical-align: middle;
+      /* Separa la barra del texto del calibre */
+      margin-left: 0.4rem;
+    /* Cierra la barra miniatura de calibre */
+    }
+
+    /* Barra proporcional para Calibre 24 (0.61 mm) */
+    .grosor-c24 { width: 9px; }
+    /* Barra proporcional para Calibre 22 (0.76 mm) */
+    .grosor-c22 { width: 11px; }
+    /* Barra proporcional para Calibre 20 (0.91 mm) */
+    .grosor-c20 { width: 14px; }
+    /* Barra proporcional para Calibre 18 (1.21 mm) */
+    .grosor-c18 { width: 18px; }
+    /* Barra proporcional para Calibre 16 (1.52 mm) */
+    .grosor-c16 { width: 23px; }
+    /* Barra proporcional para Calibre 14 (1.90 mm) */
+    .grosor-c14 { width: 29px; }
+    /* Barra proporcional para Calibre 12 (2.66 mm) */
+    .grosor-c12 { width: 40px; }
+    /* Barra proporcional para Calibre 11 (3.04 mm) */
+    .grosor-c11 { width: 46px; }
+    /* Barra proporcional para Calibre 10 (3.42 mm) */
+    .grosor-c10 { width: 52px; }
+
+    /* ========================================================================== */
+    /* (9) PIE DE PÁGINA                                                          */
+    /* ========================================================================== */
+    /* Estiliza el pie de página limpio alineado con el resto del Hub */
+    .pie-pagina {
+      /* Aplica fondo de tarjeta para anclar el cierre del documento */
+      background-color: var(--fondo-tarjeta);
+      /* Traza borde superior separador */
+      border-top: 1px solid var(--borde-tecnico);
+      /* Añade relleno generoso superior e inferior */
+      padding: 1.75rem 1.25rem;
+      /* Empuja el pie hacia la parte baja del documento */
+      margin-top: auto;
+    /* Cierra el contenedor del pie de página */
+    }
+
+    /* Centra el contenido interno del pie de página */
+    .pie-interno {
+      /* Respeta el ancho máximo del documento */
+      max-width: var(--ancho-maximo);
+      /* Centra horizontalmente */
+      margin: 0 auto;
+      /* Distribuye la firma de autoría y el retorno secundario */
+      display: flex;
+      /* Permite apilar en pantallas pequeñas */
+      flex-wrap: wrap;
+      /* Separa ambos extremos */
+      justify-content: space-between;
+      /* Alinea verticalmente */
+      align-items: center;
+      /* Define separación entre bloques */
+      gap: 1rem;
+      /* Usa tamaño de texto secundario */
+      font-size: 0.88rem;
+      /* Aplica color secundario */
+      color: var(--texto-secundario);
+    /* Cierra el contenido interno del pie */
+    }
+
+    /* Estiliza el enlace de firma del autor en el pie de página */
+    .enlace-autor {
+      /* Aplica el color azul acero del sistema */
+      color: var(--acento-acero);
+      /* Elimina subrayado en estado de reposo */
+      text-decoration: none;
+    /* Cierra el enlace de autor */
+    }
+
+    /* Muestra subrayado al pasar el cursor sobre el enlace de firma */
+    .enlace-autor:hover {
+      /* Activa subrayado de confirmación */
+      text-decoration: underline;
+    /* Cierra el estado hover del enlace de autor */
+    }
+
+    /* ========================================================================== */
+    /* (10) ADAPTABILIDAD MÓVIL (@media queries) E IMPRESIÓN (@media print)       */
+    /* ========================================================================== */
+    /* Adapta la disposición para tabletas y teléfonos menores a 820px */
+    @media (max-width: 820px) {
+      /* Apila el texto y el gráfico SVG de la cabecera en una sola columna */
+      .cabecera-guia {
+        /* Cambia de dos columnas a columna única fluida */
+        grid-template-columns: 1fr;
+        /* Reduce ligeramente el relleno interno en móviles */
+        padding: 1.25rem;
+      /* Cierra la regla móvil de cabecera */
+      }
+
+      /* Mueve las anclas a una segunda fila limpia en pantallas angostas */
+      .menu-anclas {
+        /* Ocupa todo el ancho interior */
+        width: 100%;
+        /* Separa levemente de la fila superior */
+        padding-top: 0.25rem;
+        /* Traza separador fino */
+        border-top: 1px solid var(--borde-tecnico);
+      /* Cierra la adaptación móvil del menú de anclas */
+      }
+
+      /* Reduce relleno de tarjetas en pantallas pequeñas para aprovechar espacio útil */
+      .tarjeta-tecnica, .caja-calculadora {
+        /* Ajusta el espacio interno a 1.05rem */
+        padding: 1.05rem;
+      /* Cierra el ajuste de relleno en tarjetas */
+      }
+    /* Cierra el bloque de media query de tableta */
+    }
+
+    /* Añade respiro inferior en celulares para despejar la barra flotante de Safari iOS */
+    @media (max-width: 640px) {
+      /* Aumenta el relleno inferior del pie de página en pantallas táctiles */
+      .pie-pagina {
+        /* Reserva 80px debajo de la firma */
+        padding-bottom: 5rem;
+      /* Cierra el ajuste inferior del pie */
+      }
+    /* Cierra el bloque de media query móvil */
+    }
+
+    /* Optimiza el documento como hoja técnica imprimible de taller en papel */
+    @media print {
+      /* Oculta la barra fija, botones interactivos y controles que no aplican en papel */
+      .barra-superior, .barra-filtros, .teclado-fracciones, .pie-pagina .enlace-retorno {
+        /* Retira controles interactivos de la hoja impresa */
+        display: none !important;
+      /* Cierra la ocultación para impresión */
+      }
+
+      /* Elimina el patrón de cuadrícula y fuerza fondo blanco puro para ahorrar tinta */
+      .envoltura-aplicacion {
+        /* Fuerza fondo blanco limpio */
+        background: #ffffff !important;
+        /* Asegura tinta negra legible */
+        color: #000000 !important;
+      /* Cierra la limpieza de fondo impreso */
+      }
+
+      /* Elimina sombras y evita que las tarjetas o tablas se corten a mitad de página */
+      .tarjeta-tecnica, .cabecera-guia, .acordeon-trampa, .contenedor-tabla {
+        /* Quita sombras decorativas en impresión */
+        box-shadow: none !important;
+        /* Evita saltos de página dentro de un bloque técnico */
+        break-inside: avoid;
+      /* Cierra la protección de cortes de página */
+      }
+
+      /* Permite que las tablas ocupen el ancho de hoja sin barra de desplazamiento */
+      .contenedor-tabla {
+        /* Desactiva recorte horizontal */
+        overflow: visible !important;
+      /* Cierra la adaptación de tabla impresa */
+      }
+
+      /* Permite compactar el ancho mínimo de la tabla para ajustar en papel carta */
+      .tabla-tecnica {
+        /* Elimina ancho mínimo fijo de pantalla */
+        min-width: 0;
+        /* Reduce ligeramente la letra para ajustar todas las columnas en la hoja */
+        font-size: 0.8rem;
+      /* Cierra la compactación tipográfica impresa */
+      }
+    /* Cierra el bloque de media query de impresión */
+    }  
+  </style>
+<!-- Cierra el bloque de estilos CSS3 nativo -->
+<!-- Cierra la cabecera de metadatos del documento -->
+</head>
+<!-- Abre el cuerpo visible de la aplicación web autocontenida -->
+<body>
+  <!-- Define la casilla oculta fija que controla el tema claro/oscuro mediante selector hermano (~) -->
+  <input type="checkbox" id="interruptor-tema" class="control-oculto" aria-label="Alternar modo taller oscuro">
+
+  <!-- Envuelve toda la interfaz para aplicar las variables dinámicas de tema claro y oscuro -->
+  <div class="envoltura-aplicacion">
+
+    <!-- Define la barra de navegación superior fija con retorno al laboratorio -->
+    <header class="barra-superior">
+      <!-- Centra y distribuye el enlace de retorno, las secciones y el conmutador de tema -->
+      <div class="barra-superior-interna">
+        <!-- Incluye el enlace limpio de retorno hacia hub/lab.html -->
+        <a href="./lab.html" class="enlace-retorno">&larr; Volver al Laboratorio</a>
+
+        <!-- Proporciona navegación semántica rápida hacia cada módulo técnico -->
+        <nav class="menu-anclas" aria-label="Navegación de secciones técnicas">
+          <!-- Enlaza directamente a la regla mental y calculadora de octavos -->
+          <a href="#truco-mental" class="enlace-seccion">1. Truco mental</a>
+          <!-- Enlaza directamente a la Tabla Maestra 1 de fracciones -->
+          <a href="#tabla-fracciones" class="enlace-seccion">2. Fracciones</a>
+          <!-- Enlaza directamente a la Tabla Maestra 2 de calibres -->
+          <a href="#tabla-calibres" class="enlace-seccion">3. Calibres</a>
+          <!-- Enlaza directamente a las cuatro trampas clásicas de obra -->
+          <a href="#trampas-obra" class="enlace-seccion">4. Trampas</a>
+          <!-- Enlaza directamente a la lista de chequeo de recibo -->
+          <a href="#chequeo-obra" class="enlace-seccion">5. Recibo</a>
+        <!-- Cierra el bloque de navegación interna -->
+        </nav>
+
+        <!-- Vincula esta etiqueta visual al checkbox oculto del modo oscuro -->
+        <label for="interruptor-tema" class="boton-tema" title="Cambiar entre papel técnico claro y modo taller oscuro">
+          <!-- Muestra el texto de acción cuando el tema claro está activo -->
+          <span class="etiqueta-modo-oscuro">&#9790; Modo Taller</span>
+          <!-- Muestra el texto de acción cuando el modo oscuro está activo -->
+          <span class="etiqueta-modo-claro">&#9728; Modo Claro</span>
+        <!-- Cierra el botón conmutador de tema -->
+        </label>
+      <!-- Cierra el contenedor interno de la barra superior -->
+      </div>
+    <!-- Cierra la barra superior fija -->
+    </header>
+
+    <!-- Abre el contenedor principal semántico del documento técnico -->
+    <main class="contenedor-principal">
+
+      <!-- Presenta el encabezado pedagógico y el diagrama vectorial de la pulgada -->
+      <section class="cabecera-guia" aria-labelledby="titulo-modulo">
+        <!-- Agrupa el título, clasificación y contexto de los tres sistemas de medida -->
+        <div>
+          <!-- Indica la categoría técnica del recurso dentro del laboratorio -->
+          <span class="insignia-modulo">Estructura Metálica &bull; Guía de Campo</span>
+          <!-- Define el título principal del recurso pedagógico -->
+          <h1 id="titulo-modulo" class="titulo-principal">Medidas en Estructura Metálica: Pulgadas, Milímetros y Calibres</h1>
+          <!-- Explica la coexistencia real de tres sistemas en planos y obra -->
+          <p class="descripcion-principal">En obra y en planos de estructura metálica se mezclan tres sistemas de medida al mismo tiempo: <strong>pulgadas fraccionarias</strong> (platinas, pernos, ángulos, soldadura y varillas), <strong>calibres</strong> (láminas delgadas, correas y tubería liviana) y <strong>milímetros</strong> (planos estructurales y medidas reales).</p>
+          <!-- Orienta la metodología pedagógica para memorizar la base y consultar las tablas -->
+          <p class="nota-pequena">Para dominar esto sin depender siempre de una tabla, primero aprende la regla mental del octavo de pulgada y luego apoya tus decisiones con las dos tablas maestras y la prevención de errores de obra.</p>
+        <!-- Cierra el bloque textual de cabecera -->
+        </div>
+
+        <!-- Enmarca la ilustración vectorial matemática de la regla en octavos y milímetros -->
+        <figure class="marco-svg">
+          <!-- Dibuja una regla técnica a escala exacta de 0" a 1" adaptable a modo claro y oscuro -->
+          <svg class="grafico-vectorial" viewBox="0 0 420 175" role="img" aria-label="Regla técnica graduada de cero a una pulgada mostrando divisiones en octavos, dieciseisavos y su equivalente en 25.4 milímetros">
+            <!-- Dibuja el cuerpo metálico de la regla graduada usando variables de tema -->
+            <rect x="20" y="34" width="380" height="72" rx="6" fill="var(--fondo-regla)" stroke="var(--texto-secundario)" stroke-width="2" />
+            <!-- Resalta la zona base de 1/8" (0 a 3.175 mm) en azul acero translúcido -->
+            <rect x="30" y="36" width="45" height="68" fill="var(--acento-acero-suave)" />
+            <!-- Traza la graduación principal de 0" -->
+            <line x1="30" y1="34" x2="30" y2="82" stroke="var(--texto-oscuro)" stroke-width="2.5" />
+            <!-- Traza la graduación de 1/16" -->
+            <line x1="52.5" y1="34" x2="52.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación destacada de 1/8" (unidad base) -->
+            <line x1="75" y1="34" x2="75" y2="74" stroke="var(--acento-acero)" stroke-width="2.5" />
+            <!-- Traza la graduación de 3/16" -->
+            <line x1="97.5" y1="34" x2="97.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 1/4" (2/8") -->
+            <line x1="120" y1="34" x2="120" y2="78" stroke="var(--texto-oscuro)" stroke-width="2" />
+            <!-- Traza la graduación de 5/16" -->
+            <line x1="142.5" y1="34" x2="142.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 3/8" -->
+            <line x1="165" y1="34" x2="165" y2="68" stroke="var(--texto-secundario)" stroke-width="1.8" />
+            <!-- Traza la graduación de 7/16" -->
+            <line x1="187.5" y1="34" x2="187.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 1/2" (4/8" = 12.7 mm) -->
+            <line x1="210" y1="34" x2="210" y2="82" stroke="var(--texto-oscuro)" stroke-width="2.3" />
+            <!-- Traza la graduación de 9/16" -->
+            <line x1="232.5" y1="34" x2="232.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 5/8" -->
+            <line x1="255" y1="34" x2="255" y2="68" stroke="var(--texto-secundario)" stroke-width="1.8" />
+            <!-- Traza la graduación de 11/16" -->
+            <line x1="277.5" y1="34" x2="277.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 3/4" (6/8" = 19.05 mm) -->
+            <line x1="300" y1="34" x2="300" y2="78" stroke="var(--texto-oscuro)" stroke-width="2" />
+            <!-- Traza la graduación de 13/16" -->
+            <line x1="322.5" y1="34" x2="322.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación de 7/8" -->
+            <line x1="345" y1="34" x2="345" y2="68" stroke="var(--texto-secundario)" stroke-width="1.8" />
+            <!-- Traza la graduación de 15/16" -->
+            <line x1="367.5" y1="34" x2="367.5" y2="56" stroke="var(--texto-secundario)" stroke-width="1.5" />
+            <!-- Traza la graduación principal de 1" (25.4 mm) -->
+            <line x1="390" y1="34" x2="390" y2="82" stroke="var(--texto-oscuro)" stroke-width="2.5" />
+            <!-- Etiqueta la marca 0" en la escala superior -->
+            <text x="30" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--texto-oscuro)">0"</text>
+            <!-- Etiqueta la marca destacada 1/8" -->
+            <text x="75" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="var(--acento-acero)">1/8"</text>
+            <!-- Etiqueta la marca 1/4" -->
+            <text x="120" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--texto-oscuro)">1/4"</text>
+            <!-- Etiqueta la marca 1/2" -->
+            <text x="210" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--texto-oscuro)">1/2"</text>
+            <!-- Etiqueta la marca 3/4" -->
+            <text x="300" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--texto-oscuro)">3/4"</text>
+            <!-- Etiqueta la marca 1" -->
+            <text x="390" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="var(--texto-oscuro)">1"</text>
+            <!-- Dibuja la cota superior de la unidad base de 1/8" -->
+            <line x1="30" y1="22" x2="75" y2="22" stroke="var(--acento-acero)" stroke-width="2" />
+            <!-- Muestra el texto de la cota superior 1/8" = 3.175 mm -->
+            <text x="52.5" y="15" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-acero)">3.175 mm</text>
+            <!-- Dibuja la línea de cota total inferior de 25.4 mm -->
+            <line x1="30" y1="130" x2="390" y2="130" stroke="var(--acento-obra)" stroke-width="2" />
+            <!-- Dibuja el remate izquierdo de la cota total -->
+            <line x1="30" y1="123" x2="30" y2="137" stroke="var(--acento-obra)" stroke-width="2" />
+            <!-- Dibuja el remate derecho de la cota total -->
+            <line x1="390" y1="123" x2="390" y2="137" stroke="var(--acento-obra)" stroke-width="2" />
+            <!-- Muestra el equivalente métrico total debajo de la regla -->
+            <text x="210" y="152" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="var(--acento-obra)">1" = 8/8" = 25.40 mm (12.7 mm en 1/2")</text>
+          <!-- Cierra el gráfico SVG de la regla graduada -->
+          </svg>
+          <!-- Describe el diagrama vectorial para contexto pedagógico -->
+          <figcaption class="nota-pequena">Escala técnica de 1 pulgada dividida en octavos: tu bloque mental es <strong>1/8" = 3.175 mm</strong>.</figcaption>
+        <!-- Cierra la figura del diagrama de regla -->
+        </figure>
+      <!-- Cierra la portada de la guía -->
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- SECCIÓN 1: EL TRUCO MENTAL Y CALCULADORA VISUAL                        -->
+      <!-- ====================================================================== -->
+      <section id="truco-mental" class="bloque-seccion" aria-labelledby="titulo-truco">
+        <!-- Muestra el encabezado numerado de la primera sección -->
+        <div class="encabezado-seccion">
+          <!-- Identifica visualmente la sección 1 -->
+          <span class="numero-seccion" aria-hidden="true">1</span>
+          <!-- Declara el título de la sección del truco mental -->
+          <h2 id="titulo-truco" class="titulo-seccion">El truco mental (para calcular de memoria)</h2>
+        <!-- Cierra el encabezado de sección 1 -->
+        </div>
+
+        <!-- Agrupa las cinco equivalencias base y la regla de oro de varillas -->
+        <article class="tarjeta-tecnica">
+          <!-- Enuncia la premisa central alrededor del octavo de pulgada -->
+          <p>Toda la construcción en pulgadas gira alrededor de <strong><code>1/8"</code></strong>. Memorizando estas cinco referencias resuelves mentalmente casi cualquier plano en segundos:</p>
+
+          <!-- Presenta en rejilla los cinco valores fundamentales de memoria -->
+          <div class="rejilla-unidades-base">
+            <!-- Ficha de 1 pulgada exacta -->
+            <div class="ficha-unidad">
+              <!-- Muestra la fracción de una pulgada -->
+              <span class="valor-fraccion">1"</span>
+              <!-- Muestra su equivalencia exacta en milímetros -->
+              <span class="valor-milimetros">= 25.4 mm</span>
+              <!-- Explica su equivalencia en octavos -->
+              <span class="nota-pequena">Equivale a 8/8" completos.</span>
+            <!-- Cierra la ficha de 1 pulgada -->
+            </div>
+
+            <!-- Ficha de media pulgada -->
+            <div class="ficha-unidad">
+              <!-- Muestra la fracción de media pulgada -->
+              <span class="valor-fraccion">1/2"</span>
+              <!-- Muestra su equivalencia exacta en milímetros -->
+              <span class="valor-milimetros">= 12.7 mm</span>
+              <!-- Indica su nombre usual y octavos -->
+              <span class="nota-pequena">4/8" ("de media").</span>
+            <!-- Cierra la ficha de media pulgada -->
+            </div>
+
+            <!-- Ficha de un cuarto de pulgada -->
+            <div class="ficha-unidad">
+              <!-- Muestra la fracción de un cuarto -->
+              <span class="valor-fraccion">1/4"</span>
+              <!-- Muestra su equivalencia exacta en milímetros -->
+              <span class="valor-milimetros">= 6.35 mm</span>
+              <!-- Indica su relación en octavos -->
+              <span class="nota-pequena">2/8" (dos octavos).</span>
+            <!-- Cierra la ficha de un cuarto -->
+            </div>
+
+            <!-- Ficha destacada de 1/8" como unidad base mental -->
+            <div class="ficha-unidad ficha-unidad-destacada">
+              <!-- Muestra la fracción base de un octavo -->
+              <span class="valor-fraccion">1/8"</span>
+              <!-- Muestra el valor exacto y redondeado práctico -->
+              <span class="valor-milimetros">= 3.175 mm (&approx; 3.2 mm)</span>
+              <!-- Remarca su papel de unidad base -->
+              <span class="nota-pequena"><strong>Tu unidad base mental.</strong></span>
+            <!-- Cierra la ficha destacada de 1/8" -->
+            </div>
+
+            <!-- Ficha de un dieciseisavo de pulgada -->
+            <div class="ficha-unidad">
+              <!-- Muestra la fracción de un dieciseisavo -->
+              <span class="valor-fraccion">1/16"</span>
+              <!-- Muestra el valor exacto y redondeado práctico -->
+              <span class="valor-milimetros">= 1.59 mm (&approx; 1.6 mm)</span>
+              <!-- Aclara su relación directa con el octavo -->
+              <span class="nota-pequena">La mitad exacta de un octavo.</span>
+            <!-- Cierra la ficha de 1/16" -->
+            </div>
+          <!-- Cierra la rejilla de cinco unidades base -->
+          </div>
+
+          <!-- Destaca la regla de oro de las varillas de refuerzo -->
+          <div class="caja-regla-oro">
+            <!-- Expone la equivalencia directa entre número de varilla y octavos -->
+            <p><strong>La regla de oro de las varillas:</strong> Del <strong>N.º 2 al N.º 8</strong>, el número de la varilla son literalmente <strong>octavos de pulgada</strong>.</p>
+            <!-- Lista los tres casos clásicos de obra para practicar el cálculo mental -->
+            <ul class="lista-ejemplos-varilla">
+              <!-- Ejemplo de varilla N.º 4 -->
+              <li class="item-ejemplo-varilla">Varilla <strong>N.º 4</strong> = <code>4/8"</code> = <code>1/2"</code> ("de media") &rarr; <code>4 &times; 3.175</code> = <strong>12.7 mm</strong>.</li>
+              <!-- Ejemplo de varilla N.º 5 -->
+              <li class="item-ejemplo-varilla">Varilla <strong>N.º 5</strong> = <code>5/8"</code> ("de cinco octavos") &rarr; <code>5 &times; 3.175</code> = <strong>15.9 mm</strong>.</li>
+              <!-- Ejemplo de varilla N.º 6 -->
+              <li class="item-ejemplo-varilla">Varilla <strong>N.º 6</strong> = <code>6/8"</code> = <code>3/4"</code> ("de tres cuartos") &rarr; <code>6 &times; 3.175</code> = <strong>19.1 mm</strong>.</li>
+            <!-- Cierra la lista de ejemplos de varillas -->
+            </ul>
+          <!-- Cierra la caja de regla de oro -->
+          </div>
+        <!-- Cierra la tarjeta del truco mental -->
+        </article>
+
+        <!-- Implementa la calculadora visual interactiva de fracciones y octavos -->
+        <article class="caja-calculadora" aria-labelledby="titulo-calculadora">
+          <!-- Titula el conversor interactivo de consulta rápida -->
+          <h3 id="titulo-calculadora">Conversor Visual de Octavos y Varillas</h3>
+          <!-- Explica cómo interactuar seleccionando cualquier fracción -->
+          <p class="nota-pequena">Selecciona una fracción para ver el cálculo en octavos, la medida exacta en milímetros, la varilla equivalente y su proporción real respecto a <code>1 1/4"</code>:</p>
+
+          <!-- Declara los 12 radios ocultos hermanos del teclado y visor para la máquina de estados -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-16" class="control-oculto">
+          <!-- Radio para seleccionar 1/8" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-8" class="control-oculto">
+          <!-- Radio para seleccionar 3/16" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-3-16" class="control-oculto">
+          <!-- Radio para seleccionar 1/4" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-4" class="control-oculto">
+          <!-- Radio para seleccionar 5/16" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-5-16" class="control-oculto">
+          <!-- Radio para seleccionar 3/8" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-3-8" class="control-oculto">
+          <!-- Radio seleccionado por defecto para 1/2" ("de media") -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-2" class="control-oculto" checked>
+          <!-- Radio para seleccionar 5/8" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-5-8" class="control-oculto">
+          <!-- Radio para seleccionar 3/4" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-3-4" class="control-oculto">
+          <!-- Radio para seleccionar 7/8" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-7-8" class="control-oculto">
+          <!-- Radio para seleccionar 1" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-0" class="control-oculto">
+          <!-- Radio para seleccionar 1 1/4" -->
+          <input type="radio" name="calculadora-fraccion" id="calc-1-1-4" class="control-oculto">
+
+          <!-- Despliega el teclado de 12 fracciones enlazado a cada radio oculto -->
+          <div class="teclado-fracciones" role="group" aria-label="Selector de fracciones en pulgadas">
+            <!-- Tecla para 1/16" -->
+            <label for="calc-1-16" class="boton-selector">1/16"</label>
+            <!-- Tecla para 1/8" -->
+            <label for="calc-1-8" class="boton-selector">1/8"</label>
+            <!-- Tecla para 3/16" -->
+            <label for="calc-3-16" class="boton-selector">3/16"</label>
+            <!-- Tecla para 1/4" -->
+            <label for="calc-1-4" class="boton-selector">1/4"</label>
+            <!-- Tecla para 5/16" -->
+            <label for="calc-5-16" class="boton-selector">5/16"</label>
+            <!-- Tecla para 3/8" -->
+            <label for="calc-3-8" class="boton-selector">3/8"</label>
+            <!-- Tecla para 1/2" -->
+            <label for="calc-1-2" class="boton-selector">1/2"</label>
+            <!-- Tecla para 5/8" -->
+            <label for="calc-5-8" class="boton-selector">5/8"</label>
+            <!-- Tecla para 3/4" -->
+            <label for="calc-3-4" class="boton-selector">3/4"</label>
+            <!-- Tecla para 7/8" -->
+            <label for="calc-7-8" class="boton-selector">7/8"</label>
+            <!-- Tecla para 1" -->
+            <label for="calc-1-0" class="boton-selector">1"</label>
+            <!-- Tecla para 1 1/4" -->
+            <label for="calc-1-1-4" class="boton-selector">1 1/4"</label>
+          <!-- Cierra el teclado interactivo de fracciones -->
+          </div>
+
+          <!-- Contiene los 12 paneles de resultados donde CSS muestra solo el elegido -->
+          <div class="visor-calculadora">
+            <!-- Resultado calculado para 1/16" -->
+            <div class="panel-resultado-fraccion res-1-16">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">1.59 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">0.5 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Un dieciséis &bull; —</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-5"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Lámina delgada (casi igual a Calibre 16).</p></div>
+            <!-- Cierra panel de 1/16" -->
+            </div>
+
+            <!-- Resultado calculado para 1/8" -->
+            <div class="panel-resultado-fraccion res-1-8">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">3.18 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">1 &times; 3.175 (Base)</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Un octavo &bull; —</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-10"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Espesor mínimo común en ángulos livianos, tubos y soldaduras pequeñas.</p></div>
+            <!-- Cierra panel de 1/8" -->
+            </div>
+
+            <!-- Resultado calculado para 3/16" -->
+            <div class="panel-resultado-fraccion res-3-16">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">4.76 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">1.5 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Tres dieciséis &bull; —</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-15"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Ángulos, cartelas livianas y cateto de soldadura muy común (&approx; 5 mm).</p></div>
+            <!-- Cierra panel de 3/16" -->
+            </div>
+
+            <!-- Resultado calculado para 1/4" -->
+            <div class="panel-resultado-fraccion res-1-4">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">6.35 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">2 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Un cuarto &bull; N.º 2</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-20"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Platinas livianas, atiesadores, soldadura de 6 mm, flejes/estribos.</p></div>
+            <!-- Cierra panel de 1/4" -->
+            </div>
+
+            <!-- Resultado calculado para 5/16" -->
+            <div class="panel-resultado-fraccion res-5-16">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">7.94 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">2.5 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Cinco dieciséis &bull; —</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-25"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Platinas intermedias, catetos de soldadura (&approx; 8 mm).</p></div>
+            <!-- Cierra panel de 5/16" -->
+            </div>
+
+            <!-- Resultado calculado para 3/8" -->
+            <div class="panel-resultado-fraccion res-3-8">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">9.53 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">3 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Tres octavos &bull; N.º 3</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-30"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Placas de conexión, ángulos estructurales, estribos/refuerzo.</p></div>
+            <!-- Cierra panel de 3/8" -->
+            </div>
+
+            <!-- Resultado calculado para 1/2" (seleccionado por defecto) -->
+            <div class="panel-resultado-fraccion res-1-2">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">12.70 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">4 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">"De media" &bull; N.º 4</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-40"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Placas base medianas, pernos menores, anclajes livianos, refuerzo principal.</p></div>
+            <!-- Cierra panel de 1/2" -->
+            </div>
+
+            <!-- Resultado calculado para 5/8" -->
+            <div class="panel-resultado-fraccion res-5-8">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">15.88 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">5 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">"Cinco octavos" &bull; N.º 5</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-50"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Perno estructural estándar (ej. ASTM F3125 Gr. A325) en obras medianas y anclajes.</p></div>
+            <!-- Cierra panel de 5/8" -->
+            </div>
+
+            <!-- Resultado calculado para 3/4" -->
+            <div class="panel-resultado-fraccion res-3-4">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">19.05 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">6 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">"Tres cuartos" &bull; N.º 6</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-60"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Perno estructural más usado en acero (viga-columna), placas base gruesas.</p></div>
+            <!-- Cierra panel de 3/4" -->
+            </div>
+
+            <!-- Resultado calculado para 7/8" -->
+            <div class="panel-resultado-fraccion res-7-8">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">22.23 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">7 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Siete octavos &bull; N.º 7</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-70"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Pernos de alta capacidad y conexiones de momento pesadas.</p></div>
+            <!-- Cierra panel de 7/8" -->
+            </div>
+
+            <!-- Resultado calculado para 1" -->
+            <div class="panel-resultado-fraccion res-1-0">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">25.40 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">8 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">"Una pulgada" &bull; N.º 8</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-80"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Placas base pesadas, anclajes de columnas principales.</p></div>
+            <!-- Cierra panel de 1" -->
+            </div>
+
+            <!-- Resultado calculado para 1 1/4" -->
+            <div class="panel-resultado-fraccion res-1-1-4">
+              <!-- Métrica de milímetros exactos -->
+              <div class="dato-visor"><span class="rotulo-visor">Medida exacta</span><span class="cifra-visor">31.75 mm</span></div>
+              <!-- Métrica del truco mental en octavos -->
+              <div class="dato-visor"><span class="rotulo-visor">Cálculo en octavos</span><span class="cifra-visor">10 &times; 3.175</span></div>
+              <!-- Métrica del nombre de obra y varilla -->
+              <div class="dato-visor"><span class="rotulo-visor">En obra / Varilla</span><span class="cifra-visor">Pulgada y cuarto &bull; N.º 10*</span></div>
+              <!-- Barra proporcional y aplicación -->
+              <div class="barra-escala-contenedor"><span class="rotulo-visor">Proporción visual (base 1 1/4" = 31.75 mm)</span><div class="riel-escala"><div class="relleno-escala escala-100"></div></div><p class="nota-pequena"><strong>Uso típico:</strong> Anclajes industriales pesados y placas de gran espesor (*Varilla N.º 10 = 32.3 mm).</p></div>
+            <!-- Cierra panel de 1 1/4" -->
+            </div>
+          <!-- Cierra el visor de resultados de la calculadora -->
+          </div>
+        <!-- Cierra la caja de calculadora interactiva -->
+        </article>
+      <!-- Cierra la sección 1 del truco mental -->
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- SECCIÓN 2: TABLA MAESTRA 1 (FRACCIONES DE PULGADA A MILÍMETROS)        -->
+      <!-- ====================================================================== -->
+      <section id="tabla-fracciones" class="bloque-seccion" aria-labelledby="titulo-tabla-1">
+        <!-- Muestra el encabezado numerado de la segunda sección -->
+        <div class="encabezado-seccion">
+          <!-- Identifica visualmente la sección 2 -->
+          <span class="numero-seccion" aria-hidden="true">2</span>
+          <!-- Declara el título de la Tabla Maestra 1 -->
+          <h2 id="titulo-tabla-1" class="titulo-seccion">Tabla Maestra 1: Fracciones de pulgada a milímetros</h2>
+        <!-- Cierra el encabezado de sección 2 -->
+        </div>
+
+        <!-- Indica el alcance técnico de la Tabla Maestra 1 -->
+        <p class="nota-pequena">Aplica para espesores de platinas, pernos estructurales, filetes de soldadura, alas de ángulos y diámetros de varilla.</p>
+
+        <!-- Radio oculto para mostrar todas las filas de la Tabla 1 -->
+        <input type="radio" name="filtro-tabla-1" id="filtro-t1-todos" class="control-oculto" checked>
+        <!-- Radio oculto para filtrar solo filas con equivalencia de varilla NTC 2289 -->
+        <input type="radio" name="filtro-tabla-1" id="filtro-t1-varillas" class="control-oculto">
+        <!-- Radio oculto para filtrar diámetros típicos de pernos estructurales -->
+        <input type="radio" name="filtro-tabla-1" id="filtro-t1-pernos" class="control-oculto">
+        <!-- Radio oculto para filtrar espesores habituales de platinas y soldadura -->
+        <input type="radio" name="filtro-tabla-1" id="filtro-t1-platinas" class="control-oculto">
+
+        <!-- Presenta los botones de filtrado instantáneo sin estilos inline -->
+        <div class="fila-controles barra-filtros" role="group" aria-label="Filtrar filas de Tabla Maestra 1">
+          <!-- Etiqueta descriptiva de los filtros -->
+          <span class="nota-pequena"><strong>Filtrar vista:</strong></span>
+          <!-- Botón para ver todas las 12 medidas -->
+          <label for="filtro-t1-todos" class="boton-selector">Todas (12)</label>
+          <!-- Botón para ver solo varillas NTC 2289 -->
+          <label for="filtro-t1-varillas" class="boton-selector">Varillas NTC 2289</label>
+          <!-- Botón para ver solo pernos y anclajes -->
+          <label for="filtro-t1-pernos" class="boton-selector">Pernos y Anclajes</label>
+          <!-- Botón para ver solo platinas y soldadura -->
+          <label for="filtro-t1-platinas" class="boton-selector">Platinas y Soldadura</label>
+        <!-- Cierra la barra de filtros de la Tabla 1 -->
+        </div>
+
+        <!-- Envuelve la Tabla Maestra 1 para permitir desplazamiento horizontal en pantallas pequeñas -->
+        <div class="contenedor-tabla">
+          <!-- Declara la tabla semántica con cifras tabulares -->
+          <table class="tabla-tecnica">
+            <!-- Agrupa los encabezados de columna -->
+            <thead>
+              <!-- Fila de encabezados de Tabla Maestra 1 -->
+              <tr>
+                <!-- Columna de fracción en pulgadas -->
+                <th scope="col">Fracción (")</th>
+                <!-- Columna de equivalencia en octavos -->
+                <th scope="col">En octavos (Truco)</th>
+                <!-- Columna de denominación coloquial en obra -->
+                <th scope="col">Cómo se dice en obra</th>
+                <!-- Columna de conversión exacta en milímetros -->
+                <th scope="col">Medida exacta (mm)</th>
+                <!-- Columna de designación NTC 2289 -->
+                <th scope="col">Varilla (NTC 2289)</th>
+                <!-- Columna de aplicaciones estructurales típicas -->
+                <th scope="col">Uso típico en estructura metálica</th>
+              <!-- Cierra la fila de encabezados -->
+              </tr>
+            <!-- Cierra la cabecera de tabla -->
+            </thead>
+            <!-- Contiene las 12 filas maestras clasificadas para filtrado CSS -->
+            <tbody>
+              <!-- Fila 1: 1/16" -->
+              <tr class="fila-platina">
+                <!-- Fracción 1/16" -->
+                <td class="celda-numerica dato-destacado">1/16"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">0.5 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Un dieciséis</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">1.59</td>
+                <!-- Sin varilla equivalente -->
+                <td class="celda-numerica">—</td>
+                <!-- Uso típico -->
+                <td>Lámina delgada (casi igual a Calibre 16)</td>
+              <!-- Cierra fila 1/16" -->
+              </tr>
+              <!-- Fila 2: 1/8" -->
+              <tr class="fila-platina">
+                <!-- Fracción 1/8" -->
+                <td class="celda-numerica dato-destacado">1/8"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">1 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Un octavo</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">3.18</td>
+                <!-- Sin varilla equivalente -->
+                <td class="celda-numerica">—</td>
+                <!-- Uso típico -->
+                <td>Espesor mínimo común en ángulos livianos, tubos y soldaduras pequeñas</td>
+              <!-- Cierra fila 1/8" -->
+              </tr>
+              <!-- Fila 3: 3/16" -->
+              <tr class="fila-platina">
+                <!-- Fracción 3/16" -->
+                <td class="celda-numerica dato-destacado">3/16"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">1.5 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Tres dieciséis</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">4.76</td>
+                <!-- Sin varilla equivalente -->
+                <td class="celda-numerica">—</td>
+                <!-- Uso típico -->
+                <td>Ángulos, cartelas livianas y cateto de soldadura muy común (&approx; 5 mm)</td>
+              <!-- Cierra fila 3/16" -->
+              </tr>
+              <!-- Fila 4: 1/4" -->
+              <tr class="fila-varilla fila-platina">
+                <!-- Fracción 1/4" -->
+                <td class="celda-numerica dato-destacado">1/4"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">2 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Un cuarto</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">6.35</td>
+                <!-- Varilla N.º 2 -->
+                <td class="celda-numerica"><strong>N.º 2</strong> (6.35 mm)</td>
+                <!-- Uso típico -->
+                <td>Platinas livianas, atiesadores, soldadura de 6 mm, flejes/estribos</td>
+              <!-- Cierra fila 1/4" -->
+              </tr>
+              <!-- Fila 5: 5/16" -->
+              <tr class="fila-platina">
+                <!-- Fracción 5/16" -->
+                <td class="celda-numerica dato-destacado">5/16"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">2.5 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Cinco dieciséis</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">7.94</td>
+                <!-- Sin varilla equivalente -->
+                <td class="celda-numerica">—</td>
+                <!-- Uso típico -->
+                <td>Platinas intermedias, catetos de soldadura (&approx; 8 mm)</td>
+              <!-- Cierra fila 5/16" -->
+              </tr>
+              <!-- Fila 6: 3/8" -->
+              <tr class="fila-varilla fila-platina">
+                <!-- Fracción 3/8" -->
+                <td class="celda-numerica dato-destacado">3/8"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">3 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Tres octavos</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">9.53</td>
+                <!-- Varilla N.º 3 -->
+                <td class="celda-numerica"><strong>N.º 3</strong> (9.5 mm)</td>
+                <!-- Uso típico -->
+                <td>Placas de conexión, ángulos estructurales, estribos/refuerzo</td>
+              <!-- Cierra fila 3/8" -->
+              </tr>
+              <!-- Fila 7: 1/2" -->
+              <tr class="fila-varilla fila-perno fila-platina">
+                <!-- Fracción 1/2" -->
+                <td class="celda-numerica dato-destacado">1/2"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">4 / 8</td>
+                <!-- Nombre popular destacado -->
+                <td><strong>"De media"</strong></td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">12.70</td>
+                <!-- Varilla N.º 4 -->
+                <td class="celda-numerica"><strong>N.º 4</strong> (12.7 mm)</td>
+                <!-- Uso típico -->
+                <td>Placas base medianas, pernos menores, anclajes livianos, refuerzo principal</td>
+              <!-- Cierra fila 1/2" -->
+              </tr>
+              <!-- Fila 8: 5/8" -->
+              <tr class="fila-varilla fila-perno">
+                <!-- Fracción 5/8" -->
+                <td class="celda-numerica dato-destacado">5/8"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">5 / 8</td>
+                <!-- Nombre popular destacado -->
+                <td><strong>"Cinco octavos"</strong></td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">15.88</td>
+                <!-- Varilla N.º 5 -->
+                <td class="celda-numerica"><strong>N.º 5</strong> (15.9 mm)</td>
+                <!-- Uso típico con insignia de perno estándar -->
+                <td><span class="etiqueta-obra">Perno estándar</span> <strong>Perno estructural estándar</strong> (ej. ASTM F3125 Gr. A325) en obras medianas y anclajes</td>
+              <!-- Cierra fila 5/8" -->
+              </tr>
+              <!-- Fila 9: 3/4" -->
+              <tr class="fila-varilla fila-perno fila-platina">
+                <!-- Fracción 3/4" -->
+                <td class="celda-numerica dato-destacado">3/4"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">6 / 8</td>
+                <!-- Nombre popular destacado -->
+                <td><strong>"Tres cuartos"</strong></td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">19.05</td>
+                <!-- Varilla N.º 6 -->
+                <td class="celda-numerica"><strong>N.º 6</strong> (19.1 mm)</td>
+                <!-- Uso típico con insignia de perno más usado -->
+                <td><span class="etiqueta-obra">Más usado</span> <strong>Perno estructural más usado en acero</strong> (viga-columna), placas base gruesas</td>
+              <!-- Cierra fila 3/4" -->
+              </tr>
+              <!-- Fila 10: 7/8" -->
+              <tr class="fila-varilla fila-perno">
+                <!-- Fracción 7/8" -->
+                <td class="celda-numerica dato-destacado">7/8"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">7 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Siete octavos</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">22.23</td>
+                <!-- Varilla N.º 7 -->
+                <td class="celda-numerica"><strong>N.º 7</strong> (22.2 mm)</td>
+                <!-- Uso típico -->
+                <td>Pernos de alta capacidad y conexiones de momento pesadas</td>
+              <!-- Cierra fila 7/8" -->
+              </tr>
+              <!-- Fila 11: 1" -->
+              <tr class="fila-varilla fila-perno fila-platina">
+                <!-- Fracción 1" -->
+                <td class="celda-numerica dato-destacado">1"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">8 / 8</td>
+                <!-- Nombre popular destacado -->
+                <td><strong>"Una pulgada"</strong></td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">25.40</td>
+                <!-- Varilla N.º 8 -->
+                <td class="celda-numerica"><strong>N.º 8</strong> (25.4 mm)</td>
+                <!-- Uso típico -->
+                <td>Placas base pesadas, anclajes de columnas principales</td>
+              <!-- Cierra fila 1" -->
+              </tr>
+              <!-- Fila 12: 1 1/4" -->
+              <tr class="fila-varilla fila-perno fila-platina">
+                <!-- Fracción 1 1/4" -->
+                <td class="celda-numerica dato-destacado">1 1/4"</td>
+                <!-- En octavos -->
+                <td class="celda-numerica">10 / 8</td>
+                <!-- Nombre en obra -->
+                <td>Pulgada y cuarto</td>
+                <!-- Medida exacta en mm -->
+                <td class="celda-numerica dato-destacado">31.75</td>
+                <!-- Varilla N.º 10 con asterisco técnico -->
+                <td class="celda-numerica"><strong>N.º 10</strong> (32.3 mm*)</td>
+                <!-- Uso típico -->
+                <td>Anclajes industriales pesados y placas de gran espesor</td>
+              <!-- Cierra fila 1 1/4" -->
+              </tr>
+            <!-- Cierra el cuerpo de la Tabla Maestra 1 -->
+            </tbody>
+          <!-- Cierra la Tabla Maestra 1 -->
+          </table>
+        <!-- Cierra el contenedor desplazable de Tabla 1 -->
+        </div>
+
+        <!-- Presenta la nota técnica aclaratoria sobre varillas a partir de la N.º 9 -->
+        <aside class="aviso-tecnico" aria-label="Nota técnica sobre varillas mayores a número 8">
+          <!-- Explica la diferencia histórica de área para varillas N.º 9 y N.º 10 -->
+          <p><strong>*Nota técnica:</strong> A partir de la varilla <strong>N.º 9</strong>, el diámetro nominal deja de coincidir exactamente con los octavos de pulgada porque conserva el área de antiguas barras cuadradas (por eso la <strong>N.º 10</strong> mide <code>32.3 mm</code> y no <code>31.75 mm</code>).</p>
+        <!-- Cierra la nota técnica de Tabla 1 -->
+        </aside>
+      <!-- Cierra la sección 2 de fracciones -->
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- SECCIÓN 3: TABLA MAESTRA 2 (CALIBRES DE LÁMINAS, CORREAS Y TUBERÍA)    -->
+      <!-- ====================================================================== -->
+      <section id="tabla-calibres" class="bloque-seccion" aria-labelledby="titulo-tabla-2">
+        <!-- Muestra el encabezado numerado de la tercera sección -->
+        <div class="encabezado-seccion">
+          <!-- Identifica visualmente la sección 3 -->
+          <span class="numero-seccion" aria-hidden="true">3</span>
+          <!-- Declara el título de la Tabla Maestra 2 -->
+          <h2 id="titulo-tabla-2" class="titulo-seccion">Tabla Maestra 2: Calibres (Láminas delgadas, correas C/Z y tubería)</h2>
+        <!-- Cierra el encabezado de sección 3 -->
+        </div>
+
+        <!-- Organiza la explicación de regla inversa y el esquema SVG de galga escalonada -->
+        <div class="rejilla-dos-columnas">
+          <!-- Explica la lógica inversa del Gauge y la advertencia entre normas -->
+          <article class="tarjeta-tecnica">
+            <!-- Expone el umbral de 3.5 mm y la regla inversa de calibres -->
+            <p>Para espesores menores a ~3.5 mm se suele hablar en <strong>calibres (Gauge)</strong>. Funciona al revés: <strong>a menor número de calibre, más gruesa es la lámina</strong>. Arriba del Calibre 10 se deja de usar calibre y se pasa a fracciones de pulgada (<code>3/16"</code>, <code>1/4"</code>, etc.) o milímetros cerrados.</p>
+            <!-- Destaca la advertencia sobre diferencias entre MSG, Galvanizada y BWG -->
+            <div class="aviso-tecnico aviso-advertencia">
+              <!-- Explica por qué un mismo calibre tiene tres espesores distintos según el producto -->
+              <p><strong>Advertencia clave:</strong> El calibre no es universal. El espesor cambia ligeramente según si es lámina de acero negro laminado (<strong>MSG</strong>), lámina <strong>galvanizada</strong> (suma el recubrimiento de zinc) o tubería (<strong>BWG</strong>).</p>
+            <!-- Cierra el recuadro de advertencia -->
+            </div>
+          <!-- Cierra la tarjeta conceptual de calibres -->
+          </article>
+
+          <!-- Ilustra mediante SVG la progresión inversa de espesores desde Cal. 24 hasta Cal. 10 -->
+          <figure class="marco-svg">
+            <!-- Dibuja una galga escalonada proporcional adaptable a modo claro y oscuro -->
+            <svg class="grafico-vectorial" viewBox="0 0 420 175" role="img" aria-label="Diagrama escalonado que compara el espesor creciente desde Calibre 24 con 0.61 milímetros hasta Calibre 10 con 3.42 milímetros">
+              <!-- Título interno del esquema de galga con variable de acento adaptable -->
+              <text x="210" y="20" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="var(--acento-acero)">REGLA INVERSA: MENOR CALIBRE = MAYOR ESPESOR (MSG)</text>
+              <!-- Peldaño proporcional Cal. 24 (0.61 mm) -->
+              <rect x="20" y="122" width="32" height="16" rx="2" fill="var(--texto-secundario)" opacity="0.55" />
+              <!-- Peldaño proporcional Cal. 22 (0.76 mm) -->
+              <rect x="62" y="118" width="32" height="20" rx="2" fill="var(--texto-secundario)" opacity="0.65" />
+              <!-- Peldaño proporcional Cal. 20 (0.91 mm) -->
+              <rect x="104" y="114" width="32" height="24" rx="2" fill="var(--texto-secundario)" opacity="0.78" />
+              <!-- Peldaño proporcional Cal. 18 (1.21 mm) -->
+              <rect x="146" y="106" width="32" height="32" rx="2" fill="var(--texto-secundario)" opacity="0.92" />
+              <!-- Peldaño proporcional Cal. 16 (1.52 mm) -->
+              <rect x="188" y="98" width="32" height="40" rx="2" fill="var(--acento-acero)" opacity="0.72" />
+              <!-- Peldaño destacado Cal. 14 (1.90 mm, el más usado en correas) -->
+              <rect x="230" y="88" width="32" height="50" rx="2" fill="var(--acento-obra)" />
+              <!-- Peldaño proporcional Cal. 12 (2.66 mm) -->
+              <rect x="272" y="68" width="32" height="70" rx="2" fill="var(--acento-acero)" opacity="0.86" />
+              <!-- Peldaño proporcional Cal. 11 (3.04 mm) -->
+              <rect x="314" y="58" width="32" height="80" rx="2" fill="var(--acento-acero)" opacity="0.93" />
+              <!-- Peldaño proporcional Cal. 10 (3.42 mm) -->
+              <rect x="356" y="48" width="36" height="90" rx="2" fill="var(--acento-acero)" />
+              <!-- Etiqueta Cal. 24 -->
+              <text x="36" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-secundario)">C24</text>
+              <!-- Etiqueta Cal. 22 -->
+              <text x="78" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-secundario)">C22</text>
+              <!-- Etiqueta Cal. 20 -->
+              <text x="120" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-secundario)">C20</text>
+              <!-- Etiqueta Cal. 18 -->
+              <text x="162" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-secundario)">C18</text>
+              <!-- Etiqueta Cal. 16 -->
+              <text x="204" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-acero)">C16</text>
+              <!-- Etiqueta destacada Cal. 14 -->
+              <text x="246" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-obra)">C14*</text>
+              <!-- Etiqueta Cal. 12 -->
+              <text x="288" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-acero)">C12</text>
+              <!-- Etiqueta Cal. 11 -->
+              <text x="330" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-acero)">C11</text>
+              <!-- Etiqueta Cal. 10 -->
+              <text x="374" y="154" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-acero)">C10</text>
+              <!-- Cota de espesor mínimo C24 -->
+              <text x="36" y="116" text-anchor="middle" font-family="monospace" font-size="9" fill="var(--texto-secundario)">0.61</text>
+              <!-- Cota de espesor popular C14 -->
+              <text x="246" y="82" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="var(--acento-obra)">1.90</text>
+              <!-- Cota de espesor máximo C10 -->
+              <text x="374" y="42" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="var(--acento-acero)">3.42</text>
+            <!-- Cierra el gráfico SVG de galga de calibres -->
+            </svg>
+            <!-- Pie de figura explicando el destaque de Cal. 14 -->
+            <figcaption class="nota-pequena">Comparación proporcional de espesor en <code>mm</code> (*Cal. 14 es el rey de correas C/Z).</figcaption>
+          <!-- Cierra el marco SVG de calibres -->
+          </figure>
+        <!-- Cierra la rejilla introductoria de sección 3 -->
+        </div>
+
+        <!-- Radio oculto para comparar las tres normas de calibre simultáneamente -->
+        <input type="radio" name="enfoque-calibres" id="enfoque-cal-todos" class="control-oculto" checked>
+        <!-- Radio oculto para resaltar la columna de Acero Negro MSG -->
+        <input type="radio" name="enfoque-calibres" id="enfoque-cal-msg" class="control-oculto">
+        <!-- Radio oculto para resaltar la columna de Lámina Galvanizada -->
+        <input type="radio" name="enfoque-calibres" id="enfoque-cal-galv" class="control-oculto">
+        <!-- Radio oculto para resaltar la columna de Tubería BWG -->
+        <input type="radio" name="enfoque-calibres" id="enfoque-cal-bwg" class="control-oculto">
+
+        <!-- Presenta los controles interactivos para enfocar una columna específica sin estilos inline -->
+        <div class="fila-controles barra-filtros" role="group" aria-label="Resaltar norma de calibre">
+          <!-- Texto guía para el usuario -->
+          <span class="nota-pequena"><strong>Enfocar material:</strong></span>
+          <!-- Botón para comparar las tres columnas sin atenuación -->
+          <label for="enfoque-cal-todos" class="boton-selector">Comparar Todas</label>
+          <!-- Botón para enfocar Acero Negro MSG -->
+          <label for="enfoque-cal-msg" class="boton-selector">Acero Negro (MSG)</label>
+          <!-- Botón para enfocar Lámina Galvanizada -->
+          <label for="enfoque-cal-galv" class="boton-selector">Galvanizada</label>
+          <!-- Botón para enfocar Tubería BWG -->
+          <label for="enfoque-cal-bwg" class="boton-selector">Tubería (BWG)</label>
+        <!-- Cierra la barra de enfoque de Tabla 2 -->
+        </div>
+
+        <!-- Envuelve la Tabla Maestra 2 con desplazamiento horizontal seguro -->
+        <div class="contenedor-tabla">
+          <!-- Declara la tabla técnica de calibres del 24 al 10 -->
+          <table class="tabla-tecnica">
+            <!-- Agrupa los encabezados de columna de Tabla 2 -->
+            <thead>
+              <!-- Fila de encabezados de Tabla Maestra 2 -->
+              <tr>
+                <!-- Columna de número de calibre -->
+                <th scope="col">Calibre</th>
+                <!-- Columna de Acero Negro MSG -->
+                <th scope="col" class="col-msg">Acero Negro MSG (mm)</th>
+                <!-- Columna de Lámina Galvanizada -->
+                <th scope="col" class="col-galv">Galvanizada (mm)</th>
+                <!-- Columna de Tubería BWG -->
+                <th scope="col" class="col-bwg">Tubería BWG (mm)</th>
+                <!-- Columna de referencia comercial y uso típico -->
+                <th scope="col">Referencia comercial y uso típico</th>
+              <!-- Cierra fila de encabezados de Tabla 2 -->
+              </tr>
+            <!-- Cierra cabecera de Tabla 2 -->
+            </thead>
+            <!-- Contiene las 9 filas maestras de calibres -->
+            <tbody>
+              <!-- Fila Cal. 24 -->
+              <tr>
+                <!-- Calibre 24 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 24 <span class="barra-calibre-mini grosor-c24" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">0.61</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">0.70</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">0.56</td>
+                <!-- Uso típico -->
+                <td>Tejas y cubiertas livianas (no estructural)</td>
+              <!-- Cierra fila Cal. 24 -->
+              </tr>
+              <!-- Fila Cal. 22 -->
+              <tr>
+                <!-- Calibre 22 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 22 <span class="barra-calibre-mini grosor-c22" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">0.76</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">0.85</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">0.71</td>
+                <!-- Uso típico -->
+                <td>Lámina colaborante (<em>steel deck</em>) liviana (~ 0.75 mm)</td>
+              <!-- Cierra fila Cal. 22 -->
+              </tr>
+              <!-- Fila Cal. 20 -->
+              <tr>
+                <!-- Calibre 20 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 20 <span class="barra-calibre-mini grosor-c20" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">0.91</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">1.01</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">0.89</td>
+                <!-- Uso típico -->
+                <td><em>Steel deck</em> estándar (~ 0.90 mm), perfilería liviana de fachada</td>
+              <!-- Cierra fila Cal. 20 -->
+              </tr>
+              <!-- Fila Cal. 18 -->
+              <tr>
+                <!-- Calibre 18 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 18 <span class="barra-calibre-mini grosor-c18" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">1.21</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">1.31</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">1.24</td>
+                <!-- Uso típico -->
+                <td><em>Steel deck</em> pesado (~ 1.20 mm), carpintería metálica y cerramientos</td>
+              <!-- Cierra fila Cal. 18 -->
+              </tr>
+              <!-- Fila Cal. 16 -->
+              <tr>
+                <!-- Calibre 16 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 16 <span class="barra-calibre-mini grosor-c16" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">1.52</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">1.61</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">1.65</td>
+                <!-- Uso típico -->
+                <td>Correas/perlines livianos, tubería estructural pequeña (&approx; 1.5 mm o <code>1/16"</code>)</td>
+              <!-- Cierra fila Cal. 16 -->
+              </tr>
+              <!-- Fila Cal. 14 -->
+              <tr>
+                <!-- Calibre 14 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 14 <span class="barra-calibre-mini grosor-c14" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">1.90</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">1.99</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">2.11</td>
+                <!-- Uso típico con etiqueta de más usado -->
+                <td><span class="etiqueta-obra">El más usado</span> en correas C/Z y tubería estructural liviana (comercial: <code>2.0 mm</code>)</td>
+              <!-- Cierra fila Cal. 14 -->
+              </tr>
+              <!-- Fila Cal. 12 -->
+              <tr>
+                <!-- Calibre 12 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 12 <span class="barra-calibre-mini grosor-c12" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">2.66</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">2.75</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">2.77</td>
+                <!-- Uso típico -->
+                <td>Correas de mayor luz y tubería estructural media (comercial: <code>2.5 mm</code>)</td>
+              <!-- Cierra fila Cal. 12 -->
+              </tr>
+              <!-- Fila Cal. 11 -->
+              <tr>
+                <!-- Calibre 11 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 11 <span class="barra-calibre-mini grosor-c11" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">3.04</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">3.13</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">3.05</td>
+                <!-- Uso típico -->
+                <td>Frontera con <code>1/8"</code> (comercial: <code>3.0 mm</code>); tubería estructural robusta</td>
+              <!-- Cierra fila Cal. 11 -->
+              </tr>
+              <!-- Fila Cal. 10 -->
+              <tr>
+                <!-- Calibre 10 con barra proporcional -->
+                <td class="celda-numerica dato-destacado">Cal. 10 <span class="barra-calibre-mini grosor-c10" aria-hidden="true"></span></td>
+                <!-- Espesor MSG -->
+                <td class="celda-numerica col-msg">3.42</td>
+                <!-- Espesor Galvanizada -->
+                <td class="celda-numerica col-galv">3.51</td>
+                <!-- Espesor BWG -->
+                <td class="celda-numerica col-bwg">3.40</td>
+                <!-- Uso típico -->
+                <td>Transición a lámina gruesa</td>
+              <!-- Cierra fila Cal. 10 -->
+              </tr>
+            <!-- Cierra cuerpo de Tabla Maestra 2 -->
+            </tbody>
+          <!-- Cierra Tabla Maestra 2 -->
+          </table>
+        <!-- Cierra el contenedor desplazable de Tabla 2 -->
+        </div>
+      <!-- Cierra la sección 3 de calibres -->
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- SECCIÓN 4: CUATRO TRAMPAS CLÁSICAS DE OBRA (CON DIAGRAMAS SVG)         -->
+      <!-- ====================================================================== -->
+      <section id="trampas-obra" class="bloque-seccion" aria-labelledby="titulo-trampas">
+        <!-- Muestra el encabezado numerado de la cuarta sección -->
+        <div class="encabezado-seccion">
+          <!-- Identifica visualmente la sección 4 -->
+          <span class="numero-seccion" aria-hidden="true">4</span>
+          <!-- Declara el título de la sección de trampas -->
+          <h2 id="titulo-trampas" class="titulo-seccion">Cuatro trampas clásicas de obra (para evitar errores costosos)</h2>
+        <!-- Cierra el encabezado de sección 4 -->
+        </div>
+
+        <!-- Organiza las cuatro trampas en rejilla de dos columnas con acordeones nativos abiertos -->
+        <div class="rejilla-dos-columnas">
+
+          <!-- Trampa 1: Varilla de 1/2" vs Varilla de 12 mm (12M) -->
+          <details class="acordeon-trampa" open>
+            <!-- Encabezado desplegable de la Trampa 1 -->
+            <summary class="resumen-trampa"><span><span class="etiqueta-trampa">Trampa 1</span>Varilla de <code>1/2"</code> vs. Varilla de <code>12 mm</code> (12M)</span></summary>
+            <!-- Cuerpo explicativo y gráfico SVG de la Trampa 1 -->
+            <div class="cuerpo-trampa">
+              <!-- Explica la pérdida crítica de área de acero del 12.3 % -->
+              <p><strong>No son equivalentes.</strong> La de <code>1/2"</code> (N.º 4) mide <strong>12.7 mm</strong> y tiene un área de <strong>129 mm&sup2;</strong>; la de <strong>12 mm</strong> tiene solo <strong>113.1 mm&sup2;</strong> (<strong>12.3 % menos acero</strong>). Nunca las sustituyas una por otra sin recalcular.</p>
+              <!-- Esquema SVG de comparación de áreas transversales adaptable al tema -->
+              <div class="marco-svg">
+                <!-- Dibuja ambos cortes circulares a escala exacta relativa (12.0/12.7 = 0.945) -->
+                <svg class="grafico-vectorial" viewBox="0 0 360 118" role="img" aria-label="Comparación de sección transversal entre varilla de media pulgada con 129 milímetros cuadrados y varilla de 12 milímetros con 113.1 milímetros cuadrados">
+                  <!-- Dibuja sección de varilla 1/2" (radio base 32) -->
+                  <circle cx="88" cy="54" r="32" fill="var(--acento-acero-suave)" stroke="var(--acento-acero)" stroke-width="2.5" />
+                  <!-- Etiqueta de diámetro interior 12.7 mm -->
+                  <text x="88" y="51" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="var(--acento-acero)">&Oslash; 12.7</text>
+                  <!-- Etiqueta de área 129 mm² -->
+                  <text x="88" y="65" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-oscuro)">129 mm&sup2;</text>
+                  <!-- Rótulo inferior varilla N.º 4 -->
+                  <text x="88" y="106" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-acero)">1/2" (N.º 4)</text>
+                  <!-- Símbolo central de desigualdad -->
+                  <text x="180" y="58" text-anchor="middle" font-family="monospace" font-size="22" font-weight="800" fill="var(--acento-alerta)">&ne;</text>
+                  <!-- Etiqueta roja del déficit de área -->
+                  <text x="180" y="78" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-alerta)">-12.3% acero</text>
+                  <!-- Dibuja referencia punteada de 12.7 mm sobre la barra de 12 mm -->
+                  <circle cx="272" cy="54" r="32" fill="none" stroke="var(--texto-secundario)" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <!-- Dibuja sección real de varilla 12 mm a escala exacta (30.2 = 32 * 12/12.7) -->
+                  <circle cx="272" cy="54" r="30.2" fill="var(--acento-alerta-suave)" stroke="var(--acento-alerta)" stroke-width="2.5" />
+                  <!-- Etiqueta de diámetro interior 12.0 mm -->
+                  <text x="272" y="51" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="var(--acento-alerta)">&Oslash; 12.0</text>
+                  <!-- Etiqueta de área 113.1 mm² -->
+                  <text x="272" y="65" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--texto-oscuro)">113.1 mm&sup2;</text>
+                  <!-- Rótulo inferior varilla 12M -->
+                  <text x="272" y="106" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-alerta)">12 mm (12M)</text>
+                <!-- Cierra el SVG de la Trampa 1 -->
+                </svg>
+              <!-- Cierra el marco SVG de la Trampa 1 -->
+              </div>
+            <!-- Cierra el cuerpo de la Trampa 1 -->
+            </div>
+          <!-- Cierra el acordeón de la Trampa 1 -->
+          </details>
+
+          <!-- Trampa 2: Pernos en pulgadas vs Pernos métricos -->
+          <details class="acordeon-trampa" open>
+            <!-- Encabezado desplegable de la Trampa 2 -->
+            <summary class="resumen-trampa"><span><span class="etiqueta-trampa">Trampa 2</span>Pernos en pulgadas vs. Pernos métricos</span></summary>
+            <!-- Cuerpo explicativo y gráfico SVG de la Trampa 2 -->
+            <div class="cuerpo-trampa">
+              <!-- Explica la incompatibilidad geométrica de diámetros y pasos de rosca -->
+              <p>Un perno de <code>5/8"</code> (<strong>15.88 mm</strong>) parece igual a un <code>M16</code> (<strong>16 mm</strong>), y un <code>3/4"</code> (<strong>19.05 mm</strong>) se parece a un <code>M20</code> (<strong>20 mm</strong>), pero <strong>no son intercambiables</strong>. Tienen diámetros y pasos de rosca distintos (hilos por pulgada vs. milímetros entre hilos).</p>
+              <!-- Esquema SVG comparando rosca imperial UNC vs rosca métrica ISO -->
+              <div class="marco-svg">
+                <!-- Dibuja dos perfiles de rosca con diferente paso adaptable al tema -->
+                <svg class="grafico-vectorial" viewBox="0 0 360 118" role="img" aria-label="Comparación de paso de rosca entre perno de cinco octavos de pulgada en hilos por pulgada y perno métrico M16 en milímetros por paso">
+                  <!-- Etiqueta superior de rosca imperial -->
+                  <text x="16" y="20" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-acero)">5/8" (15.88 mm) &bull; 11 hilos/pulg (paso 2.31 mm)</text>
+                  <!-- Traza el perfil dentado superior representando 5/8" UNC -->
+                  <polyline points="20,46 34,30 48,46 62,30 76,46 90,30 104,46 118,30 132,46 146,30 160,46 174,30 188,46 202,30 216,46 230,30 244,46 258,30 272,46 286,30 300,46 314,30 328,46" fill="none" stroke="var(--acento-acero)" stroke-width="2.4" />
+                  <!-- Línea divisoria de desfase entre crestas -->
+                  <line x1="20" y1="59" x2="340" y2="59" stroke="var(--acento-alerta)" stroke-width="1.4" stroke-dasharray="5 4" />
+                  <!-- Etiqueta central de trabamiento de tuerca -->
+                  <text x="180" y="63" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="var(--acento-alerta)">PASOS DESFASADOS: SE TRABA LA TUERCA</text>
+                  <!-- Traza el perfil dentado inferior representando M16 (paso 2.0 mm, más cerrado) -->
+                  <polyline points="20,72 32,88 44,72 56,88 68,72 80,88 92,72 104,88 116,72 128,88 140,72 152,88 164,72 176,88 188,72 200,88 212,72 224,88 236,72 248,88 260,72 272,88 284,72 296,88 308,72 320,88 332,72" fill="none" stroke="var(--acento-alerta)" stroke-width="2.4" />
+                  <!-- Etiqueta inferior de rosca métrica -->
+                  <text x="16" y="107" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-alerta)">M16 (16.00 mm) &bull; Paso métrico = 2.00 mm</text>
+                <!-- Cierra el SVG de la Trampa 2 -->
+                </svg>
+              <!-- Cierra el marco SVG de la Trampa 2 -->
+              </div>
+            <!-- Cierra el cuerpo de la Trampa 2 -->
+            </div>
+          <!-- Cierra el acordeón de la Trampa 2 -->
+          </details>
+
+          <!-- Trampa 3: Tubo redondo nominal vs diámetro exterior real -->
+          <details class="acordeon-trampa" open>
+            <!-- Encabezado desplegable de la Trampa 3 -->
+            <summary class="resumen-trampa"><span><span class="etiqueta-trampa">Trampa 3</span>Tubo redondo nominal vs. diámetro real</span></summary>
+            <!-- Cuerpo explicativo y gráfico SVG de la Trampa 3 -->
+            <div class="cuerpo-trampa">
+              <!-- Explica la diferencia entre tubería redonda ASTM A53 y PTE/HSS cuadrado -->
+              <p>En tubería redonda de acero (ej. ASTM A53 / <em>Schedule 40</em>), las pulgadas son <strong>nominales</strong>, no el diámetro exterior real. Un tubo de <code>2"</code> no mide 50.8 mm por fuera, sino <strong>60.3 mm</strong>. En cambio, en tubería estructural cuadrada o rectangular (PTE / HSS), la medida comercial sí corresponde al lado exterior.</p>
+              <!-- Esquema SVG comparando tubo redondo 2" nominal vs PTE cuadrado -->
+              <div class="marco-svg">
+                <!-- Dibuja la sección del tubo redondo 2" y del PTE cuadrado adaptables al tema -->
+                <svg class="grafico-vectorial" viewBox="0 0 360 118" role="img" aria-label="Corte transversal comparando un tubo redondo de dos pulgadas nominales cuyo diámetro exterior real es 60.3 milímetros frente a un tubo cuadrado PTE cuyo lado exterior coincide con la medida comercial">
+                  <!-- Dibuja el diámetro exterior real 60.3 mm del tubo redondo de 2" -->
+                  <circle cx="95" cy="54" r="34" fill="var(--acento-alerta-suave)" stroke="var(--acento-alerta)" stroke-width="5" />
+                  <!-- Dibuja referencia punteada de lo que serían 2" exactas (50.8 mm) -->
+                  <circle cx="95" cy="54" r="28.6" fill="none" stroke="var(--texto-secundario)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <!-- Etiqueta de diámetro real exterior -->
+                  <text x="95" y="51" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--acento-alerta)">&Oslash; Ext real</text>
+                  <!-- Cifra exacta 60.3 mm -->
+                  <text x="95" y="65" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="var(--texto-oscuro)">60.3 mm</text>
+                  <!-- Rótulo inferior tubo redondo -->
+                  <text x="95" y="107" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-alerta)">Tubo 2" (No 50.8 mm)</text>
+                  <!-- Dibuja la sección real del tubo cuadrado PTE / HSS -->
+                  <rect x="234" y="24" width="60" height="60" rx="5" fill="var(--acento-verificado-suave)" stroke="var(--acento-verificado)" stroke-width="5" />
+                  <!-- Etiqueta interna de lado real -->
+                  <text x="264" y="52" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-verificado)">Lado real</text>
+                  <!-- Confirmación de coincidencia exacta -->
+                  <text x="264" y="65" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="var(--texto-oscuro)">= Comercial</text>
+                  <!-- Rótulo inferior tubo PTE/HSS -->
+                  <text x="264" y="107" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="var(--acento-verificado)">PTE / HSS Cuadrado</text>
+                <!-- Cierra el SVG de la Trampa 3 -->
+                </svg>
+              <!-- Cierra el marco SVG de la Trampa 3 -->
+              </div>
+            <!-- Cierra el cuerpo de la Trampa 3 -->
+            </div>
+          <!-- Cierra el acordeón de la Trampa 3 -->
+          </details>
+
+          <!-- Trampa 4: Espesor comercial vs fracción exacta -->
+          <details class="acordeon-trampa" open>
+            <!-- Encabezado desplegable de la Trampa 4 -->
+            <summary class="resumen-trampa"><span><span class="etiqueta-trampa">Trampa 4</span>Espesor "comercial" vs. fracción exacta</span></summary>
+            <!-- Cuerpo explicativo y gráfico SVG de la Trampa 4 -->
+            <div class="cuerpo-trampa">
+              <!-- Explica las mermas entre espesores métricos cerrados y fracciones imperiales -->
+              <p>En comercializadoras de acero es común encontrar láminas en milímetros cerrados (<code>3.0 mm</code>, <code>4.5 mm</code>, <code>6.0 mm</code>) que en obra se llaman informalmente <code>1/8"</code> (<strong>3.18 mm</strong>), <code>3/16"</code> (<strong>4.76 mm</strong>) y <code>1/4"</code> (<strong>6.35 mm</strong>). Para cálculo y recibo de obra, exige siempre el espesor exacto en milímetros del <strong>certificado de calidad</strong>.</p>
+              <!-- Esquema SVG proporcional sin superposición de texto -->
+              <div class="marco-svg">
+                <!-- Dibuja tres pares de barras a escala lineal estricta (6.35 mm = 128 px) -->
+                <svg class="grafico-vectorial" viewBox="0 0 360 118" role="img" aria-label="Gráfico proporcional entre espesores comerciales de 3.0, 4.5 y 6.0 milímetros frente a fracciones exactas de 3.18, 4.76 y 6.35 milímetros, todos con merma de 5.5 por ciento">
+                  <!-- Rótulo de 1/8" -->
+                  <text x="8" y="26" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-acero)">1/8" (3.18 mm)</text>
+                  <!-- Barra exacta 3.175 mm (64 px) -->
+                  <rect x="134" y="16" width="64" height="10" rx="2" fill="var(--acento-acero)" />
+                  <!-- Barra comercial 3.0 mm (60.5 px) -->
+                  <rect x="134" y="28" width="60.5" height="10" rx="2" fill="var(--acento-obra)" />
+                  <!-- Etiqueta comercial despejada a la derecha de la barra -->
+                  <text x="204" y="36" font-family="monospace" font-size="9.5" font-weight="700" fill="var(--acento-obra)">3.0 mm (-5.5%)</text>
+
+                  <!-- Rótulo de 3/16" -->
+                  <text x="8" y="61" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-acero)">3/16" (4.76 mm)</text>
+                  <!-- Barra exacta 4.7625 mm (96 px) -->
+                  <rect x="134" y="51" width="96" height="10" rx="2" fill="var(--acento-acero)" />
+                  <!-- Barra comercial 4.5 mm (90.7 px) -->
+                  <rect x="134" y="63" width="90.7" height="10" rx="2" fill="var(--acento-obra)" />
+                  <!-- Etiqueta comercial despejada a la derecha de la barra -->
+                  <text x="236" y="71" font-family="monospace" font-size="9.5" font-weight="700" fill="var(--acento-obra)">4.5 mm (-5.5%)</text>
+
+                  <!-- Rótulo de 1/4" -->
+                  <text x="8" y="96" font-family="monospace" font-size="10" font-weight="800" fill="var(--acento-acero)">1/4" (6.35 mm)</text>
+                  <!-- Barra exacta 6.35 mm (128 px) -->
+                  <rect x="134" y="86" width="128" height="10" rx="2" fill="var(--acento-acero)" />
+                  <!-- Barra comercial 6.0 mm (121 px) -->
+                  <rect x="134" y="98" width="121" height="10" rx="2" fill="var(--acento-obra)" />
+                  <!-- Etiqueta comercial despejada a la derecha sin solapar la barra -->
+                  <text x="268" y="106" font-family="monospace" font-size="9.5" font-weight="700" fill="var(--acento-obra)">6.0 mm (-5.5%)</text>
+                <!-- Cierra el SVG de la Trampa 4 -->
+                </svg>
+              <!-- Cierra el marco SVG de la Trampa 4 -->
+              </div>
+            <!-- Cierra el cuerpo de la Trampa 4 -->
+            </div>
+          <!-- Cierra el acordeón de la Trampa 4 -->
+          </details>
+
+        <!-- Cierra la rejilla de cuatro trampas de obra -->
+        </div>
+      <!-- Cierra la sección 4 de trampas clásicas -->
+      </section>
+
+      <!-- ====================================================================== -->
+      <!-- SECCIÓN 5: LISTA DE CHEQUEO DE RECIBO EN OBRA                          -->
+      <!-- ====================================================================== -->
+      <section id="chequeo-obra" class="bloque-seccion" aria-labelledby="titulo-chequeo">
+        <!-- Muestra el encabezado numerado de la quinta sección -->
+        <div class="encabezado-seccion">
+          <!-- Identifica visualmente la sección 5 -->
+          <span class="numero-seccion" aria-hidden="true">5</span>
+          <!-- Declara el título de la lista de chequeo interactiva -->
+          <h2 id="titulo-chequeo" class="titulo-seccion">Lista de Chequeo Rápida para Recibo de Acero en Obra</h2>
+        <!-- Cierra el encabezado de sección 5 -->
+        </div>
+
+        <!-- Contiene las casillas interactivas para verificación en campo -->
+        <article class="tarjeta-tecnica">
+          <!-- Orienta el uso práctico de la lista durante inspección de materiales -->
+          <p class="nota-pequena">Marca cada control al recibir perfilería, láminas, varillas o pernería estructural en obra:</p>
+
+          <!-- Despliega cuatro controles críticos de recibo -->
+          <div class="lista-chequeo">
+            <!-- Control 1: Certificado de calidad en milímetros -->
+            <div>
+              <!-- Checkbox oculto para el primer control -->
+              <input type="checkbox" id="chk-certificado" class="control-oculto casilla-chequeo">
+              <!-- Etiqueta interactiva del control 1 -->
+              <label for="chk-certificado" class="etiqueta-chequeo">
+                <!-- Cuadro visual de confirmación -->
+                <span class="cuadro-marca" aria-hidden="true">&#10003;</span>
+                <!-- Descripción del control -->
+                <span class="texto-chequeo"><strong>Verificar certificado de calidad en mm:</strong> Confirmar si la lámina o platina es fracción exacta (<code>6.35 mm</code>) o comercial cerrada (<code>6.0 mm</code>).</span>
+              <!-- Cierra la etiqueta del control 1 -->
+              </label>
+            <!-- Cierra el bloque del control 1 -->
+            </div>
+
+            <!-- Control 2: Calibrador en mano para calibres -->
+            <div>
+              <!-- Checkbox oculto para el segundo control -->
+              <input type="checkbox" id="chk-calibrador" class="control-oculto casilla-chequeo">
+              <!-- Etiqueta interactiva del control 2 -->
+              <label for="chk-calibrador" class="etiqueta-chequeo">
+                <!-- Cuadro visual de confirmación -->
+                <span class="cuadro-marca" aria-hidden="true">&#10003;</span>
+                <!-- Descripción del control -->
+                <span class="texto-chequeo"><strong>Medir espesor real con calibrador:</strong> Validar si corresponde a acero negro <code>MSG</code>, lámina galvanizada o pared de tubería <code>BWG</code>.</span>
+              <!-- Cierra la etiqueta del control 2 -->
+              </label>
+            <!-- Cierra el bloque del control 2 -->
+            </div>
+
+            <!-- Control 3: Correspondencia de pernos y tuercas -->
+            <div>
+              <!-- Checkbox oculto para el tercer control -->
+              <input type="checkbox" id="chk-pernos" class="control-oculto casilla-chequeo">
+              <!-- Etiqueta interactiva del control 3 -->
+              <label for="chk-pernos" class="etiqueta-chequeo">
+                <!-- Cuadro visual de confirmación -->
+                <span class="cuadro-marca" aria-hidden="true">&#10003;</span>
+                <!-- Descripción del control -->
+                <span class="texto-chequeo"><strong>Separar pernería imperial y métrica:</strong> Comprobar que no se mezclen pernos <code>5/8"</code> con <code>M16</code> ni <code>3/4"</code> con <code>M20</code>.</span>
+              <!-- Cierra la etiqueta del control 3 -->
+              </label>
+            <!-- Cierra el bloque del control 3 -->
+            </div>
+
+            <!-- Control 4: Diámetros de varillas y tubos -->
+            <div>
+              <!-- Checkbox oculto para el cuarto control -->
+              <input type="checkbox" id="chk-varillas" class="control-oculto casilla-chequeo">
+              <!-- Etiqueta interactiva del control 4 -->
+              <label for="chk-varillas" class="etiqueta-chequeo">
+                <!-- Cuadro visual de confirmación -->
+                <span class="cuadro-marca" aria-hidden="true">&#10003;</span>
+                <!-- Descripción del control -->
+                <span class="texto-chequeo"><strong>Validar varillas NTC 2289 y diámetros de tubo:</strong> No sustituir <code>N.º 4 (1/2")</code> por <code>12M</code> y medir el diámetro exterior real en tubería redonda.</span>
+              <!-- Cierra la etiqueta del control 4 -->
+              </label>
+            <!-- Cierra el bloque del control 4 -->
+            </div>
+          <!-- Cierra la rejilla de lista de chequeo -->
+          </div>
+        <!-- Cierra la tarjeta de lista de chequeo -->
+        </article>
+      <!-- Cierra la sección 5 de chequeo en obra -->
+      </section>
+
+    <!-- Cierra el contenedor principal del contenido -->
+    </main>
+
+    <!-- Presenta el pie de página limpio alineado con el resto del Hub -->
+    <footer class="pie-pagina">
+      <!-- Centra el cierre institucional y el retorno secundario -->
+      <div class="pie-interno">
+        <!-- Firma de autoría con enlace a hub/dleonva.html -->
+        <p>Estructura Metálica &bull; Desarrollado por <strong><a href="./dleonva.html" class="enlace-autor">David LV</a></strong> &bull; <time datetime="2026">2026</time></p>
+        <!-- Enlace secundario de retorno al laboratorio al terminar la lectura -->
+        <a href="./lab.html" class="enlace-retorno">&larr; Volver al Laboratorio</a>
+      <!-- Cierra el contenido interno del pie -->
+      </div>
+    <!-- Cierra el pie de página -->
+    </footer>
+
+  <!-- Cierra la envoltura global de la aplicación -->
+  </div>
+<!-- Cierra el cuerpo del documento -->
+</body>
+<!-- Cierra el documento HTML5 -->
+</html>
