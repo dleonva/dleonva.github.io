@@ -55,6 +55,12 @@
 
     /* Fondo claro sin retícula (cámbialo por #fcfcfd si lo quieres más cerca del blanco puro) */
     --fondo-liso: #f8fafc;
+
+    /* Blanco translúcido al 85% para la barra superior principal */
+    --fondo-cabecera: rgba(255, 255, 255, 0.85);
+
+    /* Tinte gris azulado suave para distinguir la barra de utilidades */
+    --fondo-barra-secundaria: rgba(248, 250, 252, 0.92);
 }
 
 
@@ -191,7 +197,13 @@ header nav {
     align-items: center;
 }
 
-
+/* Franja inferior: barra de utilidades para retícula y futuros controles */
+.barra-secundaria {
+    /* Fondo sutilmente diferenciado respecto a la barra superior */
+    background-color: var(--fondo-barra-secundaria);
+    /* Borde inferior estructural que cierra la cabecera completa */
+    border-bottom: 1px solid var(--linea-cuadricula);
+}
 
 /* Estilo del nombre de marca a la izquierda */
 header nav .brand {
@@ -240,12 +252,33 @@ header nav ul a:hover {
     color: var(--azul-marca);
 }
 
+/* Franja superior con marca y navegación principal */
+.barra-principal {
+    /* Aplica el fondo blanco translúcido desde :root */
+    background-color: var(--fondo-cabecera);
+    /* Borde inferior fino que separa la barra principal de la barra de utilidades */
+    border-bottom: 1px solid var(--linea-cuadricula);
+}
 
-
-
-/* ==========================================================================
-   6. SISTEMA DE PESTAÑAS Y SECCIONES
-   ========================================================================== */
+/* Contenedor interno de la barra de utilidades */
+.contenedor-secundario {
+    /* Alinea el ancho con main y con la barra superior (1200px) */
+    max-width: 1200px;
+    /* Centra el bloque horizontalmente */
+    margin: 0 auto;
+    /* Altura delgada y discreta */
+    min-height: 42px;
+    /* Relleno vertical compacto y lateral alineado con el resto de la portada */
+    padding: 0.35rem 1.5rem;
+    /* Distribuye el selector de retícula a la izquierda y reserva el extremo derecho */
+    display: flex;
+    /* Empuja futuros controles derechos hacia el extremo opuesto */
+    justify-content: flex-end;
+    /* Centra verticalmente los elementos */
+    align-items: center;
+    /* Separación mínima de seguridad */
+    gap: 0.75rem;
+}
 
 /* ==========================================================================
    6. SISTEMA DE PESTAÑAS Y SECCIONES
@@ -492,4 +525,12 @@ footer a:hover {
         /* Reserva espacio inferior táctil */
         padding-bottom: 4.5rem;
     }
-}
+
+
+/* Alinea los márgenes laterales de la barra de utilidades con la barra principal en móvil */
+    .contenedor-secundario {
+        /* Fija 16px laterales igual que header nav y main */
+        padding: 0.35rem 1rem;
+    }
+
+    }
