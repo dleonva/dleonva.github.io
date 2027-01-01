@@ -1177,7 +1177,7 @@ break-inside: avoid;
 <!-- Interruptor CSS para desplegar el sumario en pantallas móviles -->
 <input type="checkbox" id="interruptor-indice-movil" class="estado-oculto">
 <!-- Selector de capítulo activo: Prólogo visible por defecto -->
-<input type="radio" name="capitulo-activo" id="cap-prologo" class="estado-oculto">
+<!-- <input type="radio" name="capitulo-activo" id="cap-prologo" class="estado-oculto"> -->
 <!-- Selector de capítulo activo: Capítulo 0 visible por defecto -->
 <input type="radio" name="capitulo-activo" id="cap-01" class="estado-oculto" checked>
 <!-- Selector de capítulo activo: Capítulo 2 -->
@@ -1209,7 +1209,7 @@ break-inside: avoid;
 <!-- Navegación primaria directa entre capítulos -->
 <nav class="navegacion-primaria" aria-label="Capítulos principales">
 <!-- Selector directo para el Prólogo -->
-<label for="cap-prologo" class="enlace-nav-superior nav-cap-prologo">Prólogo</label>
+<!-- <label for="cap-prologo" class="enlace-nav-superior nav-cap-prologo">Prólogo</label> -->
 <!-- Selector directo para el Capítulo 1 -->
 <label for="cap-01" class="enlace-nav-superior nav-cap-01">Capítulo 0</label>
 <!-- Selector directo para el Capítulo 2 -->
@@ -1237,7 +1237,7 @@ break-inside: avoid;
 <!-- Separador visual oculto para lectores de pantalla -->
 <span aria-hidden="true">&rsaquo;</span>
 <!-- Nombre visible cuando el Prólogo está activo -->
-<span class="miga-actual miga-prologo">Prólogo</span>
+<!-- <span class="miga-actual miga-prologo">Prólogo</span> -->
 <!-- Nombre visible cuando el Capítulo 1 está activo -->
 <span class="miga-actual miga-01">Capítulo 0</span>
 <!-- Nombre visible cuando el Capítulo 2 está activo -->
@@ -1291,11 +1291,11 @@ break-inside: avoid;
 <!-- Lista principal del sumario -->
 <ul class="lista-sumario">
 <!-- Encabezado de bloque introductorio -->
-<li><div class="titulo-parte-sumario">Introducción</div></li>
+<!-- <li><div class="titulo-parte-sumario">Introducción</div></li> -->
 <!-- Selector del Prólogo -->
-<li><label for="cap-prologo" class="enlace-sumario enlace-cap-prologo">Prólogo</label></li>
+<!-- <li><label for="cap-prologo" class="enlace-sumario enlace-cap-prologo">Prólogo</label></li> -->
 <!-- Encabezado de la Parte I -->
-<li><div class="titulo-parte-sumario">Parte I</div></li>
+<!-- <li><div class="titulo-parte-sumario">Parte I</div></li> -->
 <!-- Selector del Capítulo 1 -->
 <li><label for="cap-01" class="enlace-sumario enlace-cap-01">0. Capítulo 0</label></li>
 <!-- Selector del Capítulo 2 -->
@@ -1312,23 +1312,23 @@ break-inside: avoid;
 <!-- PRÓLOGO (ACTIVO POR DEFECTO)                                           -->
 <!-- ====================================================================== -->
 <!-- Lienzo principal del Prólogo -->
-<article class="capitulo-libro capitulo-prologo">
+<!-- <article class="capitulo-libro capitulo-prologo"> -->
 <!-- Rótulo de ubicación editorial -->
-<span class="etiqueta-capitulo">Introducción</span>
+<!-- <span class="etiqueta-capitulo">Introducción</span> -->
 <!-- Título principal del Prólogo -->
-<h1 class="titulo-capitulo">Prólogo</h1>
+<!-- <h1 class="titulo-capitulo">Prólogo</h1> -->
 <!-- Párrafo inicial listo para escribir -->
-<p class="parrafo-libro">Espacio reservado para la presentación y propósito del libro.</p>
+<!-- <p class="parrafo-libro">Espacio reservado para la presentación y propósito del libro.</p> -->
 <!-- Primera sección del Prólogo -->
-<h2 class="titulo-seccion" id="prologo-sec-1">Sección 1</h2>
+<!-- <h2 class="titulo-seccion" id="prologo-sec-1">Sección 1</h2> -->
 <!-- Párrafo base de la primera sección -->
-<p class="parrafo-libro">Contenido en redacción.</p>
+<!-- <p class="parrafo-libro">Contenido en redacción.</p> -->
 <!-- Segunda sección del Prólogo -->
-<h2 class="titulo-seccion" id="prologo-sec-2">Sección 2</h2>
+<!-- <h2 class="titulo-seccion" id="prologo-sec-2">Sección 2</h2> -->
 <!-- Párrafo base de la segunda sección -->
-<p class="parrafo-libro">Contenido en redacción.</p>
+<!-- <p class="parrafo-libro">Contenido en redacción.</p> -->
 <!-- Cierra el Prólogo -->
-</article>
+<!-- </article> -->
 <!-- ====================================================================== -->
 <!-- CAPÍTULO 1                                                             -->
 <!-- ====================================================================== -->
@@ -1382,13 +1382,13 @@ break-inside: avoid;
 <!-- Encabezado editorial de la columna derecha -->
 <h2 class="titulo-secciones">En este capítulo</h2>
 <!-- Anclas internas del Prólogo -->
-<ul class="lista-secciones grupo-secciones grupo-secciones-prologo">
+<!-- <ul class="lista-secciones grupo-secciones grupo-secciones-prologo"> -->
 <!-- Enlace hacia Sección 1 del Prólogo -->
-<li><a href="#prologo-sec-1" class="enlace-seccion-interna">Sección 1</a></li>
+<!-- <li><a href="#prologo-sec-1" class="enlace-seccion-interna">Sección 1</a></li> -->
 <!-- Enlace hacia Sección 2 del Prólogo -->
-<li><a href="#prologo-sec-2" class="enlace-seccion-interna">Sección 2</a></li>
+<!-- <li><a href="#prologo-sec-2" class="enlace-seccion-interna">Sección 2</a></li> -->
 <!-- Cierra las secciones del Prólogo -->
-</ul>
+<!-- </ul> -->
 <!-- Anclas internas del Capítulo 1 -->
 <ul class="lista-secciones grupo-secciones grupo-secciones-01">
 <!-- Enlace hacia 1.1 Sección -->
@@ -1428,7 +1428,7 @@ break-inside: avoid;
 <!-- Lista de selectores -->
 <ul class="lista-pie">
 <!-- Cambia al Prólogo -->
-<li><label for="cap-prologo" class="enlace-pie">Prólogo</label></li>
+<!-- <li><label for="cap-prologo" class="enlace-pie">Prólogo</label></li> -->
 <!-- Cambia al Capítulo 1 -->
 <li><label for="cap-01" class="enlace-pie">Capítulo 0</label></li>
 <!-- Cambia al Capítulo 2 -->
