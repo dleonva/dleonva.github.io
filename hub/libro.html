@@ -536,6 +536,34 @@ color: var(--acento-primario);
 font-weight: 600;
 /* Cierra el estado activo del Prólogo */
 }
+
+/* Muestra el Capítulo 0 y su índice de secciones cuando está seleccionado */
+#cap-00:checked ~ .aplicacion-libro .capitulo-00,
+#cap-00:checked ~ .aplicacion-libro .grupo-secciones-00 {
+/* Hace visible el Capítulo 0 y su tabla de secciones */
+display: block;
+/* Cierra la visibilidad del Capítulo 0 */
+}
+/* Muestra la miga de pan activa del Capítulo 0 */
+#cap-00:checked ~ .aplicacion-libro .miga-00 {
+/* Muestra el nombre activo en línea */
+display: inline;
+/* Cierra la miga del Capítulo 0 */
+}
+/* Resalta el Capítulo 0 en la barra superior y en el contenido izquierdo */
+#cap-00:checked ~ .aplicacion-libro .enlace-cap-00,
+#cap-00:checked ~ .aplicacion-libro .nav-cap-00 {
+/* Aplica fondo azulado de capítulo activo */
+background-color: var(--fondo-resaltado);
+/* Colorea la franja izquierda del índice */
+border-left-color: var(--acento-primario);
+/* Cambia el texto al acento primario */
+color: var(--acento-primario);
+/* Aumenta el peso tipográfico */
+font-weight: 600;
+/* Cierra el estado activo del Capítulo 0 */
+}
+
 /* Muestra el Capítulo 1 y su índice de secciones cuando está seleccionado */
 #cap-01:checked ~ .aplicacion-libro .capitulo-01,
 #cap-01:checked ~ .aplicacion-libro .grupo-secciones-01 {
@@ -629,10 +657,14 @@ color: var(--texto-secundario);
 margin: 1.1rem 0 0.35rem 0.65rem;
 /* Cierra el subtítulo de parte */
 }
-/* Cada capítulo seleccionable dentro del sumario izquierdo */
+/* Cada capítulo seleccionable dentro del contenido izquierdo */
 .enlace-sumario {
-/* Ocupa todo el ancho de la columna */
-display: block;
+/* Alinea número fijo y título en fila para mantener eje vertical exacto */
+display: flex;
+/* Alinea ambos textos sobre la misma línea base tipográfica */
+align-items: baseline;
+/* Separación constante entre el número y el título del capítulo */
+gap: 0.35rem;
 /* Define tamaño legible de índice */
 font-size: 0.9rem;
 /* Relleno cómodo para clic y toque */
@@ -651,6 +683,17 @@ user-select: none;
 transition: background-color 0.15s ease, color 0.15s ease;
 /* Cierra el enlace de sumario */
 }
+/* Columna fija para la numeración de capítulos en la barra izquierda */
+.numero-capitulo {
+/* Reserva ancho constante para 1 o 2 dígitos sin desplazar el título */
+min-width: 1.5rem;
+/* Impide que el ancho se encoja si un título es largo */
+flex-shrink: 0;
+/* Iguala el ancho de cada dígito (0 al 9) */
+font-variant-numeric: tabular-nums;
+/* Cierra la regla de numeración fija */
+}
+
 /* Resalta cualquier capítulo del sumario al pasar el puntero */
 .enlace-sumario:hover {
 /* Fondo azulado suave */
@@ -1179,7 +1222,9 @@ break-inside: avoid;
 <!-- Selector de capítulo activo: Prólogo visible por defecto -->
 <!-- <input type="radio" name="capitulo-activo" id="cap-prologo" class="estado-oculto"> -->
 <!-- Selector de capítulo activo: Capítulo 0 visible por defecto -->
-<input type="radio" name="capitulo-activo" id="cap-01" class="estado-oculto" checked>
+<input type="radio" name="capitulo-activo" id="cap-00" class="estado-oculto" checked>
+<!-- Selector de capítulo activo: Capítulo 1 -->
+<input type="radio" name="capitulo-activo" id="cap-01" class="estado-oculto">
 <!-- Selector de capítulo activo: Capítulo 2 -->
 <input type="radio" name="capitulo-activo" id="cap-02" class="estado-oculto">
 <!-- Contenedor maestro visible controlado por el selector hermano (~) -->
@@ -1190,7 +1235,7 @@ break-inside: avoid;
 <div class="barra-navegacion-principal">
 <!-- Contenedor centrado de marca, capítulos y retorno al Hub -->
 <div class="contenedor-cabecera">
-<!-- Enlace de marca principal que vuelve al inicio del documento -->
+<!-- Enlace de marca principal que vuelve al Hub Personal-->
 <a href="./index.html" class="enlace-marca">
 <!-- Logotipo vectorial del Hub adaptado a las variables del tema -->
 <svg width="28" height="28" viewBox="0 0 250 250" fill="none" class="icono-vectorial" role="img" aria-label="Logotipo del Hub">
@@ -1210,8 +1255,10 @@ break-inside: avoid;
 <nav class="navegacion-primaria" aria-label="Capítulos principales">
 <!-- Selector directo para el Prólogo -->
 <!-- <label for="cap-prologo" class="enlace-nav-superior nav-cap-prologo">Prólogo</label> -->
+<!-- Selector directo para el Capítulo 0 -->
+<label for="cap-00" class="enlace-nav-superior nav-cap-00">Capítulo 0</label>
 <!-- Selector directo para el Capítulo 1 -->
-<label for="cap-01" class="enlace-nav-superior nav-cap-01">Capítulo 0</label>
+<label for="cap-01" class="enlace-nav-superior nav-cap-01">Capítulo 1</label>
 <!-- Selector directo para el Capítulo 2 -->
 <label for="cap-02" class="enlace-nav-superior nav-cap-02">Capítulo 2</label>
 <!-- Cierra la navegación primaria -->
@@ -1238,8 +1285,10 @@ break-inside: avoid;
 <span aria-hidden="true">&rsaquo;</span>
 <!-- Nombre visible cuando el Prólogo está activo -->
 <!-- <span class="miga-actual miga-prologo">Prólogo</span> -->
+<!-- Nombre visible cuando el Capítulo 0 está activo -->
+<span class="miga-actual miga-00">Capítulo 0</span>
 <!-- Nombre visible cuando el Capítulo 1 está activo -->
-<span class="miga-actual miga-01">Capítulo 0</span>
+<span class="miga-actual miga-01">Capítulo 1</span>
 <!-- Nombre visible cuando el Capítulo 2 está activo -->
 <span class="miga-actual miga-02">Capítulo 2</span>
 <!-- Cierra las migas de pan -->
@@ -1296,10 +1345,13 @@ break-inside: avoid;
 <!-- <li><label for="cap-prologo" class="enlace-sumario enlace-cap-prologo">Prólogo</label></li> -->
 <!-- Encabezado de la Parte I -->
 <!-- <li><div class="titulo-parte-sumario">Parte I</div></li> -->
+<!-- Selector del Capítulo 0 -->
+<!-- Selector del Capítulo 0 -->
+<li><label for="cap-00" class="enlace-sumario enlace-cap-00"><span class="numero-capitulo">0.</span><span>Capítulo 0</span></label></li>
 <!-- Selector del Capítulo 1 -->
-<li><label for="cap-01" class="enlace-sumario enlace-cap-01">0. Capítulo 0</label></li>
+<li><label for="cap-01" class="enlace-sumario enlace-cap-01"><span class="numero-capitulo">1.</span><span>Capítulo 1</span></label></li>
 <!-- Selector del Capítulo 2 -->
-<li><label for="cap-02" class="enlace-sumario enlace-cap-02">2. Capítulo 2</label></li>
+<li><label for="cap-02" class="enlace-sumario enlace-cap-02"><span class="numero-capitulo">2.</span><span>Capítulo 2</span></label></li>
 <!-- Cierra la lista del sumario -->
 </ul>
 <!-- Cierra la navegación del sumario -->
@@ -1330,30 +1382,50 @@ break-inside: avoid;
 <!-- Cierra el Prólogo -->
 <!-- </article> -->
 <!-- ====================================================================== -->
+<!-- CAPÍTULO 0 (ACTIVO POR DEFECTO)                                        -->
+<!-- ====================================================================== -->
+<!-- Lienzo principal del Capítulo 0 -->
+<article class="capitulo-libro capitulo-00">
+<!-- Rótulo de numeración del capítulo -->
+<span class="etiqueta-capitulo">Capítulo 00</span>
+<!-- Título editable del Capítulo 0 -->
+<h1 class="titulo-capitulo">Empecemos desde Cero</h1>
+<!-- Párrafo introductorio -->
+<p class="parrafo-libro">
+    Empecemos desde cero...
+</p>
+<!-- Primera sección del Capítulo 0 -->
+<h2 class="titulo-seccion" id="cap00-sec-1">0.1 Sección</h2>
+<!-- Párrafo base de la sección 0.1 -->
+<p class="parrafo-libro">Contenido en redacción.</p>
+<!-- Segunda sección del Capítulo 0 -->
+<h2 class="titulo-seccion" id="cap00-sec-2">0.2 Sección</h2>
+<!-- Párrafo base de la sección 0.2 -->
+<p class="parrafo-libro">Contenido en redacción.</p>
+<!-- Cierra el Capítulo 0 -->
+</article>
+<!-- ====================================================================== -->
 <!-- CAPÍTULO 1                                                             -->
 <!-- ====================================================================== -->
 <!-- Lienzo principal del Capítulo 1 -->
 <article class="capitulo-libro capitulo-01">
 <!-- Rótulo de numeración del capítulo -->
-<span class="etiqueta-capitulo">Capítulo 00</span>
+<span class="etiqueta-capitulo">Capítulo 01</span>
 <!-- Título editable del Capítulo 1 -->
-<h1 class="titulo-capitulo">Empecemos desde Cero</h1>
+<h1 class="titulo-capitulo">Título del Capítulo 1</h1>
 <!-- Párrafo introductorio listo para escribir -->
-<p class="parrafo-libro">
-    Empecemos desde cero...
-
-
-</p>
+<p class="parrafo-libro">Introducción del capítulo.</p>
 <!-- Primera sección del Capítulo 1 -->
-<h2 class="titulo-seccion" id="cap01-sec-1">0.1 Sección</h2>
+<h2 class="titulo-seccion" id="cap01-sec-1">1.1 Sección</h2>
 <!-- Párrafo base de la sección 1.1 -->
 <p class="parrafo-libro">Contenido en redacción.</p>
 <!-- Segunda sección del Capítulo 1 -->
-<h2 class="titulo-seccion" id="cap01-sec-2">0.2 Sección</h2>
+<h2 class="titulo-seccion" id="cap01-sec-2">1.2 Sección</h2>
 <!-- Párrafo base de la sección 1.2 -->
 <p class="parrafo-libro">Contenido en redacción.</p>
 <!-- Cierra el Capítulo 1 -->
 </article>
+
 <!-- ====================================================================== -->
 <!-- CAPÍTULO 2                                                             -->
 <!-- ====================================================================== -->
@@ -1389,12 +1461,20 @@ break-inside: avoid;
 <!-- <li><a href="#prologo-sec-2" class="enlace-seccion-interna">Sección 2</a></li> -->
 <!-- Cierra las secciones del Prólogo -->
 <!-- </ul> -->
+<!-- Anclas internas del Capítulo 0 -->
+<ul class="lista-secciones grupo-secciones grupo-secciones-00">
+<!-- Enlace hacia 0.1 Sección -->
+<li><a href="#cap00-sec-1" class="enlace-seccion-interna">0.1 Sección</a></li>
+<!-- Enlace hacia 0.2 Sección -->
+<li><a href="#cap00-sec-2" class="enlace-seccion-interna">0.2 Sección</a></li>
+<!-- Cierra las secciones del Capítulo 0 -->
+</ul>
 <!-- Anclas internas del Capítulo 1 -->
 <ul class="lista-secciones grupo-secciones grupo-secciones-01">
 <!-- Enlace hacia 1.1 Sección -->
-<li><a href="#cap01-sec-1" class="enlace-seccion-interna">0.1 Sección</a></li>
+<li><a href="#cap01-sec-1" class="enlace-seccion-interna">1.1 Sección</a></li>
 <!-- Enlace hacia 1.2 Sección -->
-<li><a href="#cap01-sec-2" class="enlace-seccion-interna">0.2 Sección</a></li>
+<li><a href="#cap01-sec-2" class="enlace-seccion-interna">1.2 Sección</a></li>
 <!-- Cierra las secciones del Capítulo 1 -->
 </ul>
 <!-- Anclas internas del Capítulo 2 -->
@@ -1429,8 +1509,10 @@ break-inside: avoid;
 <ul class="lista-pie">
 <!-- Cambia al Prólogo -->
 <!-- <li><label for="cap-prologo" class="enlace-pie">Prólogo</label></li> -->
+<!-- Cambia al Capítulo 0 -->
+<li><label for="cap-00" class="enlace-pie">Capítulo 0</label></li>
 <!-- Cambia al Capítulo 1 -->
-<li><label for="cap-01" class="enlace-pie">Capítulo 0</label></li>
+<li><label for="cap-01" class="enlace-pie">Capítulo 1</label></li>
 <!-- Cambia al Capítulo 2 -->
 <li><label for="cap-02" class="enlace-pie">Capítulo 2</label></li>
 <!-- Cierra la lista de capítulos -->
@@ -1458,7 +1540,7 @@ break-inside: avoid;
 <!-- Franja inferior de autoría coherente con el resto del Hub -->
 <div class="franja-inferior-pie">
 <!-- Firma con enlace a tu biografía local -->
-<span>Escrito y desarrollado por <strong><a href="./dleonva.html" class="enlace-editorial">David LV</a></strong> &bull; <time datetime="2026">2026</time></span>
+<span>Escrito y desarrollado por <strong><a href="./dleonva.html" class="enlace-editorial">David León V</a></strong> &bull; <time datetime="2026">2026</time>&ndash;<time datetime="2027">2027</time></span>
 <!-- Cierra la franja inferior -->
 </div>
 <!-- Cierra el pie de página -->
